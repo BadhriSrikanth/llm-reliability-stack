@@ -39,6 +39,9 @@ session is lost context.
   to block merges, so there has to be a merge to block.
 - Branch names: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
 - Never commit `.env`, API keys, or anything from `D:\project-notes`.
+- **Commit locally, never push.** Stage and commit as work completes, then stop and
+  say what is ready. The user reviews the diff in VS Code and pushes themselves.
+  Do not run `git push` — not for feature branches, not "just this once".
 - The user merges their own PRs.
 - **Commit messages carry no co-author or attribution trailers.** No
   `Co-Authored-By:`, no tool footers. The repository owner is the sole author of
