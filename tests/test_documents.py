@@ -12,7 +12,7 @@ DOC = Document(
 def _chunk(start: int, end: int) -> Chunk:
     source = DOC.text[start:end]
     return Chunk(
-        chunk_id=make_chunk_id(DOC.doc_id, source),
+        chunk_id=make_chunk_id(DOC.doc_id, source, start),
         doc_id=DOC.doc_id,
         text=f"Walmart Inc. — FY2026 10-K\n\n{source}",
         source_text=source,
@@ -45,13 +45,21 @@ def test_overlap_detects_a_labelled_answer_span():
     assert not chunk.overlaps(60, 68)
 
 
-def test_chunk_ids_are_content_derived_not_positional():
-    # Re-ingesting unchanged text must be idempotent.
-    assert make_chunk_id("d", "same text") == make_chunk_id("d", "same text")
-    assert make_chunk_id("d", "same text") != make_chunk_id("d", "other text")
-    # Ids are namespaced by document, so identical boilerplate in two filings
-    # does not collide.
-    assert make_chunk_id("WMT-10K-2026", "x") != make_chunk_id("WMT-10K-2025", "x")
+def test_chunk_ids_are_deterministic():
+    # Re-ingesting the same corpus with the same settings must be idempotent.
+    assert make_chunk_id("d", "same text", 100) == make_chunk_id("d", "same text", 100)
+    assert make_chunk_id("d", "same text", 100) != make_chunk_id("d", "other text", 100)
+
+
+def test_identical_text_at_different_offsets_gets_distinct_ids():
+    # Filings repeat boilerplate verbatim. Hashing content alone produced
+    # colliding ids and the vector store rejected the whole batch.
+    assert make_chunk_id("KR-10K-2026", "same", 100) != make_chunk_id("KR-10K-2026", "same", 900)
+
+
+def test_chunk_ids_are_namespaced_by_document():
+    # Shared boilerplate across two filings must not collide either.
+    assert make_chunk_id("WMT-10K-2026", "x", 0) != make_chunk_id("WMT-10K-2025", "x", 0)
 
 
 def test_content_hash_is_stable_and_short():

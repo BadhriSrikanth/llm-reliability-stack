@@ -69,6 +69,11 @@ class Settings(BaseSettings):
         return self.data_path / "corpus"
 
     @property
+    def chroma_path(self) -> Path:
+        """Local vector database. Gitignored — rebuilt by `rag.ingest`."""
+        return self.data_path / "chroma"
+
+    @property
     def tickers(self) -> list[str]:
         return [t.strip().upper() for t in self.corpus_tickers.split(",") if t.strip()]
 

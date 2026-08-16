@@ -60,6 +60,38 @@ def write_corpus(settings: Settings, documents: list[Document]) -> None:
     print(f"Manifest: {out / 'manifest.json'}")
 
 
+def load_corpus(settings: Settings) -> list[Document]:
+    """Read the corpus written by `fetch`, verifying it matches the manifest.
+
+    The hash check is not ceremony: if extraction output drifts, this fails loudly
+    at ingest rather than surfacing weeks later as an unexplained change in eval
+    scores with no obvious cause.
+    """
+    manifest_path = settings.corpus_path / "manifest.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(
+            f"No corpus at {manifest_path}. Run: python -m llm_reliability.rag.fetch"
+        )
+
+    documents: list[Document] = []
+    for entry in json.loads(manifest_path.read_text(encoding="utf-8")):
+        doc_id = entry["doc_id"]
+        text = (settings.corpus_path / "text" / f"{doc_id}.txt").read_text(encoding="utf-8")
+
+        actual = content_hash(text)
+        if actual != entry["text_sha256"]:
+            raise ValueError(
+                f"{doc_id} does not match the manifest "
+                f"(expected {entry['text_sha256']}, found {actual}). "
+                "Re-run `python -m llm_reliability.rag.fetch` if extraction changed."
+            )
+
+        metadata = {k: v for k, v in entry.items() if k not in {"doc_id", "text_sha256"}}
+        documents.append(Document(doc_id=doc_id, text=text, metadata=metadata))
+
+    return documents
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     settings = load_settings()

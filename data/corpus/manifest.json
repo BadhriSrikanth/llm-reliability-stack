@@ -136,7 +136,7 @@
   },
   {
     "accession": "0001104659-26-037723",
-    "char_count": 409282,
+    "char_count": 374078,
     "cik": 56873,
     "company": "KROGER CO",
     "doc_id": "KR-10K-2026",
@@ -146,12 +146,12 @@
     "html_sha256": "88a5bcd0a34a3e35",
     "period_end": "2026-01-31",
     "source_url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/kr-20260131x10k.htm",
-    "text_sha256": "2e65e6caf6c8b152",
+    "text_sha256": "5af0f7d84096eb6b",
     "ticker": "KR"
   },
   {
     "accession": "0001558370-25-004267",
-    "char_count": 408957,
+    "char_count": 375068,
     "cik": 56873,
     "company": "KROGER CO",
     "doc_id": "KR-10K-2025",
@@ -161,12 +161,12 @@
     "html_sha256": "1901293caca577d3",
     "period_end": "2025-02-01",
     "source_url": "https://www.sec.gov/Archives/edgar/data/56873/000155837025004267/kr-20250201x10k.htm",
-    "text_sha256": "a4c85228334b912d",
+    "text_sha256": "0ad6884d3b3f5170",
     "ticker": "KR"
   },
   {
     "accession": "0001558370-24-004603",
-    "char_count": 394200,
+    "char_count": 361148,
     "cik": 56873,
     "company": "KROGER CO",
     "doc_id": "KR-10K-2024",
@@ -176,7 +176,7 @@
     "html_sha256": "5916642b1adfc36a",
     "period_end": "2024-02-03",
     "source_url": "https://www.sec.gov/Archives/edgar/data/56873/000155837024004603/kr-20240203x10k.htm",
-    "text_sha256": "2b888fd42e701e86",
+    "text_sha256": "8c361bfa24895b24",
     "ticker": "KR"
   }
 ]

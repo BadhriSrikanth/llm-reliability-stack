@@ -32,10 +32,22 @@ HIDDEN_TAGS = ("ix:header", "ix:hidden")
 
 BLOCK_TAGS = {"p", "div", "tr", "li", "h1", "h2", "h3", "h4", "h5", "h6", "br"}
 
+# Zero-width spaces, joiners, bidi marks, soft hyphens, BOMs. Filings use these as
+# invisible spacers inside table cells. They are not whitespace, so `.strip()`
+# leaves them behind and the cell counts as populated - which defeats the
+# spacer-column removal below and inflates a table to several times its real
+# width. Kroger's statement of shareholders' equity came out 25 columns wide,
+# almost all of it these.
+INVISIBLE = re.compile(r"[­​-‏ -‮⁠-⁯﻿]")
+
+
+def _strip_invisible(text: str) -> str:
+    return INVISIBLE.sub("", text)
+
 
 def _clean_cell(cell: Tag) -> str:
     text = cell.get_text(" ", strip=True)
-    text = text.replace("\xa0", " ")
+    text = _strip_invisible(text).replace("\xa0", " ")
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -109,7 +121,7 @@ def extract_text(html: str | bytes) -> str:
         tag.insert_after("\n")
 
     text = soup.get_text()
-    text = text.replace("\xa0", " ")
+    text = _strip_invisible(text).replace("\xa0", " ")
 
     def restore(match: re.Match[str]) -> str:
         rendered = parts[int(match.group(1))]

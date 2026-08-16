@@ -76,11 +76,17 @@ class Chunk:
         return self.char_start < end and start < self.char_end
 
 
-def make_chunk_id(doc_id: str, source_text: str) -> str:
-    """Content-derived, so re-ingesting unchanged text is idempotent.
+def make_chunk_id(doc_id: str, source_text: str, char_start: int) -> str:
+    """Stable across re-ingestion of the same configuration, and unique within a document.
 
-    Not a substitute for span-based labelling: changing chunk size changes almost
-    every chunk's text and therefore its id. Ids are an implementation detail;
-    character offsets are the durable reference.
+    Content alone is not enough. Filings repeat boilerplate verbatim — Kroger has
+    two identical passages in one 10-K — so hashing text alone produced colliding
+    ids and the vector store rejected the batch. The offset disambiguates them
+    while keeping the id deterministic: same corpus and same chunking settings
+    yield the same ids, so re-ingesting is idempotent.
+
+    Not a substitute for span-based labelling. Changing chunk size moves nearly
+    every boundary, so ids churn by design. Ids are an implementation detail;
+    character offsets are the durable reference that Phase 2 labels against.
     """
-    return f"{doc_id}:{content_hash(source_text)}"
+    return f"{doc_id}:{char_start:08d}:{content_hash(source_text)[:8]}"
