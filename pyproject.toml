@@ -5,6 +5,7 @@ description = "Self-healing RAG with a guardrails gateway and automated LLM eval
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=0.40",
+    "beautifulsoup4>=4.12",
     "pydantic-settings>=2.0",
     "python-dotenv>=1.0",
 ]

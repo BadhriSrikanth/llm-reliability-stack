@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Corpus: raw filings and extracted text are reproducible via `python -m llm_reliability.rag.fetch`.
+# The manifest is committed so the exact filing set stays pinned.
+data/raw/
+data/corpus/text/
+data/chroma/
