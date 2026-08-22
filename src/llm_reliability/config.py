@@ -32,18 +32,59 @@ class Settings(BaseSettings):
     max_tokens: int = 4096
     cassette_dir: Path = Path("tests/cassettes")
 
+    # Corpus. SEC requires a User-Agent naming the requester and a contact email;
+    # requests without one are refused.
+    edgar_user_agent: str = ""
+    corpus_tickers: str = "WMT,TGT,COST,KR"
+    corpus_years: int = 3
+    data_dir: Path = Path("data")
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
 
+    @staticmethod
+    def _resolve(path: Path) -> Path:
+        return path if path.is_absolute() else REPO_ROOT / path
+
     @property
     def cassette_path(self) -> Path:
         """Cassette directory, resolved against the repo root when relative."""
-        if self.cassette_dir.is_absolute():
-            return self.cassette_dir
-        return REPO_ROOT / self.cassette_dir
+        return self._resolve(self.cassette_dir)
+
+    @property
+    def data_path(self) -> Path:
+        return self._resolve(self.data_dir)
+
+    @property
+    def raw_path(self) -> Path:
+        """Cached filing HTML. Gitignored — reproduced by `rag.fetch`."""
+        return self.data_path / "raw"
+
+    @property
+    def corpus_path(self) -> Path:
+        """Extracted text plus the manifest that pins which filings are in use."""
+        return self.data_path / "corpus"
+
+    @property
+    def chroma_path(self) -> Path:
+        """Local vector database. Gitignored — rebuilt by `rag.ingest`."""
+        return self.data_path / "chroma"
+
+    @property
+    def tickers(self) -> list[str]:
+        return [t.strip().upper() for t in self.corpus_tickers.split(",") if t.strip()]
+
+    def require_edgar_user_agent(self) -> str:
+        if not self.edgar_user_agent or "@" not in self.edgar_user_agent:
+            raise RuntimeError(
+                "EDGAR_USER_AGENT must name you and a contact email, "
+                'e.g. "Jane Doe jane@example.com". SEC refuses requests without it. '
+                "Set it in .env."
+            )
+        return self.edgar_user_agent
 
     def require_api_key(self) -> str:
         """Return the API key, or explain clearly why the call cannot be made."""
