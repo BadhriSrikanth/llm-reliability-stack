@@ -1,0 +1,1384 @@
+{
+  "date": "2026-09-01",
+  "config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rerank_candidates": 50,
+    "rerank_context_header": true,
+    "chunks_in_store": 5040,
+    "questions_file": "data\\golden\\questions.jsonl",
+    "questions_total": 40,
+    "questions_scored": 30,
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "python": "3.12.10"
+  },
+  "passes": {
+    "unfiltered": {
+      "overall": {
+        "n": 30,
+        "recall_any": {
+          "1": 0.2333,
+          "3": 0.4333,
+          "5": 0.4667,
+          "10": 0.5667
+        },
+        "recall_all": {
+          "1": 0.1667,
+          "3": 0.3333,
+          "5": 0.3667,
+          "10": 0.4667
+        },
+        "mrr": 0.3394
+      },
+      "latency_p50_s": 4.0186,
+      "latency_p95_s": 4.5349,
+      "by_category": {
+        "cross_company": {
+          "n": 10,
+          "recall_any": {
+            "1": 0.0,
+            "3": 0.3,
+            "5": 0.3,
+            "10": 0.5
+          },
+          "recall_all": {
+            "1": 0.0,
+            "3": 0.0,
+            "5": 0.0,
+            "10": 0.2
+          },
+          "mrr": 0.16
+        },
+        "cross_year": {
+          "n": 10,
+          "recall_any": {
+            "1": 0.2,
+            "3": 0.3,
+            "5": 0.4,
+            "10": 0.4
+          },
+          "recall_all": {
+            "1": 0.0,
+            "3": 0.3,
+            "5": 0.4,
+            "10": 0.4
+          },
+          "mrr": 0.2583
+        },
+        "lookup": {
+          "n": 10,
+          "recall_any": {
+            "1": 0.5,
+            "3": 0.7,
+            "5": 0.7,
+            "10": 0.8
+          },
+          "recall_all": {
+            "1": 0.5,
+            "3": 0.7,
+            "5": 0.7,
+            "10": 0.8
+          },
+          "mrr": 0.6
+        }
+      },
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "lookup",
+          "evidence_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "q002",
+          "category": "lookup",
+          "evidence_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "q003",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q004",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q005",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q006",
+          "category": "cross_year",
+          "evidence_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "q007",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            2
+          ]
+        },
+        {
+          "id": "q008",
+          "category": "cross_company",
+          "evidence_ranks": [
+            10,
+            null
+          ]
+        },
+        {
+          "id": "q011",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q012",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q013",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q014",
+          "category": "lookup",
+          "evidence_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "q015",
+          "category": "lookup",
+          "evidence_ranks": [
+            6
+          ]
+        },
+        {
+          "id": "q016",
+          "category": "lookup",
+          "evidence_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "q017",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q018",
+          "category": "cross_year",
+          "evidence_ranks": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "q019",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q020",
+          "category": "cross_year",
+          "evidence_ranks": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "q021",
+          "category": "cross_year",
+          "evidence_ranks": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "q022",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q023",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q024",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q025",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            2
+          ]
+        },
+        {
+          "id": "q026",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q027",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q028",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q029",
+          "category": "cross_company",
+          "evidence_ranks": [
+            6,
+            7
+          ]
+        },
+        {
+          "id": "q030",
+          "category": "cross_company",
+          "evidence_ranks": [
+            3,
+            6
+          ]
+        },
+        {
+          "id": "q031",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q032",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        }
+      ],
+      "misses": [
+        {
+          "id": "q002",
+          "question": "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?",
+          "category": "lookup",
+          "groups": [
+            "walmart_cost_of_sales"
+          ],
+          "evidence_ranks": [
+            null
+          ],
+          "wanted": [
+            "walmart_cost_of_sales: WMT-10K-2026[241599:241915], WMT-10K-2026[339216:339435]"
+          ],
+          "returned": [
+            "WMT-10K-2024[361141:361852] score=9.262",
+            "WMT-10K-2026[299177:299515] score=8.773",
+            "WMT-10K-2025[355202:356240] score=8.363",
+            "WMT-10K-2026[342730:343769] score=8.351",
+            "WMT-10K-2026[343771:344664] score=8.110"
+          ]
+        },
+        {
+          "id": "q004",
+          "question": "How did Kroger's total assets change between February 3, 2024 and January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "kroger_total_assets_2024",
+            "kroger_total_assets_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_total_assets_2024: KR-10K-2024[201952:202573]",
+            "kroger_total_assets_2026: KR-10K-2026[202776:203397]"
+          ],
+          "returned": [
+            "KR-10K-2026[208987:209838] score=6.905",
+            "KR-10K-2024[208120:209032] score=6.823",
+            "KR-10K-2025[191867:192866] score=6.791",
+            "KR-10K-2024[275132:276058] score=6.692",
+            "KR-10K-2024[190921:191928] score=6.653"
+          ]
+        },
+        {
+          "id": "q005",
+          "question": "Target's cost of sales for the fiscal year ended February 3, 2024 was restated. What was it as first reported, and what was it as later reported?",
+          "category": "cross_year",
+          "groups": [
+            "as_first_reported",
+            "as_restated"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "as_first_reported: TGT-10K-2024[78489:78794], TGT-10K-2024[131029:131262]",
+            "as_restated: TGT-10K-2026[104311:104508], TGT-10K-2026[156512:156659], TGT-10K-2026[222133:222425]"
+          ],
+          "returned": [
+            "TGT-10K-2025[157314:158191] score=6.220",
+            "TGT-10K-2024[138861:139738] score=6.138",
+            "TGT-10K-2024[140119:141164] score=5.072",
+            "TGT-10K-2026[102096:102872] score=4.966",
+            "TGT-10K-2025[98095:98542] score=4.819"
+          ]
+        },
+        {
+          "id": "q007",
+          "question": "Which company reported higher total assets in its most recent fiscal year, Kroger or Costco?",
+          "category": "cross_company",
+          "groups": [
+            "costco_total_assets",
+            "kroger_total_assets"
+          ],
+          "evidence_ranks": [
+            null,
+            2
+          ],
+          "wanted": [
+            "costco_total_assets: COST-10K-2025[125943:126484], COST-10K-2025[199340:199564]",
+            "kroger_total_assets: KR-10K-2026[202776:203397]"
+          ],
+          "returned": [
+            "KR-10K-2024[190921:191928] score=3.043",
+            "KR-10K-2026[202744:203689] score=1.427",
+            "KR-10K-2024[201920:202865] score=1.385",
+            "KR-10K-2025[203505:204448] score=1.339",
+            "KR-10K-2026[259752:259921] score=1.281"
+          ]
+        },
+        {
+          "id": "q008",
+          "question": "For the fiscal year ending in early 2026, which company had higher sales, Kroger or Target?",
+          "category": "cross_company",
+          "groups": [
+            "kroger_sales",
+            "target_sales"
+          ],
+          "evidence_ranks": [
+            10,
+            null
+          ],
+          "wanted": [
+            "kroger_sales: KR-10K-2026[101876:101943], KR-10K-2026[126027:126430], KR-10K-2026[131809:131856], KR-10K-2026[205088:205210], KR-10K-2026[237878:238385]",
+            "target_sales: TGT-10K-2026[104311:104447], TGT-10K-2026[156512:156614], TGT-10K-2026[165911:166528], TGT-10K-2026[222133:222212]"
+          ],
+          "returned": [
+            "KR-10K-2026[92556:92887] score=6.583",
+            "KR-10K-2025[125614:125889] score=5.555",
+            "KR-10K-2024[131224:131579] score=5.234",
+            "KR-10K-2026[105954:106227] score=5.225",
+            "KR-10K-2026[91734:92733] score=5.217"
+          ]
+        },
+        {
+          "id": "q014",
+          "question": "What was Kroger's operating profit for the fiscal year ended January 31, 2026?",
+          "category": "lookup",
+          "groups": [
+            "kroger_operating_profit"
+          ],
+          "evidence_ranks": [
+            null
+          ],
+          "wanted": [
+            "kroger_operating_profit: KR-10K-2026[137270:137324], KR-10K-2026[142534:142641], KR-10K-2026[205088:205586]"
+          ],
+          "returned": [
+            "KR-10K-2026[135668:136340] score=9.107",
+            "KR-10K-2025[133721:134358] score=8.214",
+            "KR-10K-2026[136170:137204] score=8.009",
+            "KR-10K-2026[12968:13840] score=7.968",
+            "KR-10K-2024[134487:135110] score=7.944"
+          ]
+        },
+        {
+          "id": "q019",
+          "question": "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "walmart_inventories_2024",
+            "walmart_inventories_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "walmart_inventories_2024: WMT-10K-2024[258793:258988], WMT-10K-2025[250917:251112]",
+            "walmart_inventories_2026: WMT-10K-2026[244060:244257]"
+          ],
+          "returned": [
+            "WMT-10K-2026[256907:257756] score=7.140",
+            "WMT-10K-2025[263270:264119] score=7.012",
+            "WMT-10K-2026[256324:257083] score=5.796",
+            "WMT-10K-2025[237767:238667] score=5.621",
+            "WMT-10K-2025[262687:263446] score=5.470"
+          ]
+        },
+        {
+          "id": "q022",
+          "question": "How much cash did Kroger hold at February 3, 2024 compared with January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "kroger_cash_2024",
+            "kroger_cash_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_cash_2024: KR-10K-2024[201952:202097]",
+            "kroger_cash_2026: KR-10K-2026[202776:202921]"
+          ],
+          "returned": [
+            "KR-10K-2025[157609:158647] score=6.671",
+            "KR-10K-2024[254789:255418] score=6.380",
+            "KR-10K-2026[159001:160016] score=6.359",
+            "KR-10K-2026[209839:210752] score=6.322",
+            "KR-10K-2025[210661:211569] score=6.007"
+          ]
+        },
+        {
+          "id": "q023",
+          "question": "How did Costco's merchandise inventories change between September 3, 2023 and August 31, 2025?",
+          "category": "cross_year",
+          "groups": [
+            "costco_inventories_2023",
+            "costco_inventories_2025"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "costco_inventories_2023: COST-10K-2023[117838:118089], COST-10K-2023[133990:134156]",
+            "costco_inventories_2025: COST-10K-2025[125943:126195], COST-10K-2025[141434:141600]"
+          ],
+          "returned": [
+            "COST-10K-2025[141602:142626] score=6.704",
+            "COST-10K-2025[9046:9948] score=6.672",
+            "COST-10K-2024[9020:9934] score=6.242",
+            "COST-10K-2023[8918:9838] score=6.015",
+            "COST-10K-2023[106116:106836] score=5.798"
+          ]
+        },
+        {
+          "id": "q024",
+          "question": "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "kroger_equity_2024",
+            "kroger_equity_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_equity_2024: KR-10K-2024[203721:203979]",
+            "kroger_equity_2026: KR-10K-2026[204547:204795]"
+          ],
+          "returned": [
+            "KR-10K-2026[189344:190340] score=7.491",
+            "KR-10K-2025[190003:191000] score=6.997",
+            "KR-10K-2024[274266:275305] score=6.774",
+            "KR-10K-2026[273398:274264] score=6.274",
+            "KR-10K-2026[211535:212354] score=6.217"
+          ]
+        },
+        {
+          "id": "q025",
+          "question": "Which company reported higher total assets most recently, Target or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "target_total_assets",
+            "kroger_total_assets"
+          ],
+          "evidence_ranks": [
+            null,
+            2
+          ],
+          "wanted": [
+            "target_total_assets: TGT-10K-2026[158411:158830]",
+            "kroger_total_assets: KR-10K-2026[202776:203397]"
+          ],
+          "returned": [
+            "KR-10K-2026[317179:317900] score=-0.052",
+            "KR-10K-2026[202744:203689] score=-1.293",
+            "KR-10K-2026[99305:100114] score=-1.317",
+            "KR-10K-2024[99802:100824] score=-1.325",
+            "KR-10K-2024[201920:202865] score=-1.331"
+          ]
+        },
+        {
+          "id": "q026",
+          "question": "Which company sold more in its most recent fiscal year, Kroger or Costco?",
+          "category": "cross_company",
+          "groups": [
+            "kroger_sales",
+            "costco_net_sales"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_sales: KR-10K-2026[131809:131856], KR-10K-2026[205088:205210]",
+            "costco_net_sales: COST-10K-2025[92578:92646], COST-10K-2025[95253:95321], COST-10K-2025[124284:124407]"
+          ],
+          "returned": [
+            "KR-10K-2025[90152:90481] score=5.350",
+            "KR-10K-2024[94001:94330] score=5.296",
+            "KR-10K-2025[89343:90327] score=3.061",
+            "KR-10K-2024[93193:94176] score=2.968",
+            "KR-10K-2024[111914:112988] score=2.417"
+          ]
+        },
+        {
+          "id": "q027",
+          "question": "Which company reported higher operating income in its most recent fiscal year, Target or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "target_operating_income",
+            "kroger_operating_profit"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "target_operating_income: TGT-10K-2026[104311:104754], TGT-10K-2026[116110:116198], TGT-10K-2026[156512:156893], TGT-10K-2026[222133:222631]",
+            "kroger_operating_profit: KR-10K-2026[137270:137324], KR-10K-2026[142534:142641], KR-10K-2026[205088:205586]"
+          ],
+          "returned": [
+            "KR-10K-2025[133721:134358] score=3.280",
+            "KR-10K-2024[134487:135110] score=2.534",
+            "KR-10K-2026[338168:339375] score=1.752",
+            "KR-10K-2026[135668:136340] score=1.592",
+            "KR-10K-2026[97678:98203] score=1.521"
+          ]
+        },
+        {
+          "id": "q028",
+          "question": "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "costco_operating_income",
+            "kroger_operating_profit"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "costco_operating_income: COST-10K-2025[124284:124693], COST-10K-2025[198014:198235]",
+            "kroger_operating_profit: KR-10K-2026[137270:137324], KR-10K-2026[142534:142641], KR-10K-2026[205088:205586]"
+          ],
+          "returned": [
+            "KR-10K-2025[133721:134358] score=3.485",
+            "KR-10K-2024[134487:135110] score=2.683",
+            "KR-10K-2025[45545:45723] score=2.538",
+            "KR-10K-2026[105954:106227] score=2.121",
+            "KR-10K-2026[338168:339375] score=1.903"
+          ]
+        },
+        {
+          "id": "q031",
+          "question": "Which company earned more in its most recent fiscal year, Target or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "target_net_earnings",
+            "kroger_net_earnings"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "target_net_earnings: TGT-10K-2026[156512:157138], TGT-10K-2026[157721:157797], TGT-10K-2026[160244:160351], TGT-10K-2026[163255:163372], TGT-10K-2026[222133:222876]",
+            "kroger_net_earnings: KR-10K-2026[101876:102481], KR-10K-2026[119789:119885], KR-10K-2026[205955:206211]"
+          ],
+          "returned": [
+            "KR-10K-2024[102145:102465] score=2.943",
+            "KR-10K-2025[12849:13713] score=2.531",
+            "KR-10K-2024[13191:14057] score=2.254",
+            "KR-10K-2024[93193:94176] score=1.690",
+            "KR-10K-2025[89343:90327] score=1.624"
+          ]
+        },
+        {
+          "id": "q032",
+          "question": "Which company had higher merchandise costs in its most recent fiscal year, Costco or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "costco_merchandise_costs",
+            "kroger_merchandise_costs"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "costco_merchandise_costs: COST-10K-2025[124284:124580], COST-10K-2025[197880:198113]",
+            "kroger_merchandise_costs: KR-10K-2026[131809:132019], KR-10K-2026[205088:205387]"
+          ],
+          "returned": [
+            "KR-10K-2026[239818:240666] score=3.186",
+            "KR-10K-2025[241068:241920] score=3.159",
+            "KR-10K-2024[239504:240352] score=3.156",
+            "COST-10K-2023[86080:86304] score=2.869",
+            "COST-10K-2023[83829:84470] score=2.347"
+          ]
+        }
+      ]
+    },
+    "filtered (ceiling)": {
+      "overall": {
+        "n": 30,
+        "recall_any": {
+          "1": 0.2,
+          "3": 0.3667,
+          "5": 0.5,
+          "10": 0.7333
+        },
+        "recall_all": {
+          "1": 0.1333,
+          "3": 0.3667,
+          "5": 0.4667,
+          "10": 0.4667
+        },
+        "mrr": 0.3312
+      },
+      "latency_p50_s": 4.101,
+      "latency_p95_s": 4.3539,
+      "by_category": {
+        "cross_company": {
+          "n": 10,
+          "recall_any": {
+            "1": 0.0,
+            "3": 0.2,
+            "5": 0.2,
+            "10": 0.8
+          },
+          "recall_all": {
+            "1": 0.0,
+            "3": 0.2,
+            "5": 0.2,
+            "10": 0.2
+          },
+          "mrr": 0.1757
+        },
+        "cross_year": {
+          "n": 10,
+          "recall_any": {
+            "1": 0.2,
+            "3": 0.3,
+            "5": 0.5,
+            "10": 0.6
+          },
+          "recall_all": {
+            "1": 0.0,
+            "3": 0.3,
+            "5": 0.4,
+            "10": 0.4
+          },
+          "mrr": 0.2944
+        },
+        "lookup": {
+          "n": 10,
+          "recall_any": {
+            "1": 0.4,
+            "3": 0.6,
+            "5": 0.8,
+            "10": 0.8
+          },
+          "recall_all": {
+            "1": 0.4,
+            "3": 0.6,
+            "5": 0.8,
+            "10": 0.8
+          },
+          "mrr": 0.5233
+        }
+      },
+      "per_question": [
+        {
+          "id": "q001",
+          "category": "lookup",
+          "evidence_ranks": [
+            5
+          ]
+        },
+        {
+          "id": "q002",
+          "category": "lookup",
+          "evidence_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "q003",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q004",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q005",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            9
+          ]
+        },
+        {
+          "id": "q006",
+          "category": "cross_year",
+          "evidence_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "q007",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            7
+          ]
+        },
+        {
+          "id": "q008",
+          "category": "cross_company",
+          "evidence_ranks": [
+            10,
+            null
+          ]
+        },
+        {
+          "id": "q011",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q012",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q013",
+          "category": "lookup",
+          "evidence_ranks": [
+            2
+          ]
+        },
+        {
+          "id": "q014",
+          "category": "lookup",
+          "evidence_ranks": [
+            null
+          ]
+        },
+        {
+          "id": "q015",
+          "category": "lookup",
+          "evidence_ranks": [
+            3
+          ]
+        },
+        {
+          "id": "q016",
+          "category": "lookup",
+          "evidence_ranks": [
+            5
+          ]
+        },
+        {
+          "id": "q017",
+          "category": "lookup",
+          "evidence_ranks": [
+            1
+          ]
+        },
+        {
+          "id": "q018",
+          "category": "cross_year",
+          "evidence_ranks": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "q019",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q020",
+          "category": "cross_year",
+          "evidence_ranks": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "q021",
+          "category": "cross_year",
+          "evidence_ranks": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "q022",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q023",
+          "category": "cross_year",
+          "evidence_ranks": [
+            4,
+            null
+          ]
+        },
+        {
+          "id": "q024",
+          "category": "cross_year",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q025",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            6
+          ]
+        },
+        {
+          "id": "q026",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q027",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            9
+          ]
+        },
+        {
+          "id": "q028",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            9
+          ]
+        },
+        {
+          "id": "q029",
+          "category": "cross_company",
+          "evidence_ranks": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q030",
+          "category": "cross_company",
+          "evidence_ranks": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "q031",
+          "category": "cross_company",
+          "evidence_ranks": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "q032",
+          "category": "cross_company",
+          "evidence_ranks": [
+            8,
+            null
+          ]
+        }
+      ],
+      "misses": [
+        {
+          "id": "q002",
+          "question": "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?",
+          "category": "lookup",
+          "groups": [
+            "walmart_cost_of_sales"
+          ],
+          "evidence_ranks": [
+            null
+          ],
+          "wanted": [
+            "walmart_cost_of_sales: WMT-10K-2026[241599:241915], WMT-10K-2026[339216:339435]"
+          ],
+          "returned": [
+            "WMT-10K-2026[299177:299515] score=8.773",
+            "WMT-10K-2026[197886:198450] score=8.491",
+            "WMT-10K-2026[342730:343769] score=8.351",
+            "WMT-10K-2026[194469:195418] score=8.314",
+            "WMT-10K-2026[343771:344664] score=8.110"
+          ]
+        },
+        {
+          "id": "q004",
+          "question": "How did Kroger's total assets change between February 3, 2024 and January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "kroger_total_assets_2024",
+            "kroger_total_assets_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_total_assets_2024: KR-10K-2024[201952:202573]",
+            "kroger_total_assets_2026: KR-10K-2026[202776:203397]"
+          ],
+          "returned": [
+            "KR-10K-2026[208987:209838] score=6.905",
+            "KR-10K-2024[208120:209032] score=6.823",
+            "KR-10K-2024[275132:276058] score=6.692",
+            "KR-10K-2024[190921:191928] score=6.653",
+            "KR-10K-2026[273398:274264] score=6.575"
+          ]
+        },
+        {
+          "id": "q005",
+          "question": "Target's cost of sales for the fiscal year ended February 3, 2024 was restated. What was it as first reported, and what was it as later reported?",
+          "category": "cross_year",
+          "groups": [
+            "as_first_reported",
+            "as_restated"
+          ],
+          "evidence_ranks": [
+            null,
+            9
+          ],
+          "wanted": [
+            "as_first_reported: TGT-10K-2024[78489:78794], TGT-10K-2024[131029:131262]",
+            "as_restated: TGT-10K-2026[104311:104508], TGT-10K-2026[156512:156659], TGT-10K-2026[222133:222425]"
+          ],
+          "returned": [
+            "TGT-10K-2024[138861:139738] score=6.138",
+            "TGT-10K-2024[140119:141164] score=5.072",
+            "TGT-10K-2026[102096:102872] score=4.966",
+            "TGT-10K-2024[142599:143524] score=4.846",
+            "TGT-10K-2024[120036:120690] score=4.543"
+          ]
+        },
+        {
+          "id": "q007",
+          "question": "Which company reported higher total assets in its most recent fiscal year, Kroger or Costco?",
+          "category": "cross_company",
+          "groups": [
+            "costco_total_assets",
+            "kroger_total_assets"
+          ],
+          "evidence_ranks": [
+            null,
+            7
+          ],
+          "wanted": [
+            "costco_total_assets: COST-10K-2025[125943:126484], COST-10K-2025[199340:199564]",
+            "kroger_total_assets: KR-10K-2026[202776:203397]"
+          ],
+          "returned": [
+            "KR-10K-2026[191213:192186] score=2.864",
+            "KR-10K-2026[222996:223207] score=2.252",
+            "KR-10K-2026[225120:225594] score=2.055",
+            "KR-10K-2026[148889:149077] score=1.813",
+            "KR-10K-2026[88218:88761] score=1.566"
+          ]
+        },
+        {
+          "id": "q008",
+          "question": "For the fiscal year ending in early 2026, which company had higher sales, Kroger or Target?",
+          "category": "cross_company",
+          "groups": [
+            "kroger_sales",
+            "target_sales"
+          ],
+          "evidence_ranks": [
+            10,
+            null
+          ],
+          "wanted": [
+            "kroger_sales: KR-10K-2026[101876:101943], KR-10K-2026[126027:126430], KR-10K-2026[131809:131856], KR-10K-2026[205088:205210], KR-10K-2026[237878:238385]",
+            "target_sales: TGT-10K-2026[104311:104447], TGT-10K-2026[156512:156614], TGT-10K-2026[165911:166528], TGT-10K-2026[222133:222212]"
+          ],
+          "returned": [
+            "KR-10K-2026[92556:92887] score=6.583",
+            "KR-10K-2026[131014:131807] score=5.293",
+            "KR-10K-2026[105954:106227] score=5.225",
+            "KR-10K-2026[91734:92733] score=5.217",
+            "KR-10K-2026[99936:100743] score=5.197"
+          ]
+        },
+        {
+          "id": "q014",
+          "question": "What was Kroger's operating profit for the fiscal year ended January 31, 2026?",
+          "category": "lookup",
+          "groups": [
+            "kroger_operating_profit"
+          ],
+          "evidence_ranks": [
+            null
+          ],
+          "wanted": [
+            "kroger_operating_profit: KR-10K-2026[137270:137324], KR-10K-2026[142534:142641], KR-10K-2026[205088:205586]"
+          ],
+          "returned": [
+            "KR-10K-2026[135668:136340] score=9.107",
+            "KR-10K-2026[136170:137204] score=8.009",
+            "KR-10K-2026[12968:13840] score=7.968",
+            "KR-10K-2026[104273:105164] score=7.816",
+            "KR-10K-2026[137034:137268] score=7.722"
+          ]
+        },
+        {
+          "id": "q019",
+          "question": "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "walmart_inventories_2024",
+            "walmart_inventories_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "walmart_inventories_2024: WMT-10K-2024[258793:258988], WMT-10K-2025[250917:251112]",
+            "walmart_inventories_2026: WMT-10K-2026[244060:244257]"
+          ],
+          "returned": [
+            "WMT-10K-2026[256907:257756] score=7.140",
+            "WMT-10K-2025[263270:264119] score=7.012",
+            "WMT-10K-2026[256324:257083] score=5.796",
+            "WMT-10K-2025[237767:238667] score=5.621",
+            "WMT-10K-2025[262687:263446] score=5.470"
+          ]
+        },
+        {
+          "id": "q022",
+          "question": "How much cash did Kroger hold at February 3, 2024 compared with January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "kroger_cash_2024",
+            "kroger_cash_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_cash_2024: KR-10K-2024[201952:202097]",
+            "kroger_cash_2026: KR-10K-2026[202776:202921]"
+          ],
+          "returned": [
+            "KR-10K-2024[254789:255418] score=6.380",
+            "KR-10K-2026[159001:160016] score=6.359",
+            "KR-10K-2026[209839:210752] score=6.322",
+            "KR-10K-2026[159840:160520] score=6.179",
+            "KR-10K-2026[281919:282356] score=5.931"
+          ]
+        },
+        {
+          "id": "q023",
+          "question": "How did Costco's merchandise inventories change between September 3, 2023 and August 31, 2025?",
+          "category": "cross_year",
+          "groups": [
+            "costco_inventories_2023",
+            "costco_inventories_2025"
+          ],
+          "evidence_ranks": [
+            4,
+            null
+          ],
+          "wanted": [
+            "costco_inventories_2023: COST-10K-2023[117838:118089], COST-10K-2023[133990:134156]",
+            "costco_inventories_2025: COST-10K-2025[125943:126195], COST-10K-2025[141434:141600]"
+          ],
+          "returned": [
+            "COST-10K-2025[141602:142626] score=6.704",
+            "COST-10K-2025[9046:9948] score=6.672",
+            "COST-10K-2023[8918:9838] score=6.015",
+            "COST-10K-2023[117838:118759] score=5.828",
+            "COST-10K-2023[106116:106836] score=5.798"
+          ]
+        },
+        {
+          "id": "q024",
+          "question": "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?",
+          "category": "cross_year",
+          "groups": [
+            "kroger_equity_2024",
+            "kroger_equity_2026"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_equity_2024: KR-10K-2024[203721:203979]",
+            "kroger_equity_2026: KR-10K-2026[204547:204795]"
+          ],
+          "returned": [
+            "KR-10K-2026[189344:190340] score=7.491",
+            "KR-10K-2024[274266:275305] score=6.774",
+            "KR-10K-2026[273398:274264] score=6.274",
+            "KR-10K-2026[211535:212354] score=6.217",
+            "KR-10K-2024[275132:276058] score=6.190"
+          ]
+        },
+        {
+          "id": "q025",
+          "question": "Which company reported higher total assets most recently, Target or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "target_total_assets",
+            "kroger_total_assets"
+          ],
+          "evidence_ranks": [
+            null,
+            6
+          ],
+          "wanted": [
+            "target_total_assets: TGT-10K-2026[158411:158830]",
+            "kroger_total_assets: KR-10K-2026[202776:203397]"
+          ],
+          "returned": [
+            "KR-10K-2026[317179:317900] score=-0.052",
+            "KR-10K-2026[222996:223207] score=-0.231",
+            "KR-10K-2026[191213:192186] score=-0.841",
+            "KR-10K-2026[148889:149077] score=-1.056",
+            "KR-10K-2026[320482:321238] score=-1.125"
+          ]
+        },
+        {
+          "id": "q026",
+          "question": "Which company sold more in its most recent fiscal year, Kroger or Costco?",
+          "category": "cross_company",
+          "groups": [
+            "kroger_sales",
+            "costco_net_sales"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "kroger_sales: KR-10K-2026[131809:131856], KR-10K-2026[205088:205210]",
+            "costco_net_sales: COST-10K-2025[92578:92646], COST-10K-2025[95253:95321], COST-10K-2025[124284:124407]"
+          ],
+          "returned": [
+            "KR-10K-2026[91734:92733] score=2.318",
+            "KR-10K-2026[12968:13840] score=2.183",
+            "KR-10K-2026[342653:343633] score=2.058",
+            "KR-10K-2026[101508:101829] score=1.858",
+            "KR-10K-2026[105954:106227] score=1.826"
+          ]
+        },
+        {
+          "id": "q027",
+          "question": "Which company reported higher operating income in its most recent fiscal year, Target or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "target_operating_income",
+            "kroger_operating_profit"
+          ],
+          "evidence_ranks": [
+            null,
+            9
+          ],
+          "wanted": [
+            "target_operating_income: TGT-10K-2026[104311:104754], TGT-10K-2026[116110:116198], TGT-10K-2026[156512:156893], TGT-10K-2026[222133:222631]",
+            "kroger_operating_profit: KR-10K-2026[137270:137324], KR-10K-2026[142534:142641], KR-10K-2026[205088:205586]"
+          ],
+          "returned": [
+            "KR-10K-2026[338168:339375] score=1.752",
+            "KR-10K-2026[105954:106227] score=1.693",
+            "KR-10K-2026[135668:136340] score=1.592",
+            "KR-10K-2026[97678:98203] score=1.521",
+            "KR-10K-2026[104273:105164] score=1.315"
+          ]
+        },
+        {
+          "id": "q028",
+          "question": "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "costco_operating_income",
+            "kroger_operating_profit"
+          ],
+          "evidence_ranks": [
+            null,
+            9
+          ],
+          "wanted": [
+            "costco_operating_income: COST-10K-2025[124284:124693], COST-10K-2025[198014:198235]",
+            "kroger_operating_profit: KR-10K-2026[137270:137324], KR-10K-2026[142534:142641], KR-10K-2026[205088:205586]"
+          ],
+          "returned": [
+            "KR-10K-2026[105954:106227] score=2.121",
+            "COST-10K-2025[89508:90146] score=2.007",
+            "KR-10K-2026[338168:339375] score=1.903",
+            "KR-10K-2026[135668:136340] score=1.733",
+            "KR-10K-2026[258286:259024] score=1.657"
+          ]
+        },
+        {
+          "id": "q031",
+          "question": "Which company earned more in its most recent fiscal year, Target or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "target_net_earnings",
+            "kroger_net_earnings"
+          ],
+          "evidence_ranks": [
+            null,
+            null
+          ],
+          "wanted": [
+            "target_net_earnings: TGT-10K-2026[156512:157138], TGT-10K-2026[157721:157797], TGT-10K-2026[160244:160351], TGT-10K-2026[163255:163372], TGT-10K-2026[222133:222876]",
+            "kroger_net_earnings: KR-10K-2026[101876:102481], KR-10K-2026[119789:119885], KR-10K-2026[205955:206211]"
+          ],
+          "returned": [
+            "KR-10K-2026[92556:92887] score=2.831",
+            "KR-10K-2026[12968:13840] score=2.776",
+            "KR-10K-2026[108671:109594] score=2.041",
+            "KR-10K-2026[272161:272611] score=1.716",
+            "KR-10K-2026[101508:101829] score=1.470"
+          ]
+        },
+        {
+          "id": "q032",
+          "question": "Which company had higher merchandise costs in its most recent fiscal year, Costco or Kroger?",
+          "category": "cross_company",
+          "groups": [
+            "costco_merchandise_costs",
+            "kroger_merchandise_costs"
+          ],
+          "evidence_ranks": [
+            8,
+            null
+          ],
+          "wanted": [
+            "costco_merchandise_costs: COST-10K-2025[124284:124580], COST-10K-2025[197880:198113]",
+            "kroger_merchandise_costs: KR-10K-2026[131809:132019], KR-10K-2026[205088:205387]"
+          ],
+          "returned": [
+            "KR-10K-2026[239056:239990] score=3.665",
+            "KR-10K-2026[239818:240666] score=3.186",
+            "KR-10K-2026[105954:106227] score=2.178",
+            "COST-10K-2025[21462:22473] score=2.146",
+            "COST-10K-2025[9046:9948] score=1.930"
+          ]
+        }
+      ]
+    }
+  }
+}

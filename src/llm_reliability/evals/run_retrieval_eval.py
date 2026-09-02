@@ -34,7 +34,9 @@ from llm_reliability.evals.retrieval_metrics import (
     score,
     score_by_category,
 )
+from llm_reliability.rag import rerank
 from llm_reliability.rag.embeddings import LocalEmbedder
+from llm_reliability.rag.rerank import CrossEncoderReranker, RerankingRetriever
 from llm_reliability.rag.retrieval import Retrieval, Retriever
 from llm_reliability.rag.store import ChunkStore
 
@@ -46,6 +48,8 @@ class Pass:
     overall: Metrics
     per_category: dict[str, Metrics]
     misses: list[dict[str, Any]]
+    latency_p50_s: float
+    latency_p95_s: float
 
 
 def rank_evidence(retrieval: Retrieval, question: GoldenQuestion) -> tuple[int | None, ...]:
@@ -82,7 +86,7 @@ def _doc_filter(question: GoldenQuestion) -> dict[str, Any] | None:
 
 def run_pass(
     name: str,
-    retriever: Retriever,
+    retriever: Retriever | RerankingRetriever,
     questions: list[GoldenQuestion],
     ks: tuple[int, ...],
     filtered: bool,
@@ -90,6 +94,7 @@ def run_pass(
     max_k = max(ks)
     results: list[QuestionResult] = []
     misses: list[dict[str, Any]] = []
+    latencies: list[float] = []
 
     for question in questions:
         if not question.answerable:
@@ -97,6 +102,7 @@ def run_pass(
 
         where = _doc_filter(question) if filtered else None
         retrieval = retriever.search(question.question, k=max_k, where=where)
+        latencies.append(retrieval.latency_s)
         ranks = rank_evidence(retrieval, question)
         result = QuestionResult(
             question_id=question.id, category=question.category, evidence_ranks=ranks
@@ -127,13 +133,25 @@ def run_pass(
                 }
             )
 
+    ordered = sorted(latencies)
     return Pass(
         name=name,
         results=results,
         overall=score(results, ks),
         per_category=score_by_category(results, ks),
         misses=misses,
+        latency_p50_s=_percentile(ordered, 0.50),
+        latency_p95_s=_percentile(ordered, 0.95),
     )
+
+
+def _percentile(ordered: list[float], fraction: float) -> float:
+    """Nearest-rank percentile. Reranking trades speed for quality and the trade
+    should be visible rather than assumed."""
+    if not ordered:
+        return 0.0
+    index = min(len(ordered) - 1, int(round(fraction * (len(ordered) - 1))))
+    return ordered[index]
 
 
 def _table(run: Pass, ks: tuple[int, ...]) -> str:
@@ -147,6 +165,7 @@ def _table(run: Pass, ks: tuple[int, ...]) -> str:
         anys = " ".join(f"{metrics.recall_any[k]:6.2f}" for k in ks)
         alls = " ".join(f"{metrics.recall_all[k]:6.2f}" for k in ks)
         lines.append(f"{name:<16}{anys}  {alls}  {metrics.mrr:6.3f}  {metrics.n:3d}")
+    lines.append(f"latency p50 {run.latency_p50_s:.3f}s  p95 {run.latency_p95_s:.3f}s")
     return "\n".join(lines)
 
 
@@ -155,6 +174,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k", default="1,3,5,10", help="cutoffs, comma separated")
     parser.add_argument("--show-misses", action="store_true", help="print what came back instead")
     parser.add_argument("--out", type=Path, default=None, help="results JSON path")
+    parser.add_argument(
+        "--rerank",
+        nargs="?",
+        const=rerank.DEFAULT_MODEL,
+        default=None,
+        metavar="MODEL",
+        help=f"rerank with a cross-encoder (default {rerank.DEFAULT_MODEL})",
+    )
+    parser.add_argument(
+        "--candidates",
+        type=int,
+        default=rerank.DEFAULT_CANDIDATES,
+        help="candidates fetched before reranking",
+    )
+    parser.add_argument(
+        "--no-context-header",
+        action="store_true",
+        help="rerank the bare filing text instead of the chunk's provenance header plus text",
+    )
     args = parser.parse_args(argv)
 
     ks = tuple(sorted({int(k) for k in args.k.split(",")}))
@@ -168,17 +206,32 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     embedder = LocalEmbedder()
-    retriever = Retriever(embedder, store)
+    backend: Retriever | RerankingRetriever = Retriever(embedder, store)
+    if args.rerank:
+        backend = RerankingRetriever(
+            retriever=backend,
+            reranker=CrossEncoderReranker(
+                model_name=args.rerank,
+                use_context_header=not args.no_context_header,
+            ),
+            candidates=args.candidates,
+        )
 
     answerable = [q for q in questions if q.answerable]
+    stage = (
+        f"rerank={args.rerank} candidates={args.candidates} "
+        f"header={not args.no_context_header}"
+        if args.rerank
+        else "rerank=off"
+    )
     print(
         f"{len(questions)} questions ({len(answerable)} answerable, scored), "
-        f"{store.count()} chunks, k={ks}\n"
+        f"{store.count()} chunks, k={ks}, {stage}\n"
     )
 
     passes = [
-        run_pass("unfiltered", retriever, questions, ks, filtered=False),
-        run_pass("filtered (ceiling)", retriever, questions, ks, filtered=True),
+        run_pass("unfiltered", backend, questions, ks, filtered=False),
+        run_pass("filtered (ceiling)", backend, questions, ks, filtered=True),
     ]
 
     for run in passes:
@@ -210,6 +263,9 @@ def main(argv: list[str] | None = None) -> int:
                 "date": str(date.today()),
                 "config": {
                     "embedding_model": embedder.model_name,
+                    "rerank_model": args.rerank,
+                    "rerank_candidates": args.candidates if args.rerank else None,
+                    "rerank_context_header": (not args.no_context_header) if args.rerank else None,
                     "chunks_in_store": store.count(),
                     "questions_file": str(questions_path.relative_to(settings.data_path.parent)),
                     "questions_total": len(questions),
@@ -220,6 +276,8 @@ def main(argv: list[str] | None = None) -> int:
                 "passes": {
                     run.name: {
                         "overall": run.overall.as_dict(),
+                        "latency_p50_s": round(run.latency_p50_s, 4),
+                        "latency_p95_s": round(run.latency_p95_s, 4),
                         "by_category": {c: m.as_dict() for c, m in run.per_category.items()},
                         "per_question": [
                             {
