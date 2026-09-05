@@ -21,7 +21,7 @@ import argparse
 import json
 import platform
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -34,8 +34,12 @@ from llm_reliability.evals.retrieval_metrics import (
     score,
     score_by_category,
 )
+from llm_reliability.rag import rerank
 from llm_reliability.rag.embeddings import LocalEmbedder
+from llm_reliability.rag.multidoc import MultiDocRetriever
+from llm_reliability.rag.rerank import CrossEncoderReranker, RerankingRetriever
 from llm_reliability.rag.retrieval import Retrieval, Retriever
+from llm_reliability.rag.routing import MetadataRouter, load_filings
 from llm_reliability.rag.store import ChunkStore
 
 
@@ -46,6 +50,26 @@ class Pass:
     overall: Metrics
     per_category: dict[str, Metrics]
     misses: list[dict[str, Any]]
+    latency_p50_s: float
+    latency_p95_s: float
+    routing: list[dict[str, Any]] = field(default_factory=list)
+
+    @property
+    def routing_summary(self) -> dict[str, float] | None:
+        """Mean routing recall and precision, plus how often the route was exact.
+
+        Recall is the number that matters: a filing the router omitted cannot be
+        searched, and the question drops to zero. Low precision only widens the
+        search, which is survivable.
+        """
+        if not self.routing:
+            return None
+        n = len(self.routing)
+        return {
+            "recall": sum(r["recall"] for r in self.routing) / n,
+            "precision": sum(r["precision"] for r in self.routing) / n,
+            "exact": sum(1.0 for r in self.routing if not r["unreachable_groups"]) / n,
+        }
 
 
 def rank_evidence(retrieval: Retrieval, question: GoldenQuestion) -> tuple[int | None, ...]:
@@ -82,7 +106,7 @@ def _doc_filter(question: GoldenQuestion) -> dict[str, Any] | None:
 
 def run_pass(
     name: str,
-    retriever: Retriever,
+    retriever: Retriever | RerankingRetriever | MultiDocRetriever,
     questions: list[GoldenQuestion],
     ks: tuple[int, ...],
     filtered: bool,
@@ -90,6 +114,8 @@ def run_pass(
     max_k = max(ks)
     results: list[QuestionResult] = []
     misses: list[dict[str, Any]] = []
+    latencies: list[float] = []
+    routing: list[dict[str, Any]] = []
 
     for question in questions:
         if not question.answerable:
@@ -97,6 +123,35 @@ def run_pass(
 
         where = _doc_filter(question) if filtered else None
         retrieval = retriever.search(question.question, k=max_k, where=where)
+        latencies.append(retrieval.latency_s)
+
+        # Routing can fail in its own distinctive way, so it is scored separately
+        # rather than inferred from recall. The spans give ground truth for free.
+        route = getattr(retriever, "last_route", None)
+        if route is not None and not filtered:
+            needed = set(question.doc_ids)
+            routed = set(route.doc_ids)
+            # Recall is measured over evidence *groups*, not documents. A figure
+            # stated in three filings is one requirement, and routing to any one of
+            # them satisfies it - counting documents would penalise a route that
+            # omitted a redundant alternative and understate the router.
+            reachable = [
+                group
+                for group in question.groups
+                if any(s.doc_id in routed for s in question.alternatives(group))
+            ]
+            unreachable = [g for g in question.groups if g not in reachable]
+            routing.append(
+                {
+                    "id": question.id,
+                    "needed": sorted(needed),
+                    "routed": sorted(routed),
+                    "unreachable_groups": unreachable,
+                    "recall": len(reachable) / len(question.groups) if question.groups else 1.0,
+                    "precision": len(needed & routed) / len(routed) if routed else 0.0,
+                }
+            )
+
         ranks = rank_evidence(retrieval, question)
         result = QuestionResult(
             question_id=question.id, category=question.category, evidence_ranks=ranks
@@ -127,13 +182,26 @@ def run_pass(
                 }
             )
 
+    ordered = sorted(latencies)
     return Pass(
         name=name,
         results=results,
         overall=score(results, ks),
         per_category=score_by_category(results, ks),
         misses=misses,
+        latency_p50_s=_percentile(ordered, 0.50),
+        latency_p95_s=_percentile(ordered, 0.95),
+        routing=routing,
     )
+
+
+def _percentile(ordered: list[float], fraction: float) -> float:
+    """Nearest-rank percentile. Reranking trades speed for quality and the trade
+    should be visible rather than assumed."""
+    if not ordered:
+        return 0.0
+    index = min(len(ordered) - 1, int(round(fraction * (len(ordered) - 1))))
+    return ordered[index]
 
 
 def _table(run: Pass, ks: tuple[int, ...]) -> str:
@@ -147,6 +215,13 @@ def _table(run: Pass, ks: tuple[int, ...]) -> str:
         anys = " ".join(f"{metrics.recall_any[k]:6.2f}" for k in ks)
         alls = " ".join(f"{metrics.recall_all[k]:6.2f}" for k in ks)
         lines.append(f"{name:<16}{anys}  {alls}  {metrics.mrr:6.3f}  {metrics.n:3d}")
+    lines.append(f"latency p50 {run.latency_p50_s:.3f}s  p95 {run.latency_p95_s:.3f}s")
+    summary = run.routing_summary
+    if summary:
+        lines.append(
+            f"routing  recall {summary['recall']:.2f}  "
+            f"precision {summary['precision']:.2f}  exact {summary['exact']:.2f}"
+        )
     return "\n".join(lines)
 
 
@@ -155,6 +230,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k", default="1,3,5,10", help="cutoffs, comma separated")
     parser.add_argument("--show-misses", action="store_true", help="print what came back instead")
     parser.add_argument("--out", type=Path, default=None, help="results JSON path")
+    parser.add_argument(
+        "--rerank",
+        nargs="?",
+        const=rerank.DEFAULT_MODEL,
+        default=None,
+        metavar="MODEL",
+        help=f"rerank with a cross-encoder (default {rerank.DEFAULT_MODEL})",
+    )
+    parser.add_argument(
+        "--candidates",
+        type=int,
+        default=rerank.DEFAULT_CANDIDATES,
+        help="candidates fetched before reranking",
+    )
+    parser.add_argument(
+        "--no-context-header",
+        action="store_true",
+        help="rerank the bare filing text instead of the chunk's provenance header plus text",
+    )
+    parser.add_argument(
+        "--route",
+        action="store_true",
+        help="route each question to filings and search them separately, merging round-robin",
+    )
+    parser.add_argument(
+        "--max-documents",
+        type=int,
+        default=6,
+        help="most filings a single question may be routed to",
+    )
     args = parser.parse_args(argv)
 
     ks = tuple(sorted({int(k) for k in args.k.split(",")}))
@@ -168,17 +273,44 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     embedder = LocalEmbedder()
-    retriever = Retriever(embedder, store)
+    backend: Retriever | RerankingRetriever | MultiDocRetriever = Retriever(embedder, store)
+    if args.rerank:
+        backend = RerankingRetriever(
+            retriever=backend,
+            reranker=CrossEncoderReranker(
+                model_name=args.rerank,
+                use_context_header=not args.no_context_header,
+            ),
+            candidates=args.candidates,
+        )
+
+    # Routing wraps the reranking backend rather than the other way round, so each
+    # filing's results are reranked *before* the merge. Reranking the merged list
+    # would let the cross-encoder re-sort by score and rebuild the very imbalance
+    # the merge exists to prevent.
+    if args.route:
+        backend = MultiDocRetriever(
+            router=MetadataRouter(load_filings(settings.corpus_path / "manifest.json")),
+            backend=backend,
+            max_documents=args.max_documents,
+        )
 
     answerable = [q for q in questions if q.answerable]
+    stage = (
+        f"rerank={args.rerank} candidates={args.candidates} "
+        f"header={not args.no_context_header}"
+        if args.rerank
+        else "rerank=off"
+    )
+    stage += f", route={'on' if args.route else 'off'}"
     print(
         f"{len(questions)} questions ({len(answerable)} answerable, scored), "
-        f"{store.count()} chunks, k={ks}\n"
+        f"{store.count()} chunks, k={ks}, {stage}\n"
     )
 
     passes = [
-        run_pass("unfiltered", retriever, questions, ks, filtered=False),
-        run_pass("filtered (ceiling)", retriever, questions, ks, filtered=True),
+        run_pass("routed" if args.route else "unfiltered", backend, questions, ks, filtered=False),
+        run_pass("oracle (ceiling)", backend, questions, ks, filtered=True),
     ]
 
     for run in passes:
@@ -210,6 +342,11 @@ def main(argv: list[str] | None = None) -> int:
                 "date": str(date.today()),
                 "config": {
                     "embedding_model": embedder.model_name,
+                    "rerank_model": args.rerank,
+                    "rerank_candidates": args.candidates if args.rerank else None,
+                    "rerank_context_header": (not args.no_context_header) if args.rerank else None,
+                    "routing": bool(args.route),
+                    "max_documents": args.max_documents if args.route else None,
                     "chunks_in_store": store.count(),
                     "questions_file": str(questions_path.relative_to(settings.data_path.parent)),
                     "questions_total": len(questions),
@@ -220,6 +357,10 @@ def main(argv: list[str] | None = None) -> int:
                 "passes": {
                     run.name: {
                         "overall": run.overall.as_dict(),
+                        "routing_summary": run.routing_summary,
+                        "routing": run.routing,
+                        "latency_p50_s": round(run.latency_p50_s, 4),
+                        "latency_p95_s": round(run.latency_p95_s, 4),
                         "by_category": {c: m.as_dict() for c, m in run.per_category.items()},
                         "per_question": [
                             {
