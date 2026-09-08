@@ -110,11 +110,6 @@ justified.
   memory; the exclusion rate goes in the README. **This is the first thing to spend credits
   on**, before the baseline — a flattering baseline on a contaminated set is
   indistinguishable from a real one.
-- **The real client has never called the API.** `anthropic_client.py` is untested against
-  Anthropic. The refusal-fallback path in particular catches any `BadRequestError` on the
-  first call and blames fallbacks, which would mask a genuinely malformed request. Narrow
-  it once there is a key to test against — and make the very first call a single
-  deliberate one you inspect, not a 40-question batch.
 - **`--no-context-header` is built and has never been run.** Every reranking run scored the
   chunk's provenance header along with its text, so whether the header helps is an open
   question, not a result. A flag's existence tends to imply someone tested both sides.
@@ -130,6 +125,14 @@ justified.
   means the router's offset handling is exercised by unit tests and **never by the metric**.
 
 ## Settled by measurement — do not relitigate
+
+- **The real client works.** `anthropic_client.py` called the API for the first time on
+  2026-09-01: `claude-opus-5` returned the expected text, `stop_reason` `end_turn`, 43 in /
+  8 out, $0.000415, 2.6s. The account accepts the `server-side-fallback-2026-07-01` beta,
+  so the client did **not** degrade to the plain endpoint — meaning the `BadRequestError`
+  handler that would have masked a malformed request never fired. Cost estimation returns a
+  non-zero figure and the returned model id matches config. Latency is ~2.6s of largely
+  fixed per-call overhead, which is what a two-call critic loop will pay twice.
 
 - **Retrieval is no longer the bottleneck it was.** Phase 2c took unfiltered `recall_any@5`
   from 0.23 to 0.57 and MRR from 0.130 to 0.438, in three measured steps: cross-encoder
