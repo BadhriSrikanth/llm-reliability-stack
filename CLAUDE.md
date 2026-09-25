@@ -82,7 +82,7 @@ done, not after.
 | 1 | Baseline RAG — deliberately linear, no critic | done — PR #2, 12 filings, 5,040 chunks |
 | 2a | Golden dataset + retrieval eval → **baseline numbers** | done — PR #3, 40 questions, recall@5 0.23 |
 | 2c | Retrieval: reranking, routing, per-document search | done — recall@5 **0.57**, MRR **0.438** |
-| 2b | Answer-quality metrics: hallucination, relevancy, abstention | **next — blocked on API credits** |
+| 2b | Answer-quality metrics: hallucination, relevancy, abstention | **in progress** — contamination measured, golden set needs rebuilding first |
 | 3 | LangGraph self-healing loop → measure the delta | |
 | 4 | Guardrails gateway | |
 | 5 | CI gate + dashboard | |
@@ -102,22 +102,25 @@ justified.
 
 ## Open questions
 
-- **Contamination is unmeasured.** The corpus is SEC 10-K filings (Walmart, Target,
-  Costco, Kroger — three years each), chosen because the metric that matters depends on
-  the corpus containing facts the model does *not* already know. If it does know them, the
-  hallucination rate measures nothing and fails in the flattering direction. Phase 2b runs
-  every candidate question with retrieval disabled and excludes anything answered from
-  memory; the exclusion rate goes in the README. **This is the first thing to spend credits
-  on**, before the baseline — a flattering baseline on a contaminated set is
-  indistinguishable from a real one.
+- **The golden set must be rebuilt before any answer-quality baseline.** Contamination is
+  now measured (below): **15 of 30 answerable questions are unusable**, leaving 15. New
+  questions must come from the January 2026 filings and use line items that moved **more
+  than 2%** year over year, so a wrong-year answer fails the grader. Costco cannot be used
+  at all. Until that is done, a hallucination number would rest on 15 questions across
+  three categories.
 - **`--no-context-header` is built and has never been run.** Every reranking run scored the
   chunk's provenance header along with its text, so whether the header helps is an open
   question, not a result. A flag's existence tends to imply someone tested both sides.
-- **The golden set is thin.** 40 questions, 30 answerable, 10 per category — so one
-  question moves a category by 0.10. Enough to trust a 0.00 or a 10/10; not enough for a
-  two-decimal claim. Widening past 100 is Phase 6, and it should happen *after* the
-  contamination check rather than before, so 60 more questions are not hand-labelled into
-  a set that turns out to need rebuilding.
+- **The golden set is thin, and now thinner.** 40 questions, 30 answerable, minus 15
+  contaminated. One question moves a category a long way. Widening past 100 is Phase 6;
+  doing it *after* the contamination check was the right call — 60 more questions would
+  have been hand-labelled into a set that needed rebuilding anyway.
+- **q005 cannot be graded by figure matching.** Target's cost of sales as first reported
+  (77,736) and as restated (77,828) are 0.1% apart, inside the exact tolerance, so one
+  rounded answer matches both. Reword it around the *fact* of the restatement, or drop it.
+- **"unanswerable, answered" over-counts.** The contamination report flags any dollar
+  figure in an answer, including context offered while declining. It does not affect
+  exclusions, but read the answers before using that count for anything.
 - **Fiscal-year names disagree across the corpus.** Target and Kroger label a fiscal year
   by its *starting* calendar year, so `KR-10K-2026` is Kroger's "fiscal 2025"; Walmart and
   Costco match our `doc_id`. Walmart's fiscal 2026 and Kroger's fiscal 2025 are the same
@@ -125,6 +128,23 @@ justified.
   means the router's offset handling is exercised by unit tests and **never by the metric**.
 
 ## Settled by measurement — do not relitigate
+
+- **The model's knowledge boundary runs straight through the corpus.** Measured 2026-09-14,
+  40 questions x 3 runs, no documents, 120/120 valid, $2.11. `claude-opus-5` knows the
+  Walmart/Target/Kroger years ending **Jan–Feb 2025 and earlier**, and **Costco's August
+  2025** year-end; it does **not** know the years ending **January 2026**. Every partially
+  contaminated question is the same shape — the 2024 half known exactly, the 2026 half
+  unknown — and every question that survived is a January 2026 figure. Consequences:
+  usable questions must come from `WMT-10K-2026`, `TGT-10K-2026`, `KR-10K-2026`, and
+  **Costco is unusable** until a filing after the boundary exists.
+- **Contamination is not only memorisation.** It is anything the model can produce without
+  retrieval. It derived Kroger's 53-week year from the fiscal calendar, and extrapolated
+  Walmart's FY2026 revenue from guidance to within 0.44%. Both count.
+- **A figure-matching grader cannot separate adjacent years on a flat line item.** 8 of the
+  15 exclusions matched on the *previous* year's figure. Those questions stay excluded, not
+  because the model remembers them but because the Phase 2b grader uses the same tolerance:
+  a no-retrieval answer quoting last year passes, and so would a pipeline that retrieved
+  the wrong year's filing. Pick line items that move more than 2% a year.
 
 - **The real client works.** `anthropic_client.py` called the API for the first time on
   2026-09-01: `claude-opus-5` returned the expected text, `stop_reason` `end_turn`, 43 in /
