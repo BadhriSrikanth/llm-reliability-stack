@@ -322,6 +322,56 @@ def collect_answers(
     return answers
 
 
+def merge_saved(paths: list[Path]) -> tuple[list[RawAnswer], int, list[str]]:
+    """Combine the answers from several result files into one set.
+
+    Used when a batch of new questions was verified on its own: two valid runs of the
+    same model under the same prompt and tolerance are equivalent to one run over both,
+    so they can be merged rather than paying to ask everything again.
+
+    Refuses to merge runs that are not comparable - a different model, prompt or
+    tolerance would make the combined verdicts meaningless - or any run containing
+    answers that did not finish.
+    """
+    answers: list[RawAnswer] = []
+    seen: set[tuple[str, int]] = set()
+    runs = 0
+    signature: tuple[str, str, float, float] | None = None
+    provenance: list[str] = []
+
+    for path in paths:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        current = (
+            data["model"],
+            data["system_prompt"],
+            data["tolerance"]["exact"],
+            data["tolerance"]["rough"],
+        )
+        if signature is None:
+            signature = current
+        elif current != signature:
+            raise ValueError(f"{path} was produced under different settings; refusing to merge")
+
+        loaded = [RawAnswer(**a) for a in data["answers"]]
+        invalid = [a for a in loaded if not a.valid]
+        if invalid:
+            raise ValueError(
+                f"{path} contains {len(invalid)} invalid runs; re-run it before merging"
+            )
+
+        for answer in loaded:
+            key = (answer.question_id, answer.run)
+            if key in seen:
+                raise ValueError(f"{answer.question_id} run {answer.run} appears in two files")
+            seen.add(key)
+            answers.append(answer)
+
+        runs = max(runs, int(data["runs"]))
+        provenance.append(f"{Path(path).name} ({data['date']}, {len(loaded)} answers)")
+
+    return answers, runs, provenance
+
+
 def load_exclusions(path: Path) -> set[str]:
     """Question ids to skip when scoring answer quality for the model this file is for.
 
@@ -406,6 +456,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="re-score saved answers without calling the model (after editing overrides)",
     )
+    parser.add_argument(
+        "--merge-from",
+        nargs="+",
+        type=Path,
+        default=None,
+        metavar="FILE",
+        help="combine answers from several result files instead of calling the model",
+    )
     parser.add_argument("--quiet", action="store_true", help="skip printing every answer")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
@@ -422,7 +480,15 @@ def main(argv: list[str] | None = None) -> int:
         questions = [q for q in all_questions if q.id in wanted]
     out = args.out or results_path(settings.data_path, model)
 
-    if args.rescore:
+    provenance: list[str] = []
+    if args.merge_from:
+        answers, runs, provenance = merge_saved(args.merge_from)
+        merged_ids = {a.question_id for a in answers}
+        questions = [q for q in questions if q.id in merged_ids]
+        print(f"merging {len(answers)} answers over {len(questions)} questions - no model calls")
+        for line in provenance:
+            print(f"  from {line}")
+    elif args.rescore:
         saved = json.loads(out.read_text(encoding="utf-8"))
         answers = [RawAnswer(**a) for a in saved["answers"]]
         runs = saved["runs"]
@@ -483,7 +549,8 @@ def main(argv: list[str] | None = None) -> int:
                 "model": model,
                 "date": str(date.today()),
                 "runs": runs,
-                "max_tokens": None if args.rescore else args.max_tokens,
+                "max_tokens": None if (args.rescore or args.merge_from) else args.max_tokens,
+                "merged_from": provenance or None,
                 "question_ids": [q.id for q in questions],
                 "system_prompt": SYSTEM_PROMPT,
                 "tolerance": {"exact": EXACT_TOLERANCE, "rough": ROUGH_TOLERANCE},

@@ -20,6 +20,7 @@ from llm_reliability.evals.contamination import (
     collect_answers,
     declined,
     load_exclusions,
+    merge_saved,
     score_question,
 )
 from llm_reliability.evals.golden import GoldenQuestion, Span
@@ -311,3 +312,56 @@ def test_exclusions_load_only_contaminated_ids(tmp_path: Path):
         {"id": "q009", "verdict": "unanswerable_answered"},
     ]}), encoding="utf-8")
     assert load_exclusions(path) == {"q003"}
+
+
+# --- merging two valid runs instead of paying to re-ask everything -------------------
+
+
+def _result_file(tmp_path: Path, name: str, answers: list[RawAnswer], **overrides) -> Path:
+    from dataclasses import asdict
+
+    payload = {
+        "model": "claude-opus-5",
+        "date": "2026-09-26",
+        "runs": 3,
+        "system_prompt": SYSTEM_PROMPT,
+        "tolerance": {"exact": 0.005, "rough": 0.02},
+        "answers": [asdict(a) for a in answers],
+    }
+    payload.update(overrides)
+    path = tmp_path / name
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    return path
+
+
+def test_merging_combines_answers_from_both_files(tmp_path: Path):
+    a = _result_file(tmp_path, "a.json", _answers("q003", "one", "two"))
+    b = _result_file(tmp_path, "b.json", _answers("q041", "three"))
+    answers, runs, provenance = merge_saved([a, b])
+
+    assert len(answers) == 3
+    assert runs == 3
+    assert len(provenance) == 2
+
+
+def test_merging_refuses_files_from_different_settings(tmp_path: Path):
+    a = _result_file(tmp_path, "a.json", _answers("q003", "one"))
+    b = _result_file(tmp_path, "b.json", _answers("q041", "two"), system_prompt="something else")
+    with pytest.raises(ValueError):
+        merge_saved([a, b])
+
+
+def test_merging_refuses_a_file_with_invalid_runs(tmp_path: Path):
+    # The whole point of merging is that both runs were sound. A truncated answer in
+    # either one would make the combined verdicts untrustworthy.
+    a = _result_file(tmp_path, "a.json", _answers("q003", "one"))
+    b = _result_file(tmp_path, "b.json", [_run("q041", 1, "", stop_reason="max_tokens")])
+    with pytest.raises(ValueError):
+        merge_saved([a, b])
+
+
+def test_merging_refuses_the_same_run_twice(tmp_path: Path):
+    a = _result_file(tmp_path, "a.json", _answers("q003", "one"))
+    b = _result_file(tmp_path, "b.json", _answers("q003", "one"))
+    with pytest.raises(ValueError):
+        merge_saved([a, b])
