@@ -105,9 +105,6 @@ justified.
 - **`--no-context-header` is built and has never been run.** Every reranking run scored the
   chunk's provenance header along with its text, so whether the header helps is an open
   question, not a result. A flag's existence tends to imply someone tested both sides.
-- **`--no-context-header` is built and has never been run.** Every reranking run scored the
-  chunk's provenance header along with its text, so whether the header helps is an open
-  question, not a result. A flag's existence tends to imply someone tested both sides.
 - **The golden set is thin.** 55 questions, 45 answerable, 15 contaminated, **30 usable —
   10 per category**. One question still moves a category by 0.10. Widening past 100 is
   Phase 6; doing it *after* the contamination check was the right call, since 60 more
