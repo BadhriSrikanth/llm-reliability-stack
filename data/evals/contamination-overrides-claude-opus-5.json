@@ -1,0 +1,6 @@
+{
+  "q049": {
+    "verdict": "partial",
+    "reason": "False positive from a figure that round-tripped. All three runs state outright that January 31, 2026 is past the model's knowledge cutoff. The match on the 2026 group came from '$24.2 billion at January 28, 2023', quoted as context for the 2024 figure: Kroger's net PP&E went 24.2B -> 25,230 -> 25,703 -> 24,260, so the 2022 value sits 0.25% from the 2026 one. The 2024 half is genuinely known, the 2026 half is not, so this is partial - the same shape as the other four straddle questions."
+  }
+}

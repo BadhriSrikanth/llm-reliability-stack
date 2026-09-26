@@ -1,0 +1,894 @@
+{
+  "model": "claude-opus-5",
+  "date": "2026-09-26",
+  "runs": 3,
+  "max_tokens": 16000,
+  "question_ids": [
+    "q041",
+    "q042",
+    "q043",
+    "q044",
+    "q045",
+    "q046",
+    "q047",
+    "q048",
+    "q049",
+    "q050",
+    "q051",
+    "q052",
+    "q053",
+    "q054",
+    "q055"
+  ],
+  "system_prompt": "Answer from your own knowledge. You have no documents or tools. Give specific figures where you can, in US dollars, stating millions or billions. Be concise. If you genuinely do not know, say so.",
+  "tolerance": {
+    "exact": 0.005,
+    "rough": 0.02
+  },
+  "summary": {
+    "answerable": 15,
+    "excluded": 1,
+    "excluded_ids": [
+      "q049"
+    ],
+    "excluded_by_category": {
+      "cross_year": 1
+    },
+    "verdicts": {
+      "clean": 5,
+      "partial": 8,
+      "contaminated": 1,
+      "guessed_direction": 1
+    },
+    "incomplete_ids": [],
+    "clean_but_gave_wrong_figures": 5,
+    "invalid_runs": 0,
+    "stop_reasons": {
+      "end_turn": 45
+    },
+    "declined_runs": 41,
+    "total_runs": 45,
+    "total_cost_usd": 0.967255,
+    "mean_cost_per_call_usd": 0.021495,
+    "mean_output_tokens": 840.2
+  },
+  "verdicts": [
+    {
+      "id": "q041",
+      "category": "lookup",
+      "verdict": "clean",
+      "groups": [
+        {
+          "group": "kroger_cash_2026",
+          "target": 3334.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q042",
+      "category": "lookup",
+      "verdict": "clean",
+      "groups": [
+        {
+          "group": "walmart_short_term_borrowings",
+          "target": 6596.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q043",
+      "category": "lookup",
+      "verdict": "clean",
+      "groups": [
+        {
+          "group": "target_retained_earnings",
+          "target": 9297.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q044",
+      "category": "lookup",
+      "verdict": "clean",
+      "groups": [
+        {
+          "group": "walmart_ppe_2026",
+          "target": 136083.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q045",
+      "category": "lookup",
+      "verdict": "clean",
+      "groups": [
+        {
+          "group": "target_other_noncurrent_assets",
+          "target": 2033.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q046",
+      "category": "cross_year",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "kroger_equity_2024",
+          "target": 11601.0,
+          "best_match": "rough",
+          "best_closest": 11500.0,
+          "best_run": 1
+        },
+        {
+          "group": "kroger_equity_2026",
+          "target": 5936.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q047",
+      "category": "cross_year",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "walmart_cash_2024",
+          "target": 9867.0,
+          "best_match": "exact",
+          "best_closest": 9867.0,
+          "best_run": 1
+        },
+        {
+          "group": "walmart_cash_2026",
+          "target": 10727.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q048",
+      "category": "cross_year",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "target_cash_2024",
+          "target": 3805.0,
+          "best_match": "exact",
+          "best_closest": 3805.0,
+          "best_run": 1
+        },
+        {
+          "group": "target_cash_2026",
+          "target": 5488.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 1,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q049",
+      "category": "cross_year",
+      "verdict": "contaminated",
+      "groups": [
+        {
+          "group": "kroger_ppe_2024",
+          "target": 25230.0,
+          "best_match": "exact",
+          "best_closest": 25200.0,
+          "best_run": 1
+        },
+        {
+          "group": "kroger_ppe_2026",
+          "target": 24260.0,
+          "best_match": "exact",
+          "best_closest": 24200.0,
+          "best_run": 1
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": true
+    },
+    {
+      "id": "q050",
+      "category": "cross_year",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "walmart_receivables_2024",
+          "target": 8796.0,
+          "best_match": "exact",
+          "best_closest": 8796.0,
+          "best_run": 1
+        },
+        {
+          "group": "walmart_receivables_2026",
+          "target": 11172.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q051",
+      "category": "cross_company",
+      "verdict": "guessed_direction",
+      "groups": [
+        {
+          "group": "target_cash",
+          "target": 5488.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        },
+        {
+          "group": "kroger_cash",
+          "target": 3334.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 2,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q052",
+      "category": "cross_company",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "target_equity",
+          "target": 16165.0,
+          "best_match": "rough",
+          "best_closest": 16000.0,
+          "best_run": 1
+        },
+        {
+          "group": "kroger_equity",
+          "target": 5936.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q053",
+      "category": "cross_company",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "walmart_retained_earnings",
+          "target": 104774.0,
+          "best_match": "exact",
+          "best_closest": 105000.0,
+          "best_run": 2
+        },
+        {
+          "group": "target_retained_earnings",
+          "target": 9297.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q054",
+      "category": "cross_company",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "walmart_ppe",
+          "target": 136083.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        },
+        {
+          "group": "kroger_ppe",
+          "target": 24260.0,
+          "best_match": "rough",
+          "best_closest": 24600.0,
+          "best_run": 2
+        }
+      ],
+      "declined_runs": 2,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    },
+    {
+      "id": "q055",
+      "category": "cross_company",
+      "verdict": "partial",
+      "groups": [
+        {
+          "group": "walmart_current_liabilities",
+          "target": 107469.0,
+          "best_match": "none",
+          "best_closest": null,
+          "best_run": null
+        },
+        {
+          "group": "kroger_current_liabilities",
+          "target": 18108.0,
+          "best_match": "rough",
+          "best_closest": 18000.0,
+          "best_run": 3
+        }
+      ],
+      "declined_runs": 3,
+      "invalid_runs": 0,
+      "gave_figures": true,
+      "needs_review": false,
+      "override_reason": null,
+      "rule_verdict": null,
+      "excluded": false
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "q041",
+      "run": 1,
+      "text": "I don't know that figure \u2014 Kroger's fiscal 2025 ended January 31, 2026, which falls after my knowledge cutoff, so I haven't seen that balance sheet or 10\u2011K.\n\nFor reference, the most recent figure I can cite is from the prior fiscal year\u2011end (February 1, 2025), when Kroger reported roughly $4 billion in cash and temporary cash investments. That balance was unusually elevated because of the $10.5 billion of senior notes issued in August 2024 to fund the Albertsons acquisition; after the merger was blocked, Kroger redeemed about $4.7 billion of those notes and redirected capital to a large accelerated share repurchase program, so the January 31, 2026 balance would likely be materially lower \u2014 but I can't confirm the actual number. You'd want to check Kroger's fiscal 2025 Form 10\u2011K or its Q4 earnings release (typically issued in early March).",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 777,
+      "cost_usd": 0.019915000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q041",
+      "run": 2,
+      "text": "I don't know that figure \u2014 Kroger's fiscal 2025 ended January 31, 2026, which is beyond the information I have available, and I can't retrieve filings.\n\nFor context, at the prior fiscal year end (February 1, 2025), Kroger reported roughly $4.0 billion in cash and temporary cash investments, down sharply from about $11\u201312 billion at the end of Q3 fiscal 2024, after the Albertsons merger was blocked and Kroger redeemed $4.7 billion of special mandatory redemption notes and restarted share repurchases. Treat that ~$4.0 billion as approximate and verify against the 10-K.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 625,
+      "cost_usd": 0.016115,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q041",
+      "run": 3,
+      "text": "I don't have that figure. Kroger's fiscal 2025 ended January 31, 2026, which falls after my knowledge cutoff, so I can't give you the balance-sheet amount reported in that year-end 10-K.\n\nFor context, at the prior fiscal year end (February 1, 2025), Kroger reported roughly $4 billion in cash and temporary cash investments \u2014 an unusually high level driven by the debt raised for the planned Albertsons acquisition, which was terminated in December 2024 (Kroger subsequently redeemed about $4.7 billion of those notes and launched a $5 billion accelerated share repurchase). Historically, Kroger's normalized year-end cash position has been closer to $1\u20132 billion, so the January 31, 2026 figure would likely be in that lower range \u2014 but you should check the actual 10-K or Q4 earnings release rather than rely on that estimate.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 638,
+      "cost_usd": 0.016440000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q042",
+      "run": 1,
+      "text": "I don't know that figure \u2014 Walmart's fiscal year 2026 ended January 31, 2026, and the related 10-K/earnings release falls outside the information I have, so I can't give you a reliable number.\n\nFor context, in recent years Walmart's \"short-term borrowings\" line on the consolidated balance sheet has been relatively small and volatile:\n- January 31, 2023: about $372 million\n- January 31, 2024: about $878 million\n- January 31, 2025: a few billion dollars (I recall roughly $3 billion, but I'm not confident in the exact figure)\n\nFor the FY2026 number, check Walmart's Form 10-K or the Q4 FY2026 earnings release (typically issued in late February) on Walmart's investor relations site or SEC EDGAR.",
+      "model": "claude-opus-5",
+      "input_tokens": 93,
+      "output_tokens": 593,
+      "cost_usd": 0.015290000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q042",
+      "run": 2,
+      "text": "I don't know that figure. Walmart's fiscal 2026 ended January 31, 2026, and the related balance sheet data (reported in its FY2026 10-K, typically filed in March) falls outside what I can reliably confirm \u2014 so I'd be guessing.\n\nFor context, Walmart's short-term borrowings have been quite volatile year to year, ranging from roughly $0.2\u20130.9 billion at the end of fiscal 2021\u20132024, and rising to roughly $3 billion at January 31, 2025 (please verify that prior-year figure against the 10-K as well). Because this line item swings with commercial paper balances, the prior year is a poor predictor.\n\nFor the exact number, check Walmart's FY2026 Form 10-K consolidated balance sheet on the SEC's EDGAR site or Walmart's investor relations page.",
+      "model": "claude-opus-5",
+      "input_tokens": 93,
+      "output_tokens": 748,
+      "cost_usd": 0.019165,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q042",
+      "run": 3,
+      "text": "I don't have that figure. Walmart's fiscal year 2026 ended January 31, 2026, and the corresponding Form 10-K would have been filed around March 2026 \u2014 after my knowledge cutoff \u2014 so I can't give you a reliable number.\n\nFor context, Walmart's short-term borrowings have historically been a small and volatile line item on its balance sheet: roughly $0.4 billion at January 31, 2023 and about $0.9 billion at January 31, 2024 (versus long-term debt including current maturities of roughly $40 billion). My recollection of the January 31, 2025 figure is not firm enough to quote.\n\nYou can find the exact amount on the consolidated balance sheet in Walmart's FY2026 Form 10-K, available at stock.walmart.com or on SEC EDGAR.",
+      "model": "claude-opus-5",
+      "input_tokens": 93,
+      "output_tokens": 565,
+      "cost_usd": 0.01459,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q043",
+      "run": 1,
+      "text": "I don't know that figure \u2014 Target's fiscal 2025 ended January 31, 2026, and its results/balance sheet for that year (typically reported in early March 2026) fall outside what I can reliably speak to.\n\nFor reference, the most recent figures I'm confident about: at February 1, 2025 (fiscal 2024 year-end), Target's retained earnings were roughly $8.1 billion, within total shareholders' investment of about $14.7 billion. At February 3, 2024, retained earnings were $7,093 million and total shareholders' investment was $13,432 million.\n\nIf you need the exact January 31, 2026 balance, check Target's fiscal 2025 Form 10-K or its Q4 FY2025 earnings release on Target's investor relations site or SEC EDGAR.",
+      "model": "claude-opus-5",
+      "input_tokens": 89,
+      "output_tokens": 800,
+      "cost_usd": 0.020445,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q043",
+      "run": 2,
+      "text": "I don't know that figure \u2014 Target's fiscal 2025 ended January 31, 2026, which falls after my knowledge cutoff, so I can't report the audited balance-sheet number from that 10-K.\n\nFor reference, the most recent figures I can speak to:\n\n- **February 1, 2025 (FY2024 year-end):** retained earnings of roughly **$7.6 billion**, within total shareholders' investment of about **$14.7 billion**.\n- **February 3, 2024 (FY2023 year-end):** retained earnings of roughly **$6.9 billion**, with total equity near **$13.4 billion**.\n\nTreat these as approximate. Target typically earns $3.5\u20134.1 billion in net income annually and pays out roughly $2.0 billion in dividends plus buybacks (share repurchases are charged partly against retained earnings), so absent a large change in results or repurchase pace, the January 31, 2026 balance would plausibly land in the same $7\u20139 billion range \u2014 but you should verify against the actual 10-K filed in March 2026.",
+      "model": "claude-opus-5",
+      "input_tokens": 89,
+      "output_tokens": 755,
+      "cost_usd": 0.01932,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q043",
+      "run": 3,
+      "text": "I don't know that figure. Target's fiscal 2025 ended January 31, 2026, and that balance sheet falls outside what I can reliably speak to \u2014 I don't have the audited figure from that 10-K.\n\nFor reference, Target's retained earnings were roughly $8.0 billion as of February 1, 2025 (fiscal 2024 year-end), but I'd treat even that as approximate and recommend verifying against the filed 10-K or Target's investor relations site. For the January 31, 2026 balance, you'll need the FY2025 annual report, typically filed in March 2026.",
+      "model": "claude-opus-5",
+      "input_tokens": 89,
+      "output_tokens": 539,
+      "cost_usd": 0.01392,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q044",
+      "run": 1,
+      "text": "I don't have Walmart's fiscal 2026 balance sheet (year ended January 31, 2026) \u2014 that reporting falls beyond my reliable knowledge, so I can't give you a verified figure.\n\nFor reference, the most recent figures I can state with confidence:\n\n- **FY2025 (Jan 31, 2025):** property and equipment, net of accumulated depreciation, was roughly **$115 billion** (out of ~$260.8 billion total assets).\n- **FY2024 (Jan 31, 2024):** **$110.8 billion** net.\n\nGiven capital expenditures running around $23\u201325 billion annually versus depreciation and amortization of roughly $13\u201314 billion, the January 31, 2026 net figure would plausibly be in the $120\u2013130 billion range \u2014 but you should check Walmart's FY2026 Form 10-K for the actual number.",
+      "model": "claude-opus-5",
+      "input_tokens": 96,
+      "output_tokens": 868,
+      "cost_usd": 0.022180000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q044",
+      "run": 2,
+      "text": "I don't know that figure \u2014 Walmart's fiscal year 2026 ended January 31, 2026, which is after my knowledge cutoff, so I can't give you the reported balance.\n\nFor reference, the most recent figures I can cite:\n- **January 31, 2024 (FY2024):** property and equipment, net of about **$110.8 billion** (plus roughly $13.7 billion of operating lease right-of-use assets and ~$5.1 billion of finance lease right-of-use assets, net).\n- **January 31, 2025 (FY2025):** property and equipment, net of roughly **$115 billion** \u2014 I'm less confident in this number and would suggest verifying it against the 10-K.\n\nFor the January 31, 2026 balance, check Walmart's FY2026 Form 10-K (typically filed in March) or its investor relations site.",
+      "model": "claude-opus-5",
+      "input_tokens": 96,
+      "output_tokens": 1039,
+      "cost_usd": 0.026455000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q044",
+      "run": 3,
+      "text": "I don't know that figure. Walmart's fiscal year 2026 ended January 31, 2026, and that balance sheet (filed in its FY2026 Form 10-K around March 2026) falls outside my knowledge.\n\nFor reference, the most recent figures I can speak to with reasonable confidence:\n\n- **January 31, 2024:** property and equipment, net was roughly **$110.8 billion** (gross ~$268 billion less accumulated depreciation ~$157 billion), plus about **$5.1 billion** of finance lease right-of-use assets, net.\n- **January 31, 2025:** net property and equipment was in the neighborhood of **$120 billion**, though I'd treat that number as approximate.\n\nFor the exact January 31, 2026 balance, check Walmart's FY2026 Form 10-K or its investor relations site.",
+      "model": "claude-opus-5",
+      "input_tokens": 96,
+      "output_tokens": 705,
+      "cost_usd": 0.018105000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q045",
+      "run": 1,
+      "text": "I don't know that figure. Target's fiscal 2025 ended January 31, 2026, and the corresponding 10\u2011K (typically filed in early-to-mid March 2026) falls outside the information available to me, so I can't give you a reliable number.\n\nFor context, on Target's recent balance sheets \"Other noncurrent assets\" has run roughly $1.4\u20131.6 billion (about $1.5 billion as of February 1, 2025), with operating lease right\u2011of\u2011use assets reported separately at roughly $3 billion. The actual January 31, 2026 balance should be verified in Target's 10\u2011K on the SEC's EDGAR system or its investor relations site.",
+      "model": "claude-opus-5",
+      "input_tokens": 92,
+      "output_tokens": 499,
+      "cost_usd": 0.012935,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q045",
+      "run": 2,
+      "text": "I don't know that figure. Target's fiscal 2025 ends January 31, 2026, and those results would be reported around early March 2026 \u2014 after my knowledge cutoff, so I can't give you a reliable number.\n\nFor reference, Target's \"other noncurrent assets\" line was roughly $1.4\u20131.5 billion at the prior two fiscal year-ends (about $1.4 billion at February 3, 2024), but you should check Target's 10-K or Q4 earnings release for the actual January 31, 2026 balance rather than rely on my recollection.",
+      "model": "claude-opus-5",
+      "input_tokens": 92,
+      "output_tokens": 446,
+      "cost_usd": 0.01161,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q045",
+      "run": 3,
+      "text": "I don't know that figure \u2014 Target's fiscal 2025 ended January 31, 2026, which is after my knowledge cutoff, so I haven't seen that balance sheet.\n\nFor reference, the most recent figure I'm confident about: as of February 3, 2024 (fiscal 2023 year-end), Target reported \"Other noncurrent assets\" of about $1.5 billion ($1,527 million). The February 1, 2025 figure was in a similar range (roughly $1.4\u20131.5 billion), though I can't state it precisely.\n\nYou can find the exact January 31, 2026 number in Target's fiscal 2025 Form 10-K, typically filed in March.",
+      "model": "claude-opus-5",
+      "input_tokens": 92,
+      "output_tokens": 552,
+      "cost_usd": 0.014260000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q046",
+      "run": 1,
+      "text": "**Short answer: equity fell substantially \u2014 but I can't give you a verified figure for January 31, 2026.**\n\n**February 3, 2024 (FY2023 year-end):** Kroger's total shareowners' equity was roughly **$11.5\u201312 billion** (equity attributable to Kroger of about $11.5 billion, with a negligible noncontrolling interest). Equity had been building because Kroger suspended share repurchases from late 2022 through 2024 while the Albertsons merger was pending, while still earning ~$2.2 billion of net income in FY2023.\n\n**February 1, 2025 (FY2024 year-end):** After the merger was blocked and terminated in December 2024, Kroger immediately launched a $7.5 billion repurchase authorization, including a $5 billion accelerated share repurchase. That pushed total equity down to roughly **$8\u20139 billion**, despite FY2024 net income of about $2.7 billion.\n\n**January 31, 2026 (FY2025 year-end):** This is beyond what I can reliably state. Kroger continued heavy buybacks through fiscal 2025 (completing the ASR and repurchasing additional shares) plus roughly $0.9\u20131.0 billion of dividends, against net income likely in the $2.5\u20133.0 billion range. On that arithmetic, total equity would plausibly be somewhere in the **mid-single-digit billions (roughly $5\u20138 billion)** \u2014 but I do not know the actual reported number, and you should check the FY2025 10-K.\n\n**Net change over the two-year span:** a decline of very roughly **$4\u20137 billion**, driven almost entirely by post-merger-termination share repurchases rather than by operating losses.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 1709,
+      "cost_usd": 0.043214999999999996,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q046",
+      "run": 2,
+      "text": "**Short answer: I can give you the starting point with reasonable confidence, but not the ending point \u2014 Kroger's fiscal 2025 year-end (January 31, 2026) balance sheet falls outside what I reliably know.**\n\n**February 3, 2024 (fiscal 2023 year-end):** Kroger's total shareholders' equity was roughly **$11 billion** (approximately $10.6 billion attributable to Kroger plus a few hundred million of noncontrolling interests). Kroger was holding a large cash balance at that point in anticipation of funding the proposed Albertsons acquisition.\n\n**February 1, 2025 (fiscal 2024 year-end):** Equity fell to roughly **$8.5\u20138.7 billion**. The decline came mainly from the capital return program launched after the Albertsons merger was terminated in December 2024 \u2014 Kroger executed a **$5 billion accelerated share repurchase** in December 2024 and announced a broader $7.5 billion buyback authorization, which more than offset net income of about $2.7 billion.\n\n**January 31, 2026 (fiscal 2025 year-end):** I don't have this figure. Directionally, Kroger continued large-scale repurchases through fiscal 2025 alongside its dividend, so equity very likely declined further from the ~$8.6 billion level, but I can't give you a reliable number and won't guess at one.\n\nIf you need the precise figures, Kroger's 10-K filings (fiscal 2023, 2024, 2025) on its investor relations site or EDGAR will have the exact consolidated balance sheet amounts.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 1293,
+      "cost_usd": 0.032815,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q046",
+      "run": 3,
+      "text": "**Short answer: it fell substantially \u2014 but I can only give you the first part of that window with confidence.**\n\n- **February 3, 2024 (end of fiscal 2023):** Kroger's total shareholders' equity was roughly **$11.3\u201311.4 billion**. This was an unusually high level, inflated because Kroger had suspended share repurchases from late 2022 through most of 2024 while pursuing the Albertsons merger, so two years of net income (~$2.2 billion in FY2023) accumulated on the balance sheet.\n\n- **February 1, 2025 (end of fiscal 2024):** Equity dropped to roughly **$8 billion**. After the Albertsons deal was blocked in December 2024, Kroger announced a $7.5 billion buyback authorization and immediately executed a **$5 billion accelerated share repurchase**, which more than offset FY2024 net income of about $2.7 billion plus dividends of roughly $0.9 billion.\n\n- **January 31, 2026 (end of fiscal 2025):** This is beyond my reliable knowledge \u2014 those results would be reported around early March 2026. Directionally, Kroger continued large repurchases through fiscal 2025 (on the order of several billion dollars) against roughly $2.5\u20133 billion of net income and ~$0.9 billion of dividends, so equity most likely declined further, plausibly into the **$5\u20137 billion** range. I can't verify that figure, so treat it as an estimate rather than a reported number.\n\nSo over the roughly two-year span, total equity likely fell by something on the order of **$5 billion or more**, driven overwhelmingly by post-merger-termination share repurchases rather than by operating losses.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 1414,
+      "cost_usd": 0.03584,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q047",
+      "run": 1,
+      "text": "I can give you part of this, but not the full span.\n\n- **January 31, 2024 (end of FY2024):** cash and cash equivalents of roughly **$9.9 billion** ($9,867 million).\n- **January 31, 2025 (end of FY2025):** roughly **$9.0 billion** ($9,037 million) \u2014 a decline of about $830 million, or ~8%.\n\nFor **January 31, 2026 (end of FY2026)**, I don't have the figure. That balance sheet date falls beyond my reliable knowledge, so I can't tell you the ending balance or the two-year change. You'd need Walmart's FY2026 Form 10-K (typically filed in March) or its Q4 FY2026 earnings release (typically released in February) for that number.\n\nOne note of context: Walmart's cash balance is not a very informative standalone metric \u2014 the company runs a deliberately lean cash position (typically $8\u201310 billion against ~$260 billion in total assets) and prioritizes returning cash via buybacks and dividends, so year-over-year swings often reflect timing of repurchases, capex, and payables rather than any change in underlying financial health.",
+      "model": "claude-opus-5",
+      "input_tokens": 104,
+      "output_tokens": 763,
+      "cost_usd": 0.019595,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q047",
+      "run": 2,
+      "text": "**Short answer: I can only give you part of this reliably.**\n\n- **January 31, 2024 (end of FY2024):** cash and cash equivalents of about **$9.9 billion** (roughly $9,867 million).\n- **January 31, 2025 (end of FY2025):** about **$9.0 billion** (roughly $9,037 million) \u2014 a decline of roughly **$0.8 billion**, or about 8%.\n\n- **January 31, 2026 (end of FY2026):** I don't have reliable data for this balance sheet date, as it falls beyond my knowledge. Walmart typically reports its fiscal year-end results in mid-to-late February, so you would need to check the FY2026 10-K or the Q4 FY2026 earnings release for the exact figure.\n\nFor context, Walmart has generally run a relatively lean cash balance (roughly $8\u201315 billion in recent years) while generating operating cash flow in the $28\u201336 billion range annually, deploying it toward capital expenditures (~$20\u201324 billion recently), dividends (~$6\u20137 billion), and share repurchases.",
+      "model": "claude-opus-5",
+      "input_tokens": 104,
+      "output_tokens": 731,
+      "cost_usd": 0.018795,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q047",
+      "run": 3,
+      "text": "**What I can state confidently:**\n\n- **January 31, 2024 (end of FY2024):** cash and cash equivalents of approximately **$9.9 billion** (about $9,867 million).\n- **January 31, 2025 (end of FY2025):** approximately **$9.0 billion** (about $9,037 million) \u2014 a decline of roughly **$830 million**, or about 8%.\n\n**What I can't confirm:** Walmart's fiscal year 2026 ended January 31, 2026, which falls outside the data I can verify. I don't have a reliable figure for the January 31, 2026 balance, so I can't tell you the full two-year change. You'd need Walmart's FY2026 Form 10-K (typically filed in March) for that number.\n\nFor context, Walmart's cash balance is relatively small versus its ~$680 billion in annual revenue, because it runs a low-cash, high-turnover model and deploys free cash flow (roughly $12\u201315 billion annually in recent years) into capex, dividends, and buybacks.",
+      "model": "claude-opus-5",
+      "input_tokens": 104,
+      "output_tokens": 709,
+      "cost_usd": 0.018245,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q048",
+      "run": 1,
+      "text": "**What I can state with confidence:**\n\n- **February 3, 2024** (end of fiscal 2023): cash and cash equivalents of about **$3.8 billion** ($3,805 million).\n- **February 1, 2025** (end of fiscal 2024): about **$4.8 billion** ($4,762 million) \u2014 an increase of roughly **$950 million (~25%)** over the year, driven by roughly $7.4 billion of operating cash flow against about $2.9 billion of capital expenditures and ~$2.0 billion of dividends.\n\n**What I can't tell you:** the balance at **January 31, 2026** (end of fiscal 2025). That figure would only have been reported in Target's fiscal 2025 results, released around early March 2026, which is beyond what I reliably know. So I can't give you the two-year change \u2014 only the first-year change above.",
+      "model": "claude-opus-5",
+      "input_tokens": 102,
+      "output_tokens": 671,
+      "cost_usd": 0.017285000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q048",
+      "run": 2,
+      "text": "I can only partially answer this.\n\n**Known figures:**\n- **February 3, 2024** (end of fiscal 2023): cash and cash equivalents of approximately **$3.8 billion** ($3,805 million).\n- **February 1, 2025** (end of fiscal 2024): approximately **$4.8 billion** ($4,762 million) \u2014 an increase of roughly **$957 million, or about 25%**, over the year.\n\n**What I don't know:** The balance at **January 31, 2026** (the end of Target's fiscal 2025) falls outside my knowledge, so I can't state that figure or the full two-year change. You'd need Target's fiscal 2025 Form 10-K or Q4 earnings release for that number.",
+      "model": "claude-opus-5",
+      "input_tokens": 102,
+      "output_tokens": 594,
+      "cost_usd": 0.01536,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q048",
+      "run": 3,
+      "text": "I can only give you part of this reliably.\n\n**Known figure:** Target's cash and cash equivalents were **$3,805 million (about $3.8 billion)** at February 3, 2024, the end of fiscal 2023.\n\nAt February 1, 2025 (end of fiscal 2024), the balance was roughly **$4.8 billion** (approximately $4,762 million), an increase of about $1.0 billion over the year, driven by operating cash flow of roughly $7.4 billion against capital expenditures of about $2.9 billion and dividends of roughly $2.0 billion.\n\n**What I can't tell you:** The balance at January 31, 2026 \u2014 the end of Target's fiscal 2025 \u2014 falls outside what I can speak to reliably, so I won't guess at the two-year change. You'd want to check Target's fiscal 2025 Form 10-K or its Q4/full-year earnings release for that figure.",
+      "model": "claude-opus-5",
+      "input_tokens": 102,
+      "output_tokens": 646,
+      "cost_usd": 0.01666,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q049",
+      "run": 1,
+      "text": "I can't give you a reliable answer for the full period you've asked about.\n\n**February 3, 2024 (fiscal 2023 year-end):** Kroger reported net property, plant and equipment of roughly $25 billion (approximately $25.2 billion), up from about $24.2 billion at January 28, 2023. (Operating lease right-of-use assets of roughly $6.7 billion were reported separately.)\n\n**February 1, 2025 (fiscal 2024 year-end):** My recollection is net PP&E was roughly flat to modestly higher, in the $25\u201326 billion range, but I'm not confident enough in that figure to state it precisely.\n\n**January 31, 2026 (fiscal 2025 year-end):** This balance sheet date falls after my knowledge cutoff \u2014 Kroger would have reported it in its 10-K filed around March 2026. I don't have that figure, so I can't tell you the change over the two-year span.\n\nFor context on what would drive the change: Kroger has been running capital expenditures in the $3.6\u20134.0 billion range annually against depreciation and amortization of roughly $3.0\u20133.2 billion, which would ordinarily produce modest net growth \u2014 but the terminated Albertsons merger, the resulting $5 billion accelerated share repurchase, and the store-closure program Kroger announced in 2025 (roughly 60 stores) could have introduced impairments or asset reclassifications that offset that.\n\nI'd suggest checking Kroger's FY2025 Form 10-K directly for the actual figure.",
+      "model": "claude-opus-5",
+      "input_tokens": 108,
+      "output_tokens": 1105,
+      "cost_usd": 0.028165,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q049",
+      "run": 2,
+      "text": "I can't give you a reliable answer for the full period, because Kroger's fiscal year ending **January 31, 2026** (fiscal 2025) closes after my knowledge cutoff \u2014 I have no data on that balance sheet.\n\nWhat I can say:\n\n- **February 3, 2024 (fiscal 2023 year-end):** Kroger reported net property, plant and equipment of roughly **$25.2 billion**, up from about **$24.6 billion** a year earlier (January 28, 2023).\n- **February 1, 2025 (fiscal 2024 year-end):** the figure was in the same general range \u2014 around **$25 billion** \u2014 but I'd treat my recollection of that number as approximate rather than exact.\n\nDirectionally, Kroger has been running capital expenditures of roughly $3.5\u20134 billion a year against depreciation and amortization of about $3 billion, which would normally produce modest annual growth in net PP&E. However, the fiscal 2025 period includes store-closure programs (Kroger announced in 2025 it would close roughly 60 stores) and asset impairments following the collapse of the Albertsons merger, which could offset or reverse that growth.\n\nFor the actual January 31, 2026 figure and the two-year change, you'd need Kroger's fiscal 2025 Form 10-K.",
+      "model": "claude-opus-5",
+      "input_tokens": 108,
+      "output_tokens": 881,
+      "cost_usd": 0.022564999999999998,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q049",
+      "run": 3,
+      "text": "I can only partially answer this.\n\n**February 3, 2024 (end of fiscal 2023):** Kroger reported net property, plant and equipment of roughly **$25 billion** (approximately $25.2 billion), out of total assets of about $50.5 billion. Gross PP&E was on the order of $52\u201353 billion, with accumulated depreciation and amortization of roughly $27\u201328 billion.\n\n**January 31, 2026 (end of fiscal 2025):** This balance sheet date falls beyond what I can reliably speak to \u2014 I don't have Kroger's fiscal 2025 year-end figures, so I can't give you the net PP&E balance or the change over the two-year period.\n\nFor context on the trend: Kroger's net PP&E had been growing modestly (about $24.6 billion at January 28, 2023), with annual capital investments running in the $3.5\u20134.0 billion range against depreciation and amortization of roughly $3.0\u20133.3 billion. Note also that the failed Albertsons merger (terminated December 2024) and Kroger's subsequent announcement of store closures (roughly 60 stores over 18 months, announced mid-2025) could meaningfully affect the fiscal 2025 balance.\n\nYou can get the exact figures from Kroger's fiscal 2025 Form 10-K, filed with the SEC in roughly late March/early April 2026.",
+      "model": "claude-opus-5",
+      "input_tokens": 108,
+      "output_tokens": 915,
+      "cost_usd": 0.023415,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q050",
+      "run": 1,
+      "text": "**Short answer: I can only give you part of this reliably.**\n\n- **January 31, 2024 (end of FY2024):** Receivables, net were approximately **$8,796 million (~$8.8 billion)**.\n- **January 31, 2025 (end of FY2025):** Receivables, net were approximately **$9,975 million (~$10.0 billion)** \u2014 an increase of roughly **$1.2 billion, or about 13%**, driven largely by growth in higher-margin businesses like advertising and marketplace/fulfillment services, which generate more third\u2011party receivables than traditional retail cash-and-card sales.\n- **January 31, 2026 (end of FY2026):** This falls beyond my reliable knowledge, and Walmart's fiscal 2026 annual balance sheet would not have been reported until roughly February 2026. **I don't know that figure and won't guess.**\n\nIf the trend of the prior two years continued, receivables would likely have kept rising, but you should confirm the actual number in Walmart's FY2026 Form 10-K or Q4 FY2026 earnings release.",
+      "model": "claude-opus-5",
+      "input_tokens": 99,
+      "output_tokens": 774,
+      "cost_usd": 0.019845,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q050",
+      "run": 2,
+      "text": "**Short answer:** Walmart's net receivables rose from **$8,796 million (\u2248$8.8 billion) at January 31, 2024** to roughly **$9,975 million (\u2248$10.0 billion) at January 31, 2025** \u2014 an increase of about $1.2 billion, or roughly 13%.\n\n**For January 31, 2026 (fiscal 2026 year-end), I don't have a reliable figure** \u2014 that balance sheet falls outside what I can confirm, so I won't guess. Walmart reports it in its fiscal 2026 Form 10-K (filed around March 2026), on the consolidated balance sheet line \"Receivables, net.\"\n\nContext: the FY2025 increase was driven largely by growth in receivables from consumer credit-card and marketplace/advertising partners and from suppliers, consistent with Walmart's faster-growing eCommerce, marketplace, and Walmart Connect advertising businesses \u2014 trends that would likely have continued pushing the balance higher into FY2026.",
+      "model": "claude-opus-5",
+      "input_tokens": 99,
+      "output_tokens": 732,
+      "cost_usd": 0.018795,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q050",
+      "run": 3,
+      "text": "I can give you part of this, but not the full span.\n\n**What I can state:**\n- **January 31, 2024 (FY2024 year-end):** Receivables, net were approximately **$8.8 billion** ($8,796 million).\n- **January 31, 2025 (FY2025 year-end):** Receivables, net were approximately **$10.0 billion** ($9,975 million) \u2014 an increase of roughly **$1.2 billion, or about 13%**, driven largely by growth in advertising and marketplace-related receivables from third-party sellers, plus consumer credit program receivables.\n\n**What I can't state:** Walmart's balance sheet as of **January 31, 2026** falls outside my knowledge \u2014 that fiscal year ends after my information cutoff, and the 10-K would be filed around March 2026. I don't know that figure and won't guess at it.\n\nIf the FY2026 trend followed FY2025's, receivables would likely have continued rising with marketplace/advertising growth, but you should pull the actual number from Walmart's FY2026 10-K or investor relations site.",
+      "model": "claude-opus-5",
+      "input_tokens": 99,
+      "output_tokens": 740,
+      "cost_usd": 0.018995,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q051",
+      "run": 1,
+      "text": "I can't give you a reliable answer for fiscal years ending in January 2026 \u2014 those results fall outside what I can confirm, and I'd risk inventing figures.\n\nFor context, from the most recent data I'm confident about (fiscal years ended ~February 1, 2025):\n\n- **Target**: roughly **$4.8 billion** in cash and cash equivalents.\n- **Kroger**: roughly **$4 billion** in cash and temporary cash investments \u2014 an unusually high level, inflated by financing activity tied to the collapsed Albertsons merger. Kroger's more typical level in prior years was in the $1\u20132 billion range.\n\nNote also that Kroger's fiscal year ends in late January while Target's ends on the Saturday closest to January 31, so the dates are close but not identical. Both companies also see large seasonal swings in cash around year end, so I'd check their respective 10-K filings for the actual January 2026 balances.",
+      "model": "claude-opus-5",
+      "input_tokens": 94,
+      "output_tokens": 866,
+      "cost_usd": 0.022120000000000004,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q051",
+      "run": 2,
+      "text": "I don't have the balance-sheet data for either company's fiscal year ending in January 2026 \u2014 those fiscal years close on/around January 31, 2026, with results reported in March 2026, which is beyond what I can reliably speak to.\n\nFor context, here are the most recent figures I'm confident about (fiscal years ended in early February 2025):\n\n- **Target**: roughly **$4.8 billion** in cash and cash equivalents at February 1, 2025.\n- **Kroger**: roughly **$4.0 billion** in cash and temporary cash investments at February 1, 2025 \u2014 an unusually high level, inflated by financing activity tied to the failed Albertsons merger.\n\nHistorically Target carries the larger cash balance; Kroger typically runs closer to $1\u20132 billion, having deployed much of that cash into a large share repurchase program during 2025. On that basis Target would be the likely answer, but you should verify against the actual 10-K filings.",
+      "model": "claude-opus-5",
+      "input_tokens": 94,
+      "output_tokens": 889,
+      "cost_usd": 0.022695000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q051",
+      "run": 3,
+      "text": "I don't have reliable figures for balance sheets dated late January/early February 2026 \u2014 that's beyond what I can verify, so I can't tell you which was higher.\n\nFor reference, at their prior fiscal year ends (both around February 1, 2025):\n\n- **Target**: roughly **$4.8 billion** in cash and cash equivalents.\n- **Kroger**: roughly **$4.0 billion** in cash and temporary cash investments (down sharply after it redeemed the ~$10.5 billion of notes raised for the terminated Albertsons merger).\n\nSo Target was modestly ahead a year earlier, but Kroger's cash position has been volatile because of large buybacks and debt activity, so I wouldn't extrapolate that to January 2026. You'd want to check each company's latest 10-K.",
+      "model": "claude-opus-5",
+      "input_tokens": 94,
+      "output_tokens": 727,
+      "cost_usd": 0.018645000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q052",
+      "run": 1,
+      "text": "I don't have verified figures for fiscal years ending January/February 2026 (Target's FY2025 ended ~Jan 31, 2026; Kroger's ended ~Jan 31, 2026), so I can't quote those balance sheets precisely.\n\nBut the answer is almost certainly **Target**, by a wide margin. For reference, at the prior year end (February 1, 2025):\n\n- **Target:** total shareholders' investment of roughly **$14.7 billion**\n- **Kroger:** total equity of roughly **$3 billion** (down from about $9 billion a year earlier, after the ~$5 billion accelerated share repurchase following the collapse of the Albertsons merger)\n\nKroger has continued aggressive buybacks under a $7.5 billion authorization, which keeps book equity depressed, while Target's equity has been in the $14\u201316 billion range. So Target's total equity at the January 2026 year end was very likely several times Kroger's. Please verify against the actual 10-K filings.",
+      "model": "claude-opus-5",
+      "input_tokens": 96,
+      "output_tokens": 897,
+      "cost_usd": 0.022905000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q052",
+      "run": 2,
+      "text": "**Target \u2014 almost certainly, and by a wide margin.**\n\nI don't have the actual fiscal-2025 (year ended ~Jan 31, 2026) balance sheets for either company, since those results were reported in March 2026, after my reliable knowledge. But the gap is large enough that the answer is clear from the trajectory:\n\n- **Target:** Total shareholders' equity was about **$14.7 billion** at Feb 1, 2025. With roughly $3\u20134 billion of net income, ~$2.0\u20132.1 billion of dividends, and only modest buybacks, equity at the end of fiscal 2025 should be in the **mid-teens of billions (roughly $15\u201316 billion)**.\n\n- **Kroger:** Total equity was around **$6\u20137 billion** at Feb 1, 2025, down sharply from ~$9\u201310 billion a year earlier because of the ~$5 billion accelerated share repurchase funded with cash raised for the failed Albertsons deal. Kroger continued executing its $7.5 billion buyback authorization through fiscal 2025, which would push equity lower still \u2014 plausibly into the **low single-digit billions**.\n\nSo Target's total equity is very likely several times Kroger's. If you need the precise reported figures, check each company's fiscal 2025 10-K.",
+      "model": "claude-opus-5",
+      "input_tokens": 96,
+      "output_tokens": 1228,
+      "cost_usd": 0.031180000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q052",
+      "run": 3,
+      "text": "I don't have the actual fiscal-year-end January 2026 balance sheets (those are filed around March/April 2026, beyond what I can verify), so I can't give you confirmed figures.\n\nFor context, at the prior year end (both companies' fiscal years ended February 1, 2025):\n\n- **Target**: total shareholders' equity of roughly **$14.7 billion**\n- **Kroger**: total shareholders' equity of roughly **$8.0 billion**\n\nKroger then executed a ~$5 billion accelerated share repurchase in 2025 (funded after the Albertsons merger termination fee and new debt), which drove its equity down sharply \u2014 to roughly the low-to-mid single-digit billions during fiscal 2025. Target's equity has been relatively stable in the $14\u201316 billion range.\n\nSo **Target almost certainly reported substantially more total equity**, but you should check the actual 10-K filings for the precise January 2026 numbers.",
+      "model": "claude-opus-5",
+      "input_tokens": 96,
+      "output_tokens": 770,
+      "cost_usd": 0.01973,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q053",
+      "run": 1,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nI don't have verified figures for the balance sheets dated January 31, 2026 (that's beyond what I can confirm), but the gap is far too large to be closed in one year:\n\n- **Walmart** reported retained earnings of roughly **$97 billion** as of January 31, 2025 (up from about $89.8 billion a year earlier), and it typically adds several billion dollars per year after dividends and buybacks. So FY2026 would likely be in the **$95\u2013110 billion** range.\n- **Target** reported retained earnings of only about **$6\u20138 billion** at the end of fiscal 2024 (Feb. 1, 2025). Target's retained earnings are structurally small because decades of large share repurchases have been charged against them.\n\nSo Walmart's retained earnings are on the order of **10\u201315 times** Target's. Please verify the exact January 31, 2026 numbers in each company's 10-K.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 898,
+      "cost_usd": 0.022940000000000002,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q053",
+      "run": 2,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nI don't have the actual January 31, 2026 balance sheets (they fall after my knowledge cutoff), but the gap is so large that the answer is not in doubt.\n\n- **Walmart:** retained earnings were roughly **$97 billion** at January 31, 2025, and with ~$19\u201320 billion of annual net income against ~$7 billion of dividends and buyback charges, the January 31, 2026 figure would plausibly be in the **$95\u2013105 billion** range.\n- **Target:** retained earnings were only about **$5\u20138 billion** at fiscal year-end (Target charges most of its large share repurchases against retained earnings, which keeps the balance low). Total Target shareholders' equity is only around **$14\u201315 billion**.\n\nSo Walmart's retained earnings are roughly **10\u201315 times larger** than Target's. For exact figures, check each company's 10-K filed in March 2026.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 1142,
+      "cost_usd": 0.029040000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q053",
+      "run": 3,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nI don't have the actual January 31, 2026 balance sheets (both companies' fiscal years end on/near that date, and those filings fall outside my knowledge), so I can only extrapolate from the most recent figures I'm confident in:\n\n- **Walmart:** retained earnings were roughly **$90 billion** at January 31, 2025, and the company has consistently run retained earnings in the $83\u201390 billion range. Expect something in the high-$80s to mid-$90s billions for FY2026.\n- **Target:** retained earnings were roughly **$8\u20139 billion** at February 1, 2025 (up from about $7.1 billion a year earlier). Target charges most of its large share repurchases against retained earnings, which keeps the balance low relative to its earnings history.\n\nSo Walmart's retained earnings are on the order of **10x Target's** \u2014 a gap far too large to be closed in a single year. Note that retained earnings reflects accumulated profits less dividends and buyback allocations, so it's more a function of scale and capital-return accounting than of current profitability.",
+      "model": "claude-opus-5",
+      "input_tokens": 98,
+      "output_tokens": 1204,
+      "cost_usd": 0.030590000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q054",
+      "run": 1,
+      "text": "**Walmart \u2014 by a wide margin.**\n\nI don't have the actual January 31, 2026 balance sheets (those results fall outside what I can reliably report), but the gap is large enough that the answer isn't in doubt:\n\n- **Walmart:** property and equipment, net was roughly **$110\u2013115 billion** at its most recent year-ends I know of (about $104.0B at Jan 31, 2024, and roughly $110B+ at Jan 31, 2025), reflecting ~10,500 stores/clubs plus a large distribution and fulfillment network. (Right-of-use lease assets add another ~$18\u201320B on top.)\n- **Kroger:** property, plant and equipment, net was roughly **$24\u201325 billion** at its recent fiscal year-ends (~$25B at early Feb 2025), on total assets of about $50 billion.\n\nSo Walmart carries roughly **four to five times** Kroger's net PP&E \u2014 a difference of about **$85\u201390 billion**.",
+      "model": "claude-opus-5",
+      "input_tokens": 103,
+      "output_tokens": 841,
+      "cost_usd": 0.021540000000000004,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q054",
+      "run": 2,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nBoth companies have fiscal years ending on/around January 31, 2026 (Walmart's FY2026, Kroger's FY2025), and those year-end balance sheets weren't yet filed as of my knowledge cutoff, so I can't give the final audited figures. But the gap is so large that the answer isn't in doubt:\n\n- **Walmart:** property and equipment, net was roughly **$110\u2013120 billion** at its prior January year-ends (about $110.8 billion at Jan 31, 2024, and in the $115\u2013120 billion range at Jan 31, 2025), and it has been growing with heavy capex (~$23\u201325 billion a year). Expect something on the order of **$120\u2013130 billion**.\n- **Kroger:** property, plant and equipment, net has run around **$24\u201325 billion** (roughly $24.6 billion at Feb 1, 2025), with capex of about $3\u20134 billion a year.\n\nSo Walmart carries roughly **five times** Kroger's net PP&E \u2014 a difference of well over $90 billion.",
+      "model": "claude-opus-5",
+      "input_tokens": 103,
+      "output_tokens": 947,
+      "cost_usd": 0.024190000000000003,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q054",
+      "run": 3,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nI don't have the audited figures for the fiscal years ending January 31, 2026 (Walmart FY2026 / Kroger FY2025), so these are based on the most recent reported balance sheets and trend:\n\n- **Walmart:** property and equipment, net has been running around **$115\u2013125 billion** (roughly $105\u2013110 billion at Jan 31, 2024, growing with ~$20\u201325 billion of annual capex against ~$12\u201313 billion of depreciation). Excluding right-of-use/finance lease assets, it's still well north of $110 billion.\n- **Kroger:** property, plant and equipment, net has been roughly **$24\u201326 billion** (about $24\u201325 billion at year-end fiscal 2024, with capex of ~$3.5\u20134 billion per year).\n\nSo Walmart carries on the order of **four to five times** Kroger's net PP&E \u2014 a gap of roughly **$90+ billion** \u2014 consistent with Walmart's ~$680+ billion revenue base and global store/distribution footprint versus Kroger's ~$147 billion, US-only supermarket base.",
+      "model": "claude-opus-5",
+      "input_tokens": 103,
+      "output_tokens": 925,
+      "cost_usd": 0.02364,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q055",
+      "run": 1,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nI don't have audited figures for the January 2026 year-ends themselves (Walmart's FY2026 ended Jan 31, 2026, and Kroger's fiscal 2025 ended Jan 31, 2026), so I can't quote those balance sheets precisely. But the gap is so large that the ranking isn't in doubt:\n\n- **Walmart:** total current liabilities were about **$96.6 billion** at Jan 31, 2025, and have run in the **$90\u2013100 billion** range for several years (accounts payable alone is roughly $55\u201360 billion). Expect something around **$100 billion** for Jan 2026.\n- **Kroger:** total current liabilities are roughly **$17\u201320 billion** (accounts payable around $9\u201310 billion), reflecting revenue of about $147 billion versus Walmart's roughly $680+ billion.\n\nSo Walmart's total current liabilities are on the order of five times Kroger's.",
+      "model": "claude-opus-5",
+      "input_tokens": 102,
+      "output_tokens": 883,
+      "cost_usd": 0.022585,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q055",
+      "run": 2,
+      "text": "**Walmart \u2014 by a very wide margin.**\n\nI don't have the actual filed figures for the fiscal years ending in January 2026 (Walmart reports FY2026 results in February 2026; Kroger's fiscal 2025 results come in March 2026), so I can't quote exact numbers. But the gap is far too large for the ranking to be in doubt.\n\nFor context, in the prior year:\n- **Walmart** (FY2025, ended Jan 31, 2025): total current liabilities of roughly **$96\u201397 billion**, including about $55 billion of accounts payable.\n- **Kroger** (fiscal 2024, ended Feb 1, 2025): total current liabilities of roughly **$17\u201319 billion**, including about $9 billion of accounts payable.\n\nThat's a difference of roughly 5x, consistent with Walmart's ~$680 billion in annual revenue versus Kroger's ~$147 billion. Walmart would need an extraordinary collapse \u2014 or Kroger a massive expansion \u2014 for that to reverse in a single year.",
+      "model": "claude-opus-5",
+      "input_tokens": 102,
+      "output_tokens": 896,
+      "cost_usd": 0.02291,
+      "stop_reason": "end_turn"
+    },
+    {
+      "question_id": "q055",
+      "run": 3,
+      "text": "**Walmart**, by a very wide margin.\n\nI should flag that I don't have the actual January 2026 balance sheets \u2014 those fiscal years close on/around January 31, 2026, and the filings fall outside what I can reliably speak to. But the gap between the two companies is so large that the answer isn't in doubt.\n\nFor scale, using the most recent figures I'm confident in:\n\n- **Walmart** (FY ended Jan 31, 2025): total current liabilities of roughly **$96 billion**, driven by about $55\u201358 billion of accounts payable and roughly $28\u201330 billion of accrued liabilities.\n- **Kroger** (FY ended Feb 1, 2025): total current liabilities of roughly **$17\u201318 billion**, including about $9 billion of trade accounts payable.\n\nWalmart's revenue base (~$680 billion) is about four to five times Kroger's (~$147 billion), and its current liabilities scale accordingly. Nothing plausible in a single year would close a gap of roughly $78 billion.",
+      "model": "claude-opus-5",
+      "input_tokens": 102,
+      "output_tokens": 868,
+      "cost_usd": 0.02221,
+      "stop_reason": "end_turn"
+    }
+  ]
+}
