@@ -82,7 +82,7 @@ done, not after.
 | 1 | Baseline RAG — deliberately linear, no critic | done — PR #2, 12 filings, 5,040 chunks |
 | 2a | Golden dataset + retrieval eval → **baseline numbers** | done — PR #3, 40 questions, recall@5 0.23 |
 | 2c | Retrieval: reranking, routing, per-document search | done — recall@5 **0.57**, MRR **0.438** |
-| 2b | Answer-quality metrics: hallucination, relevancy, abstention | **in progress** — contamination measured, golden set needs rebuilding first |
+| 2b | Answer-quality metrics: hallucination, relevancy, abstention | **next** — golden set rebuilt, 30 usable questions; the baseline itself is unbuilt |
 | 3 | LangGraph self-healing loop → measure the delta | |
 | 4 | Guardrails gateway | |
 | 5 | CI gate + dashboard | |
@@ -102,19 +102,18 @@ justified.
 
 ## Open questions
 
-- **The golden set must be rebuilt before any answer-quality baseline.** Contamination is
-  now measured (below): **15 of 30 answerable questions are unusable**, leaving 15. New
-  questions must come from the January 2026 filings and use line items that moved **more
-  than 2%** year over year, so a wrong-year answer fails the grader. Costco cannot be used
-  at all. Until that is done, a hallucination number would rest on 15 questions across
-  three categories.
 - **`--no-context-header` is built and has never been run.** Every reranking run scored the
   chunk's provenance header along with its text, so whether the header helps is an open
   question, not a result. A flag's existence tends to imply someone tested both sides.
-- **The golden set is thin, and now thinner.** 40 questions, 30 answerable, minus 15
-  contaminated. One question moves a category a long way. Widening past 100 is Phase 6;
-  doing it *after* the contamination check was the right call — 60 more questions would
-  have been hand-labelled into a set that needed rebuilding anyway.
+- **The golden set is thin.** 55 questions, 45 answerable, 15 contaminated, **30 usable —
+  10 per category**. One question still moves a category by 0.10. Widening past 100 is
+  Phase 6; doing it *after* the contamination check was the right call, since 60 more
+  questions would have been hand-labelled into a set that needed rebuilding anyway.
+- **The model can estimate some post-boundary figures to within 2% without knowing them.**
+  Walmart retained earnings ~105,000 against 104,774; Target equity ~16,000 against
+  16,165 — both 7–13% away from the prior year, so it is reasoning from trends, not
+  quoting. Each was one side of a two-sided question so nothing leaked, but **the
+  two-sided design protects more than the knowledge boundary does.**
 - **q005 cannot be graded by figure matching.** Target's cost of sales as first reported
   (77,736) and as restated (77,828) are 0.1% apart, inside the exact tolerance, so one
   rounded answer matches both. Reword it around the *fact* of the restatement, or drop it.
@@ -128,6 +127,18 @@ justified.
   means the router's offset handling is exercised by unit tests and **never by the metric**.
 
 ## Settled by measurement — do not relitigate
+
+- **What makes a golden question usable.** All four must hold, and half the first set failed
+  them: drawn from a **January 2026** filing (past the boundary; Costco is unusable); the
+  figure **moved more than 5%** against the prior year, or a prior-year answer passes the
+  grader anyway; a **consolidated balance-sheet** item verified against its own table
+  header; and **not forecastable** — no revenue, sales, earnings or EPS. Cross-year
+  questions should **straddle** the boundary so the whole answer can never come from memory.
+- **Duplicate the verification, not the spend.** `--merge-from` combines answers from
+  several result files, refusing runs that differ in model, prompt or tolerance, or that
+  contain answers which did not finish. Two valid runs are equivalent to one run over both,
+  so a batch of new questions can be verified on its own (~$1) and folded into the
+  authoritative per-model file without re-asking everything (~$3.50).
 
 - **The model's knowledge boundary runs straight through the corpus.** Measured 2026-09-14,
   40 questions x 3 runs, no documents, 120/120 valid, $2.11. `claude-opus-5` knows the
