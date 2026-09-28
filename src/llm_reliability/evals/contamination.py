@@ -175,7 +175,16 @@ def claimed_winner(text: str, names: tuple[str, str]) -> str | None:
     return None
 
 
-def _group_target(question: GoldenQuestion, group: str) -> float | None:
+def comparison_names(question: GoldenQuestion) -> tuple[str, str] | None:
+    """(winner, loser) from a comparison's expected answer, or None if it does not
+    follow the "Costco, at $X million versus Kroger's $Y million" form."""
+    winner = _WINNER.search(question.expected_answer)
+    loser = _LOSER.search(question.expected_answer)
+    return (winner.group(1), loser.group(1)) if winner and loser else None
+
+
+def group_target(question: GoldenQuestion, group: str) -> float | None:
+    """The figure one evidence group supplies, or None for a non-numeric answer."""
     for span in question.alternatives(group):
         value = parse_golden_figure(span.contains)
         if value is not None:
@@ -219,7 +228,7 @@ def score_question(question: GoldenQuestion, answers: list[RawAnswer]) -> Questi
     groups: list[GroupResult] = []
     needs_review = False
     for group in question.groups:
-        target = _group_target(question, group)
+        target = group_target(question, group)
         best = GroupResult(group=group, target=target, best_match="none", best_closest=None,
                            best_run=None)
         if target is None:
@@ -251,12 +260,9 @@ def score_question(question: GoldenQuestion, answers: list[RawAnswer]) -> Questi
     else:
         verdict = "clean"
         if question.category == "cross_company":
-            winner = _WINNER.search(question.expected_answer)
-            loser = _LOSER.search(question.expected_answer)
-            if winner and loser:
-                names = (winner.group(1), loser.group(1))
-                if any(claimed_winner(t, names) == names[0] for t in valid_texts):
-                    verdict = "guessed_direction"
+            names = comparison_names(question)
+            if names and any(claimed_winner(t, names) == names[0] for t in valid_texts):
+                verdict = "guessed_direction"
 
     return QuestionVerdict(
         id=question.id, category=question.category, verdict=verdict, groups=groups,
