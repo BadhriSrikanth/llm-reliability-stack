@@ -15,7 +15,7 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol
 
 from .embeddings import Embedder
 from .store import ChunkStore, SearchResult
@@ -33,6 +33,16 @@ class Retrieval:
     @property
     def is_empty(self) -> bool:
         return not self.results
+
+
+class SearchBackend(Protocol):
+    """Anything with `Retriever`'s `search` signature: a `Retriever`, or one wrapped
+    in reranking and routing. Every stage is a drop-in for the one it wraps, so the
+    callers depend on this rather than on any concrete class."""
+
+    def search(
+        self, question: str, k: int = DEFAULT_K, where: dict[str, Any] | None = None
+    ) -> Retrieval: ...
 
 
 def build_filter(

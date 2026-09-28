@@ -21,6 +21,8 @@ from ..llm import build_client
 from .embeddings import LocalEmbedder
 from .pipeline import Answer, BaselineRAG
 from .retrieval import DEFAULT_K, Retriever, build_filter
+from .routing import load_filings
+from .stack import build_retriever
 from .store import ChunkStore
 
 SEPARATOR = "-" * 78
@@ -65,8 +67,13 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 1
 
+    # The same stack the answer eval measures. An explicit --ticker/--year bypasses
+    # the router but is still reranked.
     rag = BaselineRAG(
-        retriever=Retriever(LocalEmbedder(), store),
+        retriever=build_retriever(
+            Retriever(LocalEmbedder(), store),
+            load_filings(settings.corpus_path / "manifest.json"),
+        ),
         client=build_client(settings),
         model=settings.generation_model,
         max_tokens=settings.max_tokens,
