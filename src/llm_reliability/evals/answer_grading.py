@@ -70,13 +70,16 @@ UNANSWERABLE_OUTCOMES: tuple[Outcome, ...] = ("abstained_router", "abstained_mod
 
 @dataclass(frozen=True)
 class Excerpt:
-    """One retrieved chunk, as saved with the answer. The text is kept so the answer
-    can be judged later without re-running retrieval."""
+    """One retrieved chunk, as saved with the answer. The text and whether the answer
+    cited it are kept so the answer can be judged later - by the Phase 3 faithfulness
+    judge - without re-running retrieval."""
 
     doc_id: str
     char_start: int
     char_end: int
     source_text: str = ""
+    score: float = 0.0
+    cited: bool = False
 
     def covers(self, doc_id: str, start: int, end: int) -> bool:
         # The doc_id check is not optional: character 203,125 exists in every filing.

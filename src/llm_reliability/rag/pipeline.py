@@ -38,6 +38,10 @@ class Answer:
     generation_s: float = 0.0
     model: str = ""
     stop_reason: str | None = None
+    # False when retrieval came back empty and the pipeline declined on its own. Set
+    # here rather than inferred later, because the eval credits those abstentions to
+    # the router, not the model.
+    model_called: bool = True
 
     @property
     def total_s(self) -> float:
@@ -96,6 +100,7 @@ class BaselineRAG:
                 question=question,
                 text=f"{ABSTAIN_PHRASE} — no relevant excerpts were found in the corpus.",
                 retrieval_s=retrieval.latency_s,
+                model_called=False,
             )
 
         started = time.perf_counter()
