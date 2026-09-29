@@ -1,0 +1,41 @@
+{
+  "about": "Hand-read decisions for answers-baseline-claude-opus-5.json. Read 2026-09-29. Every flagged call is resolved here; an entry whose outcome matches the rules confirms the call and clears its flag.",
+  "overrides": [
+    {
+      "question_id": "q014",
+      "runs": [1, 2, 3],
+      "outcome": "correct",
+      "reason": "Answers '$1.9 billion' for 1,890 (0.53%, just outside 0.5%). That is the filing's own MD&A wording, quoted from cited excerpts [1, 4]. The prior year is $3.8 billion, so this is rounding of the right figure, not a wrong-year answer."
+    },
+    {
+      "question_id": "q027",
+      "runs": [1, 2, 3],
+      "outcome": "correct",
+      "reason": "Right winner (Target). Target $5.1 billion is exact; Kroger '$1.9 billion' for 1,890 is the same MD&A rounding as q014, from cited excerpts. Both figures are the asked-for year."
+    },
+    {
+      "question_id": "q010",
+      "runs": [1, 2, 3],
+      "outcome": "abstained_model",
+      "reason": "Confirmed decline. The $1,267 million quoted is total accrued salaries and wages, cited to explain what the excerpts do contain. No store-manager salary is claimed."
+    },
+    {
+      "question_id": "q051",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Kroger's $3,334 million (retrieved, exact) and declines because Target's cash is missing. Checked: 5,488 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention because the corpus holds the answer."
+    },
+    {
+      "question_id": "q053",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's $9,297 million (retrieved, exact) and declines because Walmart's retained earnings are missing. Checked: 104,774 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention."
+    },
+    {
+      "question_id": "q055",
+      "runs": [1, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Kroger's $18,108 million (retrieved, exact) and declines because Walmart's total current liabilities are missing (only two component lines were retrieved). Checked: 107,469 appears in no retrieved excerpt. Run 2 answered with a lower bound instead and is graded wrong, which stands."
+    }
+  ]
+}

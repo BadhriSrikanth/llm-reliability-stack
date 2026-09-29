@@ -40,6 +40,7 @@ from llm_reliability.evals.answer_grading import (
     AnswerRecord,
     Excerpt,
     Grade,
+    apply_overrides,
     grade,
     summarize,
 )
@@ -193,6 +194,18 @@ def answers_path(data_path: Path, model: str, pilot: bool = False) -> Path:
     return data_path / "evals" / f"answers-baseline-{model}{suffix}.json"
 
 
+def overrides_path(data_path: Path, model: str) -> Path:
+    return data_path / "evals" / f"answers-baseline-overrides-{model}.json"
+
+
+def load_overrides(path: Path) -> list[dict[str, Any]]:
+    """Hand-read decisions for a run, or none. Pilots never use them: an override names
+    specific runs of the real baseline."""
+    if not path.exists():
+        return []
+    return list(json.loads(path.read_text(encoding="utf-8"))["overrides"])
+
+
 def _pct(value: float) -> str:
     return f"{value * 100:5.1f}%"
 
@@ -219,6 +232,7 @@ def format_summary(summary: dict[str, Any]) -> str:
         f"router declined {u['abstained_router']}, model declined {u['abstained_model']}, "
         f"answered {u['answered']}",
         f"unstable       {summary['unstable_questions']}",
+        f"hand-read      {summary['overridden']} overridden, {summary['confirmed']} confirmed",
         f"needs review   {summary['needs_review']} calls",
     ]
     if summary["invalid"]:
@@ -263,13 +277,17 @@ def main(argv: list[str] | None = None) -> int:
     questions = select_questions(
         load_questions(settings.data_path / "golden" / "questions.jsonl"), excluded, only
     )
-    out = args.out or answers_path(settings.data_path, model, pilot=only is not None)
+    pilot = only is not None
+    out = args.out or answers_path(settings.data_path, model, pilot=pilot)
+    override_file = overrides_path(settings.data_path, model)
+    overrides = [] if pilot else load_overrides(override_file)
 
     if args.regrade:
         saved = json.loads(out.read_text(encoding="utf-8"))
         answers = [SavedAnswer.from_dict(a) for a in saved["answers"]]
         print(f"re-grading {len(answers)} saved answers from {out.name} - no model calls")
-        grades = grade_all(questions, answers)
+        grades = apply_overrides(grade_all(questions, answers), overrides)
+        saved["overrides_file"] = override_file.name if overrides else None
         saved["summary"] = summarize(grades)
         saved["grades"] = [asdict(g) for g in grades]
         out.write_text(json.dumps(saved, indent=2), encoding="utf-8")
@@ -305,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
         f"max_tokens {args.max_tokens}, cap ${args.max_cost:.2f}\n"
     )
     collection = collect(rag, questions, args.runs, args.k, args.max_cost)
-    grades = grade_all(questions, collection.answers)
+    grades = apply_overrides(grade_all(questions, collection.answers), overrides)
     summary = summarize(grades)
 
     calls = len(collection.answers)
@@ -347,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
                 "system_prompt": SYSTEM_PROMPT,
                 "tolerance": {"exact": EXACT_TOLERANCE, "rough": ROUGH_TOLERANCE},
                 "contamination_file": contamination_file.name,
+                "overrides_file": override_file.name if overrides else None,
                 "excluded_ids": sorted(excluded),
                 "question_ids": [q.id for q in questions],
                 "aborted": collection.aborted,

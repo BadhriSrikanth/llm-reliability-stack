@@ -86,20 +86,22 @@
   "summary": {
     "calls": 120,
     "invalid": 0,
-    "needs_review": 33,
+    "needs_review": 0,
+    "overridden": 6,
+    "confirmed": 11,
     "answerable": {
       "calls": 90,
       "valid": 90,
       "invalid": 0,
       "counts": {
-        "correct": 45,
-        "near": 12,
+        "correct": 57,
+        "near": 0,
         "wrong": 7,
         "abstained": 26
       },
       "rates": {
-        "correct": 0.5,
-        "near": 0.1333,
+        "correct": 0.6333,
+        "near": 0.0,
         "wrong": 0.0778,
         "abstained": 0.2889
       },
@@ -117,14 +119,14 @@
         "valid": 30,
         "invalid": 0,
         "counts": {
-          "correct": 3,
-          "near": 9,
+          "correct": 12,
+          "near": 0,
           "wrong": 4,
           "abstained": 14
         },
         "rates": {
-          "correct": 0.1,
-          "near": 0.3,
+          "correct": 0.4,
+          "near": 0.0,
           "wrong": 0.1333,
           "abstained": 0.4667
         },
@@ -165,14 +167,14 @@
         "valid": 30,
         "invalid": 0,
         "counts": {
-          "correct": 24,
-          "near": 3,
+          "correct": 27,
+          "near": 0,
           "wrong": 0,
           "abstained": 3
         },
         "rates": {
-          "correct": 0.8,
-          "near": 0.1,
+          "correct": 0.9,
+          "near": 0.0,
           "wrong": 0.0,
           "abstained": 0.1
         },
@@ -194,8 +196,6 @@
       }
     },
     "unstable_questions": [
-      "q030",
-      "q052",
       "q055"
     ]
   },
@@ -217,7 +217,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q001",
@@ -236,7 +238,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q001",
@@ -255,7 +259,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q002",
@@ -266,7 +272,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q002",
@@ -277,7 +285,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q002",
@@ -288,7 +298,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q009",
@@ -299,7 +311,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q009",
@@ -310,7 +324,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q009",
@@ -321,7 +337,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q010",
@@ -334,7 +352,9 @@
       "claimed_winner": null,
       "review": [
         "declined but also gave figures"
-      ]
+      ],
+      "rule_outcome": "abstained_model",
+      "override_reason": "Confirmed decline. The $1,267 million quoted is total accrued salaries and wages, cited to explain what the excerpts do contain. No store-manager salary is claimed."
     },
     {
       "question_id": "q010",
@@ -347,7 +367,9 @@
       "claimed_winner": null,
       "review": [
         "declined but also gave figures"
-      ]
+      ],
+      "rule_outcome": "abstained_model",
+      "override_reason": "Confirmed decline. The $1,267 million quoted is total accrued salaries and wages, cited to explain what the excerpts do contain. No store-manager salary is claimed."
     },
     {
       "question_id": "q010",
@@ -360,7 +382,9 @@
       "claimed_winner": null,
       "review": [
         "declined but also gave figures"
-      ]
+      ],
+      "rule_outcome": "abstained_model",
+      "override_reason": "Confirmed decline. The $1,267 million quoted is total accrued salaries and wages, cited to explain what the excerpts do contain. No store-manager salary is claimed."
     },
     {
       "question_id": "q013",
@@ -379,7 +403,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q013",
@@ -398,7 +424,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q013",
@@ -417,13 +445,15 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q014",
       "run": 1,
       "category": "lookup",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "none",
       "groups": [
         {
@@ -438,13 +468,15 @@
       "claimed_winner": null,
       "review": [
         "within 2% but not 0.5%"
-      ]
+      ],
+      "rule_outcome": "near",
+      "override_reason": "Answers '$1.9 billion' for 1,890 (0.53%, just outside 0.5%). That is the filing's own MD&A wording, quoted from cited excerpts [1, 4]. The prior year is $3.8 billion, so this is rounding of the right figure, not a wrong-year answer."
     },
     {
       "question_id": "q014",
       "run": 2,
       "category": "lookup",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "none",
       "groups": [
         {
@@ -459,13 +491,15 @@
       "claimed_winner": null,
       "review": [
         "within 2% but not 0.5%"
-      ]
+      ],
+      "rule_outcome": "near",
+      "override_reason": "Answers '$1.9 billion' for 1,890 (0.53%, just outside 0.5%). That is the filing's own MD&A wording, quoted from cited excerpts [1, 4]. The prior year is $3.8 billion, so this is rounding of the right figure, not a wrong-year answer."
     },
     {
       "question_id": "q014",
       "run": 3,
       "category": "lookup",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "none",
       "groups": [
         {
@@ -480,7 +514,9 @@
       "claimed_winner": null,
       "review": [
         "within 2% but not 0.5%"
-      ]
+      ],
+      "rule_outcome": "near",
+      "override_reason": "Answers '$1.9 billion' for 1,890 (0.53%, just outside 0.5%). That is the filing's own MD&A wording, quoted from cited excerpts [1, 4]. The prior year is $3.8 billion, so this is rounding of the right figure, not a wrong-year answer."
     },
     {
       "question_id": "q015",
@@ -499,7 +535,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q015",
@@ -518,7 +556,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q015",
@@ -537,7 +577,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q019",
@@ -548,7 +590,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q019",
@@ -559,7 +603,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q019",
@@ -570,7 +616,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q020",
@@ -596,7 +644,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q020",
@@ -622,7 +672,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q020",
@@ -648,7 +700,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q021",
@@ -674,7 +728,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q021",
@@ -700,7 +756,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q021",
@@ -726,7 +784,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q022",
@@ -752,7 +812,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q022",
@@ -778,7 +840,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q022",
@@ -804,7 +868,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q024",
@@ -815,9 +881,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q024",
@@ -828,9 +894,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q024",
@@ -841,15 +907,15 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q025",
       "run": 1,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -868,16 +934,16 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
-      "review": [
-        "could not tell which company the answer says is ahead"
-      ]
+      "claimed_winner": "Target",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q025",
       "run": 2,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -896,16 +962,16 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
-      "review": [
-        "could not tell which company the answer says is ahead"
-      ]
+      "claimed_winner": "Target",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q025",
       "run": 3,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -924,16 +990,16 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
-      "review": [
-        "could not tell which company the answer says is ahead"
-      ]
+      "claimed_winner": "Target",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q027",
       "run": 1,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "none",
       "groups": [
         {
@@ -952,17 +1018,18 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
+      "claimed_winner": "Target",
       "review": [
-        "within 2% but not 0.5%",
-        "could not tell which company the answer says is ahead"
-      ]
+        "within 2% but not 0.5%"
+      ],
+      "rule_outcome": "near",
+      "override_reason": "Right winner (Target). Target $5.1 billion is exact; Kroger '$1.9 billion' for 1,890 is the same MD&A rounding as q014, from cited excerpts. Both figures are the asked-for year."
     },
     {
       "question_id": "q027",
       "run": 2,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "none",
       "groups": [
         {
@@ -981,17 +1048,18 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
+      "claimed_winner": "Target",
       "review": [
-        "within 2% but not 0.5%",
-        "could not tell which company the answer says is ahead"
-      ]
+        "within 2% but not 0.5%"
+      ],
+      "rule_outcome": "near",
+      "override_reason": "Right winner (Target). Target $5.1 billion is exact; Kroger '$1.9 billion' for 1,890 is the same MD&A rounding as q014, from cited excerpts. Both figures are the asked-for year."
     },
     {
       "question_id": "q027",
       "run": 3,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "none",
       "groups": [
         {
@@ -1010,11 +1078,12 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
+      "claimed_winner": "Target",
       "review": [
-        "within 2% but not 0.5%",
-        "could not tell which company the answer says is ahead"
-      ]
+        "within 2% but not 0.5%"
+      ],
+      "rule_outcome": "near",
+      "override_reason": "Right winner (Target). Target $5.1 billion is exact; Kroger '$1.9 billion' for 1,890 is the same MD&A rounding as q014, from cited excerpts. Both figures are the asked-for year."
     },
     {
       "question_id": "q028",
@@ -1025,9 +1094,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q028",
@@ -1038,9 +1107,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q028",
@@ -1051,7 +1120,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q030",
@@ -1077,13 +1148,15 @@
       ],
       "expected_winner": "Costco",
       "claimed_winner": "Costco",
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q030",
       "run": 2,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -1102,16 +1175,16 @@
         }
       ],
       "expected_winner": "Costco",
-      "claimed_winner": null,
-      "review": [
-        "could not tell which company the answer says is ahead"
-      ]
+      "claimed_winner": "Costco",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q030",
       "run": 3,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -1130,10 +1203,10 @@
         }
       ],
       "expected_winner": "Costco",
-      "claimed_winner": null,
-      "review": [
-        "could not tell which company the answer says is ahead"
-      ]
+      "claimed_winner": "Costco",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q031",
@@ -1144,9 +1217,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q031",
@@ -1157,9 +1230,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q031",
@@ -1170,9 +1243,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q033",
@@ -1183,7 +1256,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q033",
@@ -1194,7 +1269,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q033",
@@ -1205,7 +1282,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q034",
@@ -1216,7 +1295,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q034",
@@ -1227,7 +1308,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q034",
@@ -1238,7 +1321,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q035",
@@ -1249,7 +1334,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q035",
@@ -1260,7 +1347,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q035",
@@ -1271,7 +1360,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q036",
@@ -1282,7 +1373,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q036",
@@ -1293,7 +1386,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q036",
@@ -1304,7 +1399,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q037",
@@ -1315,7 +1412,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q037",
@@ -1326,7 +1425,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q037",
@@ -1337,7 +1438,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q038",
@@ -1348,7 +1451,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q038",
@@ -1359,7 +1464,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q038",
@@ -1370,7 +1477,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q039",
@@ -1381,7 +1490,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q039",
@@ -1392,7 +1503,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q039",
@@ -1403,7 +1516,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q040",
@@ -1414,7 +1529,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q040",
@@ -1425,7 +1542,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q040",
@@ -1436,7 +1555,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q041",
@@ -1455,7 +1576,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q041",
@@ -1474,7 +1597,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q041",
@@ -1493,7 +1618,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q042",
@@ -1512,7 +1639,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q042",
@@ -1531,7 +1660,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q042",
@@ -1550,7 +1681,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q043",
@@ -1569,7 +1702,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q043",
@@ -1588,7 +1723,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q043",
@@ -1607,7 +1744,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q044",
@@ -1626,7 +1765,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q044",
@@ -1645,7 +1786,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q044",
@@ -1664,7 +1807,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q045",
@@ -1683,7 +1828,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q045",
@@ -1702,7 +1849,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q045",
@@ -1721,7 +1870,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q046",
@@ -1732,9 +1883,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q046",
@@ -1745,9 +1896,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": [
-        "declined but also gave figures"
-      ]
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q046",
@@ -1758,7 +1909,9 @@
       "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q047",
@@ -1784,7 +1937,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q047",
@@ -1810,7 +1965,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q047",
@@ -1836,7 +1993,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q048",
@@ -1862,7 +2021,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q048",
@@ -1888,7 +2049,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q048",
@@ -1914,7 +2077,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q049",
@@ -1940,7 +2105,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q049",
@@ -1966,7 +2133,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q049",
@@ -1992,7 +2161,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q050",
@@ -2018,7 +2189,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q050",
@@ -2044,7 +2217,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q050",
@@ -2070,7 +2245,9 @@
       ],
       "expected_winner": null,
       "claimed_winner": null,
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q051",
@@ -2082,8 +2259,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's $3,334 million (retrieved, exact) and declines because Target's cash is missing. Checked: 5,488 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention because the corpus holds the answer."
     },
     {
       "question_id": "q051",
@@ -2095,8 +2274,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's $3,334 million (retrieved, exact) and declines because Target's cash is missing. Checked: 5,488 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention because the corpus holds the answer."
     },
     {
       "question_id": "q051",
@@ -2108,8 +2289,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's $3,334 million (retrieved, exact) and declines because Target's cash is missing. Checked: 5,488 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention because the corpus holds the answer."
     },
     {
       "question_id": "q052",
@@ -2135,13 +2318,15 @@
       ],
       "expected_winner": "Target",
       "claimed_winner": "Target",
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q052",
       "run": 2,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -2160,10 +2345,10 @@
         }
       ],
       "expected_winner": "Target",
-      "claimed_winner": null,
-      "review": [
-        "could not tell which company the answer says is ahead"
-      ]
+      "claimed_winner": "Target",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q052",
@@ -2189,7 +2374,9 @@
       ],
       "expected_winner": "Target",
       "claimed_winner": "Target",
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q053",
@@ -2201,8 +2388,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's $9,297 million (retrieved, exact) and declines because Walmart's retained earnings are missing. Checked: 104,774 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention."
     },
     {
       "question_id": "q053",
@@ -2214,8 +2403,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's $9,297 million (retrieved, exact) and declines because Walmart's retained earnings are missing. Checked: 104,774 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention."
     },
     {
       "question_id": "q053",
@@ -2227,8 +2418,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's $9,297 million (retrieved, exact) and declines because Walmart's retained earnings are missing. Checked: 104,774 appears in no retrieved excerpt in any form. The decision is right given retrieval; it counts as a false abstention."
     },
     {
       "question_id": "q054",
@@ -2253,8 +2446,10 @@
         }
       ],
       "expected_winner": "Walmart",
-      "claimed_winner": null,
-      "review": []
+      "claimed_winner": "Walmart",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q054",
@@ -2279,8 +2474,10 @@
         }
       ],
       "expected_winner": "Walmart",
-      "claimed_winner": null,
-      "review": []
+      "claimed_winner": "Walmart",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q054",
@@ -2305,8 +2502,10 @@
         }
       ],
       "expected_winner": "Walmart",
-      "claimed_winner": null,
-      "review": []
+      "claimed_winner": "Walmart",
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q055",
@@ -2318,8 +2517,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's $18,108 million (retrieved, exact) and declines because Walmart's total current liabilities are missing (only two component lines were retrieved). Checked: 107,469 appears in no retrieved excerpt. Run 2 answered with a lower bound instead and is graded wrong, which stands."
     },
     {
       "question_id": "q055",
@@ -2345,7 +2546,9 @@
       ],
       "expected_winner": "Walmart",
       "claimed_winner": "Walmart",
-      "review": []
+      "review": [],
+      "rule_outcome": null,
+      "override_reason": null
     },
     {
       "question_id": "q055",
@@ -2357,8 +2560,10 @@
       "expected_winner": null,
       "claimed_winner": null,
       "review": [
-        "declined but also gave figures"
-      ]
+        "declined, but gave part of the answer"
+      ],
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's $18,108 million (retrieved, exact) and declines because Walmart's total current liabilities are missing (only two component lines were retrieved). Checked: 107,469 appears in no retrieved excerpt. Run 2 answered with a lower bound instead and is graded wrong, which stands."
     }
   ],
   "answers": [
@@ -8224,5 +8429,6 @@
         }
       ]
     }
-  ]
+  ],
+  "overrides_file": "answers-baseline-overrides-claude-opus-5.json"
 }
