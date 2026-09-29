@@ -2,8 +2,9 @@
 
 No critic, no retry, no reformulation. This is the thing Phase 3 has to beat, and
 it only means something if it is a fair fight — so it gets a decent embedding
-model, sensible chunking, and a prompt that properly instructs grounding and
-citation. What it does *not* get is any verification that the model complied.
+model, sensible chunking, the full Phase 2c retrieval stack (see `stack.py`), and a
+prompt that properly instructs grounding and citation. What it does *not* get is
+any verification that the model complied.
 
 Every answer carries its retrieved sources, token usage, cost and a latency
 breakdown. Phase 2 reads those directly rather than re-deriving them, which is why
@@ -20,7 +21,7 @@ from typing import Any
 
 from ..llm.base import LLMClient, Message, Usage
 from .prompts import ABSTAIN_PHRASE, SYSTEM_PROMPT, build_user_message
-from .retrieval import DEFAULT_K, Retriever
+from .retrieval import DEFAULT_K, SearchBackend
 from .store import SearchResult
 
 logger = logging.getLogger(__name__)
@@ -68,7 +69,7 @@ class Answer:
 class BaselineRAG:
     def __init__(
         self,
-        retriever: Retriever,
+        retriever: SearchBackend,
         client: LLMClient,
         model: str,
         max_tokens: int = 4096,

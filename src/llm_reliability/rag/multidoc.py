@@ -30,21 +30,16 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import replace
-from typing import Any, Protocol
+from typing import Any
 
-from .retrieval import Retrieval
+from .retrieval import Retrieval, SearchBackend
 from .routing import MetadataRouter, Route
 from .store import SearchResult
 
 logger = logging.getLogger(__name__)
 
-
-class SearchBackend(Protocol):
-    """A `Retriever`, or a `RerankingRetriever` wrapping one."""
-
-    def search(
-        self, question: str, k: int = 5, where: dict[str, Any] | None = None
-    ) -> Retrieval: ...
+# The cap the Phase 2c numbers were measured with.
+DEFAULT_MAX_DOCUMENTS = 6
 
 
 def round_robin(lists: list[list[SearchResult]], k: int) -> list[SearchResult]:
@@ -81,7 +76,7 @@ class MultiDocRetriever:
         self,
         router: MetadataRouter,
         backend: SearchBackend,
-        max_documents: int = 6,
+        max_documents: int = DEFAULT_MAX_DOCUMENTS,
     ) -> None:
         if max_documents < 1:
             raise ValueError(f"max_documents must be positive, got {max_documents}")

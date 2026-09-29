@@ -34,12 +34,11 @@ from llm_reliability.evals.retrieval_metrics import (
     score,
     score_by_category,
 )
-from llm_reliability.rag import rerank
+from llm_reliability.rag import multidoc, rerank
 from llm_reliability.rag.embeddings import LocalEmbedder
-from llm_reliability.rag.multidoc import MultiDocRetriever
-from llm_reliability.rag.rerank import CrossEncoderReranker, RerankingRetriever
-from llm_reliability.rag.retrieval import Retrieval, Retriever
-from llm_reliability.rag.routing import MetadataRouter, load_filings
+from llm_reliability.rag.retrieval import Retrieval, Retriever, SearchBackend
+from llm_reliability.rag.routing import load_filings
+from llm_reliability.rag.stack import StackConfig, build_retriever
 from llm_reliability.rag.store import ChunkStore
 
 
@@ -106,7 +105,7 @@ def _doc_filter(question: GoldenQuestion) -> dict[str, Any] | None:
 
 def run_pass(
     name: str,
-    retriever: Retriever | RerankingRetriever | MultiDocRetriever,
+    retriever: SearchBackend,
     questions: list[GoldenQuestion],
     ks: tuple[int, ...],
     filtered: bool,
@@ -257,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--max-documents",
         type=int,
-        default=6,
+        default=multidoc.DEFAULT_MAX_DOCUMENTS,
         help="most filings a single question may be routed to",
     )
     args = parser.parse_args(argv)
@@ -273,27 +272,19 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     embedder = LocalEmbedder()
-    backend: Retriever | RerankingRetriever | MultiDocRetriever = Retriever(embedder, store)
-    if args.rerank:
-        backend = RerankingRetriever(
-            retriever=backend,
-            reranker=CrossEncoderReranker(
-                model_name=args.rerank,
-                use_context_header=not args.no_context_header,
-            ),
+    # Every stage is off unless its flag is given, unlike the pipeline's defaults, so
+    # the commands that produced the earlier result files still reproduce them.
+    backend = build_retriever(
+        Retriever(embedder, store),
+        load_filings(settings.corpus_path / "manifest.json"),
+        StackConfig(
+            rerank_model=args.rerank,
             candidates=args.candidates,
-        )
-
-    # Routing wraps the reranking backend rather than the other way round, so each
-    # filing's results are reranked *before* the merge. Reranking the merged list
-    # would let the cross-encoder re-sort by score and rebuild the very imbalance
-    # the merge exists to prevent.
-    if args.route:
-        backend = MultiDocRetriever(
-            router=MetadataRouter(load_filings(settings.corpus_path / "manifest.json")),
-            backend=backend,
+            context_header=not args.no_context_header,
+            route=args.route,
             max_documents=args.max_documents,
-        )
+        ),
+    )
 
     answerable = [q for q in questions if q.answerable]
     stage = (
