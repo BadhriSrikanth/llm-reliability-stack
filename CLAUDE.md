@@ -82,23 +82,21 @@ done, not after.
 | 1 | Baseline RAG — deliberately linear, no critic | done — PR #2, 12 filings, 5,040 chunks |
 | 2a | Golden dataset + retrieval eval → **baseline numbers** | done — PR #3, 40 questions, recall@5 0.23 |
 | 2c | Retrieval: reranking, routing, per-document search | done — recall@5 **0.57**, MRR **0.438** |
-| 2b | Answer-quality metrics: hallucination, relevancy, abstention | **next** — golden set rebuilt, 30 usable questions; the baseline itself is unbuilt |
-| 3 | LangGraph self-healing loop → measure the delta | |
+| 2b | Answer-quality metrics: hallucination, relevancy, abstention | done — correct **63.3%**, unsupported **0.0%**, false abstention **28.9%**, $1.66; relevancy deferred to the Phase 3 judge |
+| 3 | LangGraph self-healing loop → measure the delta | **next** — re-scope first: the baseline is retrieval-bound (see below) |
 | 4 | Guardrails gateway | |
 | 5 | CI gate + dashboard | |
 | 6 | Judge validation, dataset to 100+, README | |
 
-2c ran before 2b because it needs no API calls. Everything free is now spent: 2b, the
-contamination check and judge validation all require credits.
-
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
 delta, and that only exists if the baseline was measured before the critic existed.
+The baseline is frozen in `data/evals/answers-baseline-claude-opus-5.json`. Every
+answer is saved with its excerpts' text, so later metrics score those exact answers.
+`--regrade` re-scores it with no API calls.
 
-**The first API spend is not the baseline.** Order: one deliberate smoke-test call
-against the real client, then the contamination check, then the 2b baseline. Running
-the baseline first risks a flattering number on a contaminated set with no way to
-tell. The whole of 2b costs a few dollars — it was deferred far longer than its price
-justified.
+**The API budget is fixed and small.** Every paid run gets an explicit `--max-cost` just
+above its estimate, never a default. Pilot before batch, fake client before either, and
+ask before spending.
 
 ## Open questions
 
@@ -127,6 +125,19 @@ justified.
   means the router's offset handling is exercised by unit tests and **never by the metric**.
 
 ## Settled by measurement — do not relitigate
+
+- **The baseline is retrieval-bound.** Measured 2026-09-29, 120 calls. No answer was wrong
+  with the evidence in front of it (unsupported 0.0%), and the model declined all 12
+  unanswerable calls that reached it. Every failure (26 false abstentions, 7 wrong) lacks a
+  required figure in *all* of its retrieved excerpts. That was checked on the text, not the
+  labels. The wrong answers are grounded proxies with caveats (a sub-line for the total, a
+  bundled figure for PP&E). So a critic that only checks groundedness has nothing to fix.
+  Phase 3's delta can only come from getting *different evidence*, i.e. re-retrieval. This is
+  the number that reopens retrieval as the binding constraint.
+- **Golden evidence labels undercount.** 18 correct calls took their figure from an unlabelled
+  but cited passage (MD&A, liquidity, cash-flow statement). "Evidence: none" is therefore an
+  upper bound on retrieval failure, not a measurement. Check the excerpt text before
+  attributing a failure.
 
 - **What makes a golden question usable.** All four must hold, and half the first set failed
   them: drawn from a **January 2026** filing (past the boundary; Costco is unusable); the
