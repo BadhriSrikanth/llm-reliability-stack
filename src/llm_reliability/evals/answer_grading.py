@@ -28,13 +28,16 @@ The rules, each decided in `decisions.md` #27:
   can spend the whole `max_tokens` budget and return empty text with no error.
 
 Heuristics that could misjudge a call never decide it silently: they add a reason to
-`review`, and those calls are read by hand before any number is published.
+`review`, and those calls are read by hand before any number is published. The
+hand-read's decisions live in an overrides file, each with a reason, applied by
+`apply_overrides` - so the published number is one the tool reproduces.
 """
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 from llm_reliability.evals.contamination import (
@@ -70,13 +73,16 @@ UNANSWERABLE_OUTCOMES: tuple[Outcome, ...] = ("abstained_router", "abstained_mod
 
 @dataclass(frozen=True)
 class Excerpt:
-    """One retrieved chunk, as saved with the answer. The text is kept so the answer
-    can be judged later without re-running retrieval."""
+    """One retrieved chunk, as saved with the answer. The text and whether the answer
+    cited it are kept so the answer can be judged later - by the Phase 3 faithfulness
+    judge - without re-running retrieval."""
 
     doc_id: str
     char_start: int
     char_end: int
     source_text: str = ""
+    score: float = 0.0
+    cited: bool = False
 
     def covers(self, doc_id: str, start: int, end: int) -> bool:
         # The doc_id check is not optional: character 203,125 exists in every filing.
@@ -123,10 +129,15 @@ class Grade:
     expected_winner: str | None = None
     claimed_winner: str | None = None
     review: tuple[str, ...] = ()
+    # Set by a hand-read override: what the rules said, and why a person disagreed or,
+    # when the outcome is unchanged, why the flagged call was confirmed.
+    rule_outcome: Outcome | None = None
+    override_reason: str | None = None
 
     @property
     def needs_review(self) -> bool:
-        return bool(self.review)
+        """Flagged by a heuristic and not yet resolved by a hand-read."""
+        return bool(self.review) and self.override_reason is None
 
     @property
     def unsupported(self) -> bool:
@@ -144,6 +155,22 @@ def abstained(text: str) -> bool:
     if ABSTAIN_PHRASE.lower() in text.lower():
         return True
     return declined(text) and not extract_figures(text)
+
+
+def answer_winner(text: str, names: tuple[str, str]) -> str | None:
+    """Which company the answer says is ahead, or None.
+
+    The model's usual form leads with the winner alone - "**Target**, with total
+    assets of..." - which has no comparative word for `claimed_winner` to anchor on.
+    So a name standing by itself before a comma or dash at the very start counts. A
+    name followed by a verb does not ("Kroger held less cash than Target" leads with
+    the loser), and neither does a colon ("Target: $5,488 million. Kroger: ..." is a
+    listing, not a claim).
+    """
+    for name in names:
+        if re.match(rf"^[\s*_#]*{re.escape(name)}\b[\s*_]*[,—–]", text, re.IGNORECASE):
+            return name
+    return claimed_winner(text, names)
 
 
 def evidence_coverage(question: GoldenQuestion, excerpts: tuple[Excerpt, ...]) -> Evidence:
@@ -210,9 +237,6 @@ def grade(question: GoldenQuestion, record: AnswerRecord) -> Grade:
     evidence = evidence_coverage(question, record.excerpts)
     if not record.valid:
         return Grade(**base, outcome="invalid", evidence=evidence)
-    if not record.model_called or abstained(record.text):
-        review = ("declined but also gave figures",) if extract_figures(record.text) else ()
-        return Grade(**base, outcome="abstained", evidence=evidence, review=review)
 
     figures = extract_figures(record.text)
     targets: list[tuple[str, float]] = []
@@ -224,6 +248,14 @@ def grade(question: GoldenQuestion, record: AnswerRecord) -> Grade:
             raise ValueError(f"{question.id}: group {group!r} has no figure to grade against")
         targets.append((group, target))
     groups = match_groups(targets, figures)
+
+    if not record.model_called or abstained(record.text):
+        # Declines often quote context ("accrued salaries of $1,267 million"). Worth a
+        # read only when a quoted figure is part of the answer: half answered, half
+        # declined.
+        partial = any(g.match != "none" for g in groups)
+        review = ("declined, but gave part of the answer",) if partial else ()
+        return Grade(**base, outcome="abstained", evidence=evidence, review=review)
 
     review: list[str] = []
     matches = {g.match for g in groups}
@@ -240,7 +272,7 @@ def grade(question: GoldenQuestion, record: AnswerRecord) -> Grade:
         names = comparison_names(question)
         if names is None:
             raise ValueError(f"{question.id}: expected answer does not name a winner and loser")
-        expected, winner = names[0], claimed_winner(record.text, names)
+        expected, winner = names[0], answer_winner(record.text, names)
         if outcome != "wrong":
             if winner is None:
                 outcome = "near"
@@ -267,6 +299,44 @@ def grade(question: GoldenQuestion, record: AnswerRecord) -> Grade:
         claimed_winner=winner,
         review=tuple(review),
     )
+
+
+def apply_overrides(grades: list[Grade], overrides: list[dict[str, Any]]) -> list[Grade]:
+    """Apply hand-read decisions to graded calls.
+
+    Each entry names a question, the runs it covers, the outcome a person read, and a
+    reason - a changed outcome is never unexplained. An entry whose outcome matches the
+    rules is a *confirmation* and clears the call's review flag. An entry that neither
+    changes an outcome nor resolves a flag is stale - usually because a grader fix made
+    it unnecessary - and is refused, so the file only ever holds decisions still doing
+    work.
+    """
+    by_key = {(g.question_id, g.run): g for g in grades}
+    for entry in overrides:
+        qid, outcome = entry.get("question_id"), entry.get("outcome")
+        reason = str(entry.get("reason") or "").strip()
+        if not reason:
+            raise ValueError(f"override for {qid} has no reason")
+        for run in entry.get("runs", []):
+            key = (qid, run)
+            if key not in by_key:
+                raise ValueError(f"override for {qid} run {run}, which was not graded")
+            current = by_key[key]
+            allowed = (
+                UNANSWERABLE_OUTCOMES
+                if current.category == "unanswerable"
+                else (ANSWERABLE_OUTCOMES)
+            )
+            if outcome not in allowed:
+                raise ValueError(f"override for {qid} run {run}: {outcome!r} not in {allowed}")
+            if outcome == current.outcome and not current.review:
+                raise ValueError(
+                    f"stale override for {qid} run {run}: already {outcome} with nothing to review"
+                )
+            by_key[key] = replace(
+                current, outcome=outcome, rule_outcome=current.outcome, override_reason=reason
+            )
+    return [by_key[(g.question_id, g.run)] for g in grades]
 
 
 def _rates(counts: Counter[str], total: int) -> dict[str, float]:
@@ -320,6 +390,8 @@ def summarize(grades: list[Grade]) -> dict[str, Any]:
         "calls": len(grades),
         "invalid": sum(1 for g in grades if g.outcome == "invalid"),
         "needs_review": sum(1 for g in grades if g.needs_review),
+        "overridden": sum(1 for g in grades if g.rule_outcome not in (None, g.outcome)),
+        "confirmed": sum(1 for g in grades if g.override_reason and g.rule_outcome == g.outcome),
         "answerable": _answerable_block(answerable),
         "by_category": {c: _answerable_block(gs) for c, gs in sorted(by_category.items())},
         "unanswerable": {"calls": len(unanswerable), "counts": dict(unanswerable_counts)},

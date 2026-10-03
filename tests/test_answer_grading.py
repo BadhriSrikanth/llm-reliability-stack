@@ -17,6 +17,8 @@ from llm_reliability.evals.answer_grading import (
     AnswerRecord,
     Excerpt,
     abstained,
+    answer_winner,
+    apply_overrides,
     evidence_coverage,
     grade,
     summarize,
@@ -187,6 +189,32 @@ def test_right_figures_under_the_wrong_winner_is_wrong():
     assert g.claimed_winner == "Kroger"
 
 
+TK, WK = ("Target", "Kroger"), ("Walmart", "Kroger")
+
+
+@pytest.mark.parametrize(
+    ("text", "names", "winner"),
+    [
+        # The forms the baseline actually produced.
+        ("**Target**, with total assets of $59,490 million versus Kroger's", TK, "Target"),
+        ("**Walmart, by a wide margin** — though neither excerpt...", WK, "Walmart"),
+        ("**Walmart** — though its exact total isn't in the excerpts", WK, "Walmart"),
+        # Leading with a name is not a claim when a verb or a colon follows it.
+        ("Kroger held less cash than Target.", TK, None),
+        ("Target: $5,488 million. Kroger: $3,334 million.", TK, None),
+        # The comparative form still works.
+        ("Of the two, Kroger reported higher cash.", TK, "Kroger"),
+    ],
+)
+def test_answer_winner(text: str, names: tuple[str, str], winner: str | None):
+    assert answer_winner(text, names) == winner
+
+
+def test_leading_winner_form_grades_correct():
+    text = "**Target**, with cash of $5,488 million, versus Kroger's $3,334 million [1][2]."
+    assert grade(COMPARISON, _record(COMPARISON, text)).outcome == "correct"
+
+
 def test_unreadable_winner_goes_to_review_not_to_wrong():
     text = "Target: $5,488 million. Kroger: $3,334 million [1][2]."
     g = grade(COMPARISON, _record(COMPARISON, text))
@@ -202,6 +230,20 @@ def test_declining_an_answerable_question_is_a_false_abstention():
     g = grade(LOOKUP, _record(LOOKUP, text))
     assert g.outcome == "abstained"
     assert g.evidence == "all"
+
+
+def test_a_decline_quoting_unrelated_context_is_not_flagged():
+    text = f"{ABSTAIN_PHRASE}. The excerpts give accrued wages of $1,267 million, not assets."
+    g = grade(LOOKUP, _record(LOOKUP, text))
+    assert g.outcome == "abstained"
+    assert not g.needs_review
+
+
+def test_a_decline_that_gives_half_the_answer_is_flagged():
+    text = f"{ABSTAIN_PHRASE}. Kroger held $3,334 million [1]; Target's cash is not shown."
+    g = grade(COMPARISON, _record(COMPARISON, text))
+    assert g.outcome == "abstained"
+    assert g.review == ("declined, but gave part of the answer",)
 
 
 def test_router_abstention_is_credited_to_the_router():
@@ -294,6 +336,63 @@ def test_summary_rates_exclude_invalid_calls_and_split_wrong_by_evidence():
     assert s["unanswerable"]["counts"]["abstained_router"] == 1
     # q001's valid runs disagree (correct, wrong); the invalid run does not count.
     assert s["unstable_questions"] == ["q001"]
+
+
+# --- hand-read overrides -------------------------------------------------------------
+
+
+def _near_and_router() -> list:
+    return [
+        grade(LOOKUP, _record(LOOKUP, "$14,300 million [1].", run=1)),
+        grade(LOOKUP, _record(LOOKUP, "$14,505 million [1].", run=2)),
+        grade(UNANSWERABLE, _record(UNANSWERABLE, "x", stop_reason=None, model_called=False)),
+    ]
+
+
+def test_an_override_changes_the_outcome_and_keeps_what_the_rules_said():
+    grades = apply_overrides(
+        _near_and_router(),
+        [{"question_id": "q001", "runs": [1], "outcome": "correct", "reason": "rounding"}],
+    )
+    g = grades[0]
+    assert (g.outcome, g.rule_outcome, g.override_reason) == ("correct", "near", "rounding")
+    assert not g.needs_review
+    s = summarize(grades)
+    assert (s["overridden"], s["confirmed"], s["needs_review"]) == (1, 0, 0)
+
+
+def test_confirming_a_flagged_call_clears_its_flag_without_changing_it():
+    grades = apply_overrides(
+        _near_and_router(),
+        [{"question_id": "q001", "runs": [1], "outcome": "near", "reason": "read: 1.4% off"}],
+    )
+    assert grades[0].outcome == "near"
+    assert not grades[0].needs_review
+    assert summarize(grades)["confirmed"] == 1
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ({"question_id": "q001", "runs": [1], "outcome": "correct"}, "no reason"),
+        ({"question_id": "q001", "runs": [9], "outcome": "correct", "reason": "r"}, "not graded"),
+        ({"question_id": "q001", "runs": [1], "outcome": "answered", "reason": "r"}, "not in"),
+        # Already correct and nothing flagged: the entry does no work.
+        ({"question_id": "q001", "runs": [2], "outcome": "correct", "reason": "r"}, "stale"),
+    ],
+)
+def test_bad_overrides_are_refused(entry: dict, message: str):
+    with pytest.raises(ValueError, match=message):
+        apply_overrides(_near_and_router(), [entry])
+
+
+def test_an_override_to_wrong_with_all_evidence_counts_as_unsupported():
+    grades = apply_overrides(
+        _near_and_router(),
+        [{"question_id": "q001", "runs": [1], "outcome": "wrong", "reason": "prior year"}],
+    )
+    assert grades[0].unsupported
+    assert summarize(grades)["answerable"]["unsupported"] == 1
 
 
 # --- the real golden set -------------------------------------------------------------
