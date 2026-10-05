@@ -190,6 +190,40 @@ def evidence_coverage(question: GoldenQuestion, excerpts: tuple[Excerpt, ...]) -
     return "partial" if covered else "none"
 
 
+def figure_pattern(target: float) -> re.Pattern[str]:
+    """How a figure in millions can be written in a filing: "11,172", "11.2 billion",
+    "11.17 billion". The left guard stops "9 billion" matching inside "4.9 billion"
+    and "1,172" inside "11,172"."""
+    billions = target / 1000
+    forms = [f"{target:,.0f}", f"{billions:.1f}", f"{billions:.2f}"]
+    alternatives = [re.escape(forms[0])] + [re.escape(f) + r"\s*billion" for f in forms[1:]]
+    return re.compile(r"(?<![\d.,])(?:" + "|".join(alternatives) + r")(?![\d])")
+
+
+def text_coverage(question: GoldenQuestion, excerpts: tuple[Excerpt, ...]) -> list[bool]:
+    """For each evidence group, whether its figure appears in the text of an excerpt
+    from the same company.
+
+    The labels undercount: in the baseline, 18 correct answers took their figure from
+    an unlabelled MD&A or cash-flow passage. So whether the evidence was *there* is
+    read off the excerpt text, with `evidence_coverage` kept for the label view.
+    """
+    covered: list[bool] = []
+    for group in question.groups:
+        target = group_target(question, group)
+        if target is None:
+            raise ValueError(f"{question.id}: group {group!r} has no figure to search for")
+        pattern = figure_pattern(target)
+        tickers = {span.doc_id.split("-")[0] for span in question.alternatives(group)}
+        covered.append(
+            any(
+                excerpt.doc_id.split("-")[0] in tickers and pattern.search(excerpt.source_text)
+                for excerpt in excerpts
+            )
+        )
+    return covered
+
+
 def match_groups(targets: list[tuple[str, float]], figures: list[float]) -> list[GroupGrade]:
     """Pair each evidence group with its own figure from the answer.
 
