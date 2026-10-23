@@ -1,0 +1,3836 @@
+{
+  "date": "2026-10-05",
+  "baseline": "answers-baseline-claude-opus-5.json",
+  "stack": {
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "candidates": 30,
+    "context_header": true,
+    "route": true,
+    "max_documents": 6
+  },
+  "retry_budget": 5,
+  "summary": {
+    "failed_calls": 33,
+    "by_strategy": {
+      "missing": {
+        "applicable": 33,
+        "recovered": 5,
+        "by_category": {
+          "cross_company": "5/18",
+          "cross_year": "0/12",
+          "lookup": "0/3"
+        },
+        "recovered_ids": [
+          "q051",
+          "q054"
+        ]
+      },
+      "decompose": {
+        "applicable": 30,
+        "recovered": 12,
+        "by_category": {
+          "cross_company": "6/18",
+          "cross_year": "6/12"
+        },
+        "recovered_ids": [
+          "q019",
+          "q028",
+          "q050",
+          "q051"
+        ]
+      },
+      "deeper": {
+        "applicable": 33,
+        "recovered": 15,
+        "by_category": {
+          "cross_company": "12/18",
+          "cross_year": "0/12",
+          "lookup": "3/3"
+        },
+        "recovered_ids": [
+          "q002",
+          "q028",
+          "q051",
+          "q054",
+          "q055"
+        ]
+      },
+      "combined": {
+        "applicable": 33,
+        "recovered": 12,
+        "by_category": {
+          "cross_company": "6/18",
+          "cross_year": "3/12",
+          "lookup": "3/3"
+        },
+        "recovered_ids": [
+          "q002",
+          "q019",
+          "q028",
+          "q051"
+        ]
+      }
+    },
+    "recovered_by_any": 21,
+    "never_recovered": [
+      "q024",
+      "q031",
+      "q046",
+      "q053"
+    ]
+  },
+  "attempts": [
+    {
+      "question_id": "q002",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026? The excerpts provide net sales by segment and merchandise category, membership and other income, and debt/dividend details, but none report cost of sales (or gross profit) for fiscal 2026 \u2014 the consolidated income statement figures are missing."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:279355",
+        "WMT-10K-2026:176843",
+        "WMT-10K-2026:256907",
+        "WMT-10K-2026:277709",
+        "WMT-10K-2026:203330"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q002",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:176535",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:241558"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q002",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:176535",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:241558"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q002",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026? The excerpts provide net sales by segment and merchandise category, membership and other income, and dividend details, but none report Walmart's cost of sales for fiscal 2026 \u2014 the consolidated income statement figures are missing."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:279355",
+        "WMT-10K-2026:256907",
+        "WMT-10K-2026:277709",
+        "WMT-10K-2026:21528"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q002",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:176535",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:241558"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q002",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:176535",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:241558"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q002",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026? . The excerpts provided cover net sales by segment/category, eCommerce sales, membership income, dividends, and long-term debt, but none include Walmart's consolidated income statement line item for cost of sales for fiscal 2026."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:256907",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:277709",
+        "WMT-10K-2026:176535"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q002",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:176535",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:241558"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q002",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "What was Walmart's cost of sales for the fiscal year ended January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:26274",
+        "WMT-10K-2026:176535",
+        "WMT-10K-2026:208573",
+        "WMT-10K-2026:337841",
+        "WMT-10K-2026:241558"
+      ],
+      "before": [
+        false
+      ],
+      "after": [
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q019",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026? segment uses the retail inventory method with LIFO [1, 2] \u2014 but none of them state inventory balance amounts for January 31, 2024 or January 31, 2026. The balance sheet inventory figures for those dates are missing."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:271684",
+        "WMT-10K-2024:267113",
+        "WMT-10K-2026:257581",
+        "WMT-10K-2024:322937",
+        "WMT-10K-2026:252536"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q019",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart's inventories as of January 31, 2024",
+        "Walmart's inventories as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:258767",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2024:158948",
+        "WMT-10K-2026:299177",
+        "WMT-10K-2024:158235"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q019",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:166550",
+        "WMT-10K-2024:178014",
+        "WMT-10K-2026:298144",
+        "WMT-10K-2024:314115",
+        "WMT-10K-2026:199896"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q019",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart's inventories as of January 31, 2024",
+        "Walmart's inventories as of January 31, 2026",
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:258767",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2026:166550",
+        "WMT-10K-2024:158948",
+        "WMT-10K-2026:299177"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q019",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026? segment, and valuation at the lower of cost or market or net realizable value) [1, 2], but they do not provide inventory balance amounts for January 31, 2024 or January 31, 2026. Missing: the reported inventory dollar balances (balance sheet or inventory footnote figures) for those dates."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:280753",
+        "WMT-10K-2026:257581",
+        "WMT-10K-2024:178014",
+        "WMT-10K-2026:308112",
+        "WMT-10K-2024:322937"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q019",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart's inventories as of January 31, 2024",
+        "Walmart's inventories as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:258767",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2024:158948",
+        "WMT-10K-2026:299177",
+        "WMT-10K-2024:158235"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q019",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:166550",
+        "WMT-10K-2024:178014",
+        "WMT-10K-2026:298144",
+        "WMT-10K-2024:314115",
+        "WMT-10K-2026:199896"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q019",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart's inventories as of January 31, 2024",
+        "Walmart's inventories as of January 31, 2026",
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:258767",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2026:166550",
+        "WMT-10K-2024:158948",
+        "WMT-10K-2026:299177"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q019",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026? The excerpts only describe Walmart's inventory accounting policies (e.g., the retail inventory method with LIFO valuation for the Walmart U.S. Missing: the balance sheet inventory amounts as of January 31, 2024 and January 31, 2026."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:271684",
+        "WMT-10K-2024:272422",
+        "WMT-10K-2026:257581",
+        "WMT-10K-2024:280753",
+        "WMT-10K-2026:252536"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q019",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart's inventories as of January 31, 2024",
+        "Walmart's inventories as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:258767",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2024:158948",
+        "WMT-10K-2026:299177",
+        "WMT-10K-2024:158235"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q019",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:166550",
+        "WMT-10K-2024:178014",
+        "WMT-10K-2026:298144",
+        "WMT-10K-2024:314115",
+        "WMT-10K-2026:199896"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q019",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart's inventories as of January 31, 2024",
+        "Walmart's inventories as of January 31, 2026",
+        "How did Walmart's inventories change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:258767",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2026:166550",
+        "WMT-10K-2024:158948",
+        "WMT-10K-2026:299177"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q024",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026? The excerpts include only a partial statement of changes in shareholders' equity from the fiscal 2023 10-K, which shows the balance at January 30, 2021 (total equity of $9,550 million) and some subsequent activity lines [5]. Missing are the total equity balances as of February 3, 2024 and January 31, 2026 (from the consolidated balance sheets or the full statements of changes in shareholders' equity). The other excerpts cover only equity investments and other assets [1, 2, 3, 4], not total shareholders' equity."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:272440",
+        "KR-10K-2024:210403",
+        "KR-10K-2026:211300",
+        "KR-10K-2024:206997",
+        "KR-10K-2026:207874"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286",
+        "KR-10K-2024:191750"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:211535",
+        "KR-10K-2024:213102",
+        "KR-10K-2026:210753",
+        "KR-10K-2024:209905",
+        "KR-10K-2026:211300"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026",
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211535",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026? The excerpts include only a partial statement of equity from the fiscal 2023 filing, showing total equity of $9,550 million at January 30, 2021 [5]. Missing are the total shareholders' equity balances as of February 3, 2024 and January 31, 2026 (balance sheet or full equity statement data from the FY2023 and FY2025 filings)."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:272440",
+        "KR-10K-2024:210403",
+        "KR-10K-2026:211300",
+        "KR-10K-2024:191750",
+        "KR-10K-2026:286369"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286",
+        "KR-10K-2024:191750"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:211535",
+        "KR-10K-2024:213102",
+        "KR-10K-2026:210753",
+        "KR-10K-2024:209905",
+        "KR-10K-2026:211300"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026",
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211535",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026? The excerpts include Kroger's \"Other Assets\" tables and equity-investment disclosures for fiscal years ended February 3, 2024 and January 31, 2026 [1, 3, 4], and a consolidated statement of equity fragment that only shows balances at January 30, 2021 (total equity of $9,550 million) and subsequent line-item activity [5]. Missing: the total shareholders'/total equity balances as of February 3, 2024 and January 31, 2026 from the balance sheets or statements of changes in equity."
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:210403",
+        "KR-10K-2026:211300",
+        "KR-10K-2024:204032",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:205682"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286",
+        "KR-10K-2024:191750"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:211535",
+        "KR-10K-2024:213102",
+        "KR-10K-2026:210753",
+        "KR-10K-2024:209905",
+        "KR-10K-2026:211300"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q024",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026",
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211535",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q028",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger? The excerpts describe each company's segment reporting structure \u2014 Costco's geographic segments evaluated on operating income [3, 5] and Kroger's single retail operations reportable segment [4] \u2014 and mention Kroger's alternative profit streams contributing $1.5 billion of operating profit in 2025 [2], but none of them state total consolidated operating income for either company. I would need the consolidated statements of income (or segment operating income tables) from Costco's fiscal 2025 and Kroger's fiscal 2025 10-Ks."
+      ],
+      "new_excerpts": [
+        "KR-10K-2025:133721",
+        "KR-10K-2026:340818",
+        "KR-10K-2025:343302",
+        "KR-10K-2025:340631",
+        "KR-10K-2026:354128"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q028",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Costco reported operating income in its most recent fiscal year",
+        "Kroger reported operating income in its most recent fiscal year"
+      ],
+      "new_excerpts": [
+        "COST-10K-2025:29561",
+        "KR-10K-2026:353611",
+        "COST-10K-2025:197282",
+        "KR-10K-2026:135668",
+        "COST-10K-2025:114686"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:135668",
+        "COST-10K-2025:197282",
+        "KR-10K-2026:258286",
+        "COST-10K-2025:124229",
+        "KR-10K-2026:97678"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Costco reported operating income in its most recent fiscal year",
+        "Kroger reported operating income in its most recent fiscal year",
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?"
+      ],
+      "new_excerpts": [
+        "COST-10K-2025:29561",
+        "KR-10K-2026:353611",
+        "KR-10K-2026:135668",
+        "COST-10K-2025:197282",
+        "COST-10K-2025:114686"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger? The excerpts describe segment reporting structures for both companies [3, 4, 5] and some of Kroger's other financial results [2], but none of them state an actual operating income dollar amount for either Costco (fiscal year ended 2025-08-31) or Kroger (fiscal year ended 2026-01-31). Kroger's alternative profit streams are noted as contributing $1.5 billion of operating profit in 2025 [2], but that is only a component, not total operating income. I would need the consolidated statements of income or segment operating income tables from both filings."
+      ],
+      "new_excerpts": [
+        "KR-10K-2025:107907",
+        "KR-10K-2026:108671",
+        "KR-10K-2025:133721",
+        "KR-10K-2025:102229",
+        "KR-10K-2026:104273"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q028",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Costco reported operating income in its most recent fiscal year",
+        "Kroger reported operating income in its most recent fiscal year"
+      ],
+      "new_excerpts": [
+        "COST-10K-2025:29561",
+        "KR-10K-2026:353611",
+        "COST-10K-2025:197282",
+        "KR-10K-2026:135668",
+        "COST-10K-2025:114686"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:135668",
+        "COST-10K-2025:197282",
+        "KR-10K-2026:258286",
+        "COST-10K-2025:124229",
+        "KR-10K-2026:97678"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Costco reported operating income in its most recent fiscal year",
+        "Kroger reported operating income in its most recent fiscal year",
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?"
+      ],
+      "new_excerpts": [
+        "COST-10K-2025:29561",
+        "KR-10K-2026:353611",
+        "KR-10K-2026:135668",
+        "COST-10K-2025:197282",
+        "COST-10K-2025:114686"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger? The excerpts describe segment reporting structures for both companies [3, 4, 5] and some of Kroger's other financial results such as identical sales growth and LIFO charges [2], but none of them state an operating income dollar amount for either Costco's fiscal year ended 2025-08-31 or Kroger's fiscal year ended 2026-01-31. I would need the consolidated statements of income (or segment operating income tables) for both companies to compare."
+      ],
+      "new_excerpts": [
+        "KR-10K-2025:343302",
+        "KR-10K-2026:340818",
+        "KR-10K-2025:340631",
+        "KR-10K-2025:133721",
+        "KR-10K-2026:135668"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q028",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Costco reported operating income in its most recent fiscal year",
+        "Kroger reported operating income in its most recent fiscal year"
+      ],
+      "new_excerpts": [
+        "COST-10K-2025:29561",
+        "KR-10K-2026:353611",
+        "COST-10K-2025:197282",
+        "KR-10K-2026:135668",
+        "COST-10K-2025:114686"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:135668",
+        "COST-10K-2025:197282",
+        "KR-10K-2026:258286",
+        "COST-10K-2025:124229",
+        "KR-10K-2026:97678"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q028",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Costco reported operating income in its most recent fiscal year",
+        "Kroger reported operating income in its most recent fiscal year",
+        "Which company reported higher operating income in its most recent fiscal year, Costco or Kroger?"
+      ],
+      "new_excerpts": [
+        "COST-10K-2025:29561",
+        "KR-10K-2026:353611",
+        "KR-10K-2026:135668",
+        "COST-10K-2025:197282",
+        "COST-10K-2025:114686"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q031",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company earned more in its most recent fiscal year, Target or Kroger? The excerpts include Target's Net Sales of $104.8 billion for fiscal 2025 [4], but they contain no revenue or net earnings figures for Kroger's fiscal year ended January 31, 2026 \u2014 only descriptive commentary on how it earns income [3] and small investment gain/loss amounts [5]. To compare, I would need Kroger's income statement figures (and Target's net earnings if \"earned\" means profit rather than sales)."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:131014",
+        "TGT-10K-2026:106183",
+        "KR-10K-2026:99936",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Target earned in its most recent fiscal year",
+        "Kroger earned in its most recent fiscal year"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:197789",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565",
+        "TGT-10K-2026:165267"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company earned more in its most recent fiscal year, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:165267",
+        "KR-10K-2026:101508",
+        "TGT-10K-2026:163255",
+        "KR-10K-2026:104273",
+        "TGT-10K-2026:106183"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Target earned in its most recent fiscal year",
+        "Kroger earned in its most recent fiscal year",
+        "Which company earned more in its most recent fiscal year, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:197789",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:165267",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company earned more in its most recent fiscal year, Target or Kroger? The excerpts give Target's Net Sales for fiscal 2025 ($104.8 billion) [4], but they contain no revenue or net earnings figures for Kroger \u2014 the Kroger excerpts only describe how it earns income and mention investment gains/losses [3, 5]. To compare, I'd need the income statement (net earnings) or total sales lines for both companies' most recent fiscal years."
+      ],
+      "new_excerpts": [
+        "KR-10K-2025:12849",
+        "TGT-10K-2025:8801",
+        "KR-10K-2025:89343",
+        "KR-10K-2026:99936",
+        "TGT-10K-2025:93541"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Target earned in its most recent fiscal year",
+        "Kroger earned in its most recent fiscal year"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:197789",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565",
+        "TGT-10K-2026:165267"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company earned more in its most recent fiscal year, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:165267",
+        "KR-10K-2026:101508",
+        "TGT-10K-2026:163255",
+        "KR-10K-2026:104273",
+        "TGT-10K-2026:106183"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Target earned in its most recent fiscal year",
+        "Kroger earned in its most recent fiscal year",
+        "Which company earned more in its most recent fiscal year, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:197789",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:165267",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company earned more in its most recent fiscal year, Target or Kroger? The excerpts include Target's Net Sales of $104.8 billion for fiscal 2025 (year ended January 31, 2026) [4], but there are no revenue or net income figures for Kroger \u2014 the Kroger excerpts only describe its business model and fiscal calendar [3], investment gains/losses [5], and share repurchases/peer group [1]. To compare, I would need Kroger's total sales or net earnings for its fiscal year ended January 31, 2026, and Target's net earnings if the comparison is on profit rather than sales."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:99936",
+        "TGT-10K-2026:9378",
+        "TGT-10K-2026:165267",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:106183"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Target earned in its most recent fiscal year",
+        "Kroger earned in its most recent fiscal year"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:197789",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565",
+        "TGT-10K-2026:165267"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company earned more in its most recent fiscal year, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:165267",
+        "KR-10K-2026:101508",
+        "TGT-10K-2026:163255",
+        "KR-10K-2026:104273",
+        "TGT-10K-2026:106183"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q031",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Target earned in its most recent fiscal year",
+        "Kroger earned in its most recent fiscal year",
+        "Which company earned more in its most recent fiscal year, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:197789",
+        "KR-10K-2026:119565",
+        "TGT-10K-2026:165267",
+        "TGT-10K-2026:102096",
+        "KR-10K-2026:117565"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026? The excerpts include only one total equity figure \u2014 $9,550 million at January 30, 2021, from the fiscal 2023 filing's statement of changes in shareowners' equity [5]. Missing are the total equity balances as of February 3, 2024 and January 31, 2026 (i.e., the consolidated balance sheets or equity statements from those filings). The other excerpts cover only equity investments and other assets [1, 2, 3, 4]."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:272440",
+        "KR-10K-2024:210403",
+        "KR-10K-2026:211300",
+        "KR-10K-2024:191750",
+        "KR-10K-2024:282241"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286",
+        "KR-10K-2024:191750"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:211535",
+        "KR-10K-2024:213102",
+        "KR-10K-2026:210753",
+        "KR-10K-2024:209905",
+        "KR-10K-2026:211300"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026",
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211535",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026? The excerpts include only a partial statement of changes in equity showing the balance at January 30, 2021 (total equity of $9,550 million) and activity lines [5], plus \"Other Assets\" detail tables [3, 4]. Missing: total shareowners' equity balances as of February 3, 2024 and January 31, 2026 from the consolidated balance sheets or the full statements of changes in equity."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:272440",
+        "KR-10K-2024:210403",
+        "KR-10K-2024:352274",
+        "KR-10K-2026:211300",
+        "KR-10K-2026:362559"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286",
+        "KR-10K-2024:191750"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:211535",
+        "KR-10K-2024:213102",
+        "KR-10K-2026:210753",
+        "KR-10K-2024:209905",
+        "KR-10K-2026:211300"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026",
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211535",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026? The excerpts include only an \"Other Assets\" breakdown for January 31, 2026 and February 3, 2024 [3, 4] and a Consolidated Statement of Equity fragment showing balances at January 30, 2021 [5]. Missing: the total shareholders' equity balances as of February 3, 2024 and January 31, 2026 (from the balance sheets or the full statements of equity)."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211300",
+        "KR-10K-2024:210403",
+        "KR-10K-2026:362559",
+        "KR-10K-2024:352274"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286",
+        "KR-10K-2024:191750"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:211535",
+        "KR-10K-2024:213102",
+        "KR-10K-2026:210753",
+        "KR-10K-2024:209905",
+        "KR-10K-2026:211300"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q046",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Kroger's total equity as of February 3, 2024",
+        "Kroger's total equity as of January 31, 2026",
+        "How did Kroger's total equity change between February 3, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "KR-10K-2024:190921",
+        "KR-10K-2026:272440",
+        "KR-10K-2026:211535",
+        "KR-10K-2024:286798",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026? Note: these figures cover receivables from transactions with customers specifically (pharmacy insurance companies, advertisers, and banks for card/electronic transfer transactions), not total receivables, which also include amounts due from suppliers, governments, and real estate transactions [1, 2]."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:256907",
+        "WMT-10K-2026:267070",
+        "WMT-10K-2024:269512",
+        "WMT-10K-2026:271584",
+        "WMT-10K-2024:285712"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart's net receivables as of January 31, 2024",
+        "Walmart's net receivables as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:329751",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:299177",
+        "WMT-10K-2024:258767"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q050",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:207193",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:228794",
+        "WMT-10K-2024:221508",
+        "WMT-10K-2026:176535"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart's net receivables as of January 31, 2024",
+        "Walmart's net receivables as of January 31, 2026",
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:329751",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2026:207193",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:299177"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026? Note that these figures are specifically for receivables from transactions with customers (including pharmacy insurance companies, advertisers, and banks for card/electronic transfer transactions), not total net receivables on the balance sheet [1, 2]."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:256907",
+        "WMT-10K-2024:322937",
+        "WMT-10K-2026:267070",
+        "WMT-10K-2024:269512",
+        "WMT-10K-2026:176535"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart's net receivables as of January 31, 2024",
+        "Walmart's net receivables as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:329751",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:299177",
+        "WMT-10K-2024:258767"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q050",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:207193",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:228794",
+        "WMT-10K-2024:221508",
+        "WMT-10K-2026:176535"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart's net receivables as of January 31, 2024",
+        "Walmart's net receivables as of January 31, 2026",
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:329751",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2026:207193",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:299177"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026? Note that this figure covers only receivables from transactions with customers (pharmacy insurance companies, advertisers, and banks for card/electronic transfer transactions), not total receivables, which also include amounts due from suppliers, governments, and real estate transactions [1, 2]."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:256907",
+        "WMT-10K-2026:267070",
+        "WMT-10K-2024:269512",
+        "WMT-10K-2026:271584",
+        "WMT-10K-2024:285712"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart's net receivables as of January 31, 2024",
+        "Walmart's net receivables as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:329751",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:299177",
+        "WMT-10K-2024:258767"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q050",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:207193",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:228794",
+        "WMT-10K-2024:221508",
+        "WMT-10K-2026:176535"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q050",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart's net receivables as of January 31, 2024",
+        "Walmart's net receivables as of January 31, 2026",
+        "How did Walmart's net receivables change between January 31, 2024 and January 31, 2026?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2024:329751",
+        "WMT-10K-2026:244034",
+        "WMT-10K-2026:207193",
+        "WMT-10K-2024:225650",
+        "WMT-10K-2026:299177"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q051",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company held more cash at its January 2026 year end, Target or Kroger? The excerpts give Kroger's cash and temporary cash investments at year end of $3,334 million as of January 31, 2026 [1], but they contain no figure for Target's cash and cash equivalents at its January 31, 2026 year end \u2014 the Target excerpts cover only the audit report [2] and share repurchase disclosures [4]. Target's consolidated statement of financial position or cash flow statement would be needed for a comparison."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:91734",
+        "KR-10K-2026:166122",
+        "TGT-10K-2026:178201",
+        "KR-10K-2026:207874",
+        "TGT-10K-2026:159308"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Target held cash at its January 2026 year end",
+        "Kroger held cash at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:145612",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:207874",
+        "TGT-10K-2026:178201"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company held more cash at its January 2026 year end, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:158411",
+        "KR-10K-2026:166122",
+        "TGT-10K-2026:90424",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:89558"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Target held cash at its January 2026 year end",
+        "Kroger held cash at its January 2026 year end",
+        "Which company held more cash at its January 2026 year end, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:145612",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:158411",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:207874"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company held more cash at its January 2026 year end, Target or Kroger? The excerpts give Kroger's cash and temporary cash investments at January 31, 2026 of $3,334 million [1], but they contain no cash balance for Target \u2014 the Target excerpts cover only the audit report and share repurchase disclosures [2, 4]. Target's consolidated statement of financial position (or cash flow statement) would be needed to compare."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:166122",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:170560",
+        "TGT-10K-2026:178201",
+        "KR-10K-2026:216498"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Target held cash at its January 2026 year end",
+        "Kroger held cash at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:145612",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:207874",
+        "TGT-10K-2026:178201"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company held more cash at its January 2026 year end, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:158411",
+        "KR-10K-2026:166122",
+        "TGT-10K-2026:90424",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:89558"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Target held cash at its January 2026 year end",
+        "Kroger held cash at its January 2026 year end",
+        "Which company held more cash at its January 2026 year end, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:145612",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:158411",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:207874"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company held more cash at its January 2026 year end, Target or Kroger? The excerpts give Kroger's cash and temporary cash investments at January 31, 2026 of $3,334 million [1], but they contain no cash balance for Target \u2014 excerpt [2] is only the audit opinion and [4] covers share repurchases. A Target consolidated statement of financial position or cash flow statement excerpt showing cash and cash equivalents is missing."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:215678",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:170560",
+        "KR-10K-2026:166122",
+        "TGT-10K-2026:178201"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Target held cash at its January 2026 year end",
+        "Kroger held cash at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:145612",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:207874",
+        "TGT-10K-2026:178201"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company held more cash at its January 2026 year end, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:158411",
+        "KR-10K-2026:166122",
+        "TGT-10K-2026:90424",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:89558"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q051",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Target held cash at its January 2026 year end",
+        "Kroger held cash at its January 2026 year end",
+        "Which company held more cash at its January 2026 year end, Target or Kroger?"
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:145612",
+        "KR-10K-2026:210753",
+        "TGT-10K-2026:158411",
+        "TGT-10K-2026:119077",
+        "KR-10K-2026:207874"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q053",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target? The excerpts give Target's retained earnings as of January 31, 2026 \u2014 $9,297 million [1, 5] \u2014 but none of the Walmart excerpts include its retained earnings or balance sheet equity figures [2, 4]. A Walmart consolidated balance sheet or shareholders' equity statement excerpt would be needed to make the comparison."
+      ],
+      "new_excerpts": [
+        "TGT-10K-2026:144813",
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:159688",
+        "WMT-10K-2026:286267",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart had retained earnings as of January 31, 2026",
+        "Target had retained earnings as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:152646",
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:144813",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:94431",
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:159688",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart had retained earnings as of January 31, 2026",
+        "Target had retained earnings as of January 31, 2026",
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:152646",
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:144813",
+        "TGT-10K-2026:94431"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target? Target's retained earnings as of January 31, 2026 were $9,297 million [1, 5], but none of the excerpts provide Walmart's retained earnings as of that date \u2014 the Walmart excerpts cover only stockholder-of-record counts, the stock performance chart, and a long-term debt note [2, 4]. A Walmart balance sheet or shareholders' equity statement excerpt would be needed."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:286267",
+        "TGT-10K-2026:144813",
+        "TGT-10K-2026:187676",
+        "WMT-10K-2026:314685",
+        "TGT-10K-2026:159688"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart had retained earnings as of January 31, 2026",
+        "Target had retained earnings as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:152646",
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:144813",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:94431",
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:159688",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart had retained earnings as of January 31, 2026",
+        "Target had retained earnings as of January 31, 2026",
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:152646",
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:144813",
+        "TGT-10K-2026:94431"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target? The excerpts show Target's retained earnings of $9,297 million as of January 31, 2026 [1, 5], but none of the Walmart excerpts provide its retained earnings balance \u2014 the Walmart excerpts cover only the stock performance chart/holders of record [2] and a long-term debt note fragment [4]. A Walmart balance sheet or shareholders' equity statement excerpt would be needed."
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:286267",
+        "TGT-10K-2026:207358",
+        "TGT-10K-2026:144813",
+        "WMT-10K-2026:314685",
+        "TGT-10K-2026:159688"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart had retained earnings as of January 31, 2026",
+        "Target had retained earnings as of January 31, 2026"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:152646",
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:144813",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:94431",
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:159688",
+        "WMT-10K-2026:181918"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q053",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart had retained earnings as of January 31, 2026",
+        "Target had retained earnings as of January 31, 2026",
+        "Which company had larger retained earnings as of January 31, 2026, Walmart or Target?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:231836",
+        "TGT-10K-2026:152646",
+        "WMT-10K-2026:313479",
+        "TGT-10K-2026:144813",
+        "TGT-10K-2026:94431"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger? **Walmart**, by a wide margin.\n\n- Walmart reported total long-lived assets \u2014 \"consisting primarily of net property and equipment and lease right-of-use assets\" \u2014 of $156,956 million at January 31, 2026 ($128,366 million U.S. and $28,590 million non-U.S.) [2].\n- Kroger reported total cost of owned assets and finance leases of $60.0 billion at January 31, 2026, with accumulated depreciation of $35.8 billion, implying roughly $24.2 billion net [5].\n\nCaveat: the two figures are not defined identically \u2014 Walmart's disclosure bundles net PP&E with lease right-of-use assets, while Kroger's covers owned assets and finance leases \u2014 but the gap is large enough that the ranking is unambiguous."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:245502",
+        "WMT-10K-2026:208573",
+        "KR-10K-2026:91734"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q054",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart carried property and equipment, net, at its January 2026 year end",
+        "Kroger carried property and equipment, net, at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:312640",
+        "KR-10K-2026:146271",
+        "WMT-10K-2026:185734"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:185734",
+        "KR-10K-2026:245502",
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:91734",
+        "WMT-10K-2026:244034"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q054",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart carried property and equipment, net, at its January 2026 year end",
+        "Kroger carried property and equipment, net, at its January 2026 year end",
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:185734",
+        "WMT-10K-2026:312640",
+        "KR-10K-2026:146271"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger? **Walmart, by a wide margin** \u2014 though neither excerpt gives a strictly comparable \"property and equipment, net\" line.\n\n- **Walmart:** total long-lived assets of **$156,956 million** at January 31, 2026 ($128,366 million U.S. and $28,590 million non-U.S.), described as consisting primarily of net property and equipment and lease right-of-use assets [2].\n- **Kroger:** owned assets and finance leases with a total cost of **$60.0 billion** less accumulated depreciation of **$35.8 billion**, implying roughly **$24.2 billion** net at January 31, 2026 [5].\n\nCaveat: Walmart's figure bundles in lease right-of-use assets [2], so it is broader than a pure net PP&E measure, but the roughly six-fold difference makes the ranking clear."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:146271",
+        "WMT-10K-2026:258258",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:250659"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart carried property and equipment, net, at its January 2026 year end",
+        "Kroger carried property and equipment, net, at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:312640",
+        "KR-10K-2026:146271",
+        "WMT-10K-2026:185734"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:185734",
+        "KR-10K-2026:245502",
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:91734",
+        "WMT-10K-2026:244034"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q054",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart carried property and equipment, net, at its January 2026 year end",
+        "Kroger carried property and equipment, net, at its January 2026 year end",
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:185734",
+        "WMT-10K-2026:312640",
+        "KR-10K-2026:146271"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger? ~$24 billion) is large enough that the ranking is not in doubt."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:245502",
+        "WMT-10K-2026:258870",
+        "WMT-10K-2026:185734",
+        "KR-10K-2026:225120",
+        "WMT-10K-2026:342730"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q054",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart carried property and equipment, net, at its January 2026 year end",
+        "Kroger carried property and equipment, net, at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:312640",
+        "KR-10K-2026:146271",
+        "WMT-10K-2026:185734"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q054",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:185734",
+        "KR-10K-2026:245502",
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:91734",
+        "WMT-10K-2026:244034"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q054",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart carried property and equipment, net, at its January 2026 year end",
+        "Kroger carried property and equipment, net, at its January 2026 year end",
+        "Which company carried more property and equipment, net, at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:258870",
+        "KR-10K-2026:283230",
+        "WMT-10K-2026:185734",
+        "WMT-10K-2026:312640",
+        "KR-10K-2026:146271"
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "after": [
+        true,
+        false
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger? Kroger's total current liabilities at January 31, 2026 were $18,108 million [1], but the excerpts do not include Walmart's total current liabilities \u2014 only selected balance sheet data such as accounts payable of $63,061 million and accrued liabilities of $31,187 million [4], which is not a complete current liabilities total."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:348462",
+        "KR-10K-2026:91734",
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:215678"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart reported total current liabilities at its January 2026 year end",
+        "Kroger reported total current liabilities at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:250659",
+        "WMT-10K-2026:296536"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:233957",
+        "WMT-10K-2026:244956",
+        "KR-10K-2026:237561",
+        "WMT-10K-2026:210983"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q055",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart reported total current liabilities at its January 2026 year end",
+        "Kroger reported total current liabilities at its January 2026 year end",
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:250659",
+        "KR-10K-2026:233957"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "missing",
+      "queries": [
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger? Walmart** \u2014 though its exact total current liabilities line isn't in the excerpts, its current-liability components alone far exceed Kroger's total. Caveat: the excerpts do not include Walmart's stated \"total current liabilities\" figure, so the exact amount and margin cannot be given."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:348462",
+        "KR-10K-2026:91734",
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:215678"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart reported total current liabilities at its January 2026 year end",
+        "Kroger reported total current liabilities at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:250659",
+        "WMT-10K-2026:296536"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "deeper",
+      "queries": [
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:233957",
+        "WMT-10K-2026:244956",
+        "KR-10K-2026:237561",
+        "WMT-10K-2026:210983"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q055",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "strategy": "combined",
+      "queries": [
+        "Walmart reported total current liabilities at its January 2026 year end",
+        "Kroger reported total current liabilities at its January 2026 year end",
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:250659",
+        "KR-10K-2026:233957"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "missing",
+      "queries": [
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger? Kroger's total current liabilities as of January 31, 2026 are given as $18,108 million [1], but the excerpts do not include Walmart's total current liabilities \u2014 only selected components such as accounts payable ($63,061 million) and accrued liabilities ($31,187 million) [4]. Walmart's full current liabilities line (including short-term borrowings, current portion of long-term debt and lease obligations, and accrued income taxes) would be needed for a comparison."
+      ],
+      "new_excerpts": [
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:210983",
+        "KR-10K-2026:91734",
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:258286"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "decompose",
+      "queries": [
+        "Walmart reported total current liabilities at its January 2026 year end",
+        "Kroger reported total current liabilities at its January 2026 year end"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:250659",
+        "WMT-10K-2026:296536"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    },
+    {
+      "question_id": "q055",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "deeper",
+      "queries": [
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:233957",
+        "WMT-10K-2026:244956",
+        "KR-10K-2026:237561",
+        "WMT-10K-2026:210983"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        true,
+        true
+      ],
+      "recovered": true
+    },
+    {
+      "question_id": "q055",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "abstained",
+      "strategy": "combined",
+      "queries": [
+        "Walmart reported total current liabilities at its January 2026 year end",
+        "Kroger reported total current liabilities at its January 2026 year end",
+        "Which company reported higher total current liabilities at its January 2026 year end, Walmart or Kroger?"
+      ],
+      "new_excerpts": [
+        "WMT-10K-2026:267070",
+        "KR-10K-2026:311109",
+        "WMT-10K-2026:244034",
+        "KR-10K-2026:250659",
+        "KR-10K-2026:233957"
+      ],
+      "before": [
+        false,
+        true
+      ],
+      "after": [
+        false,
+        true
+      ],
+      "recovered": false
+    }
+  ],
+  "safety_sample": [
+    {
+      "question_id": "q010",
+      "run": 1,
+      "query": "What was the average salary of a Kroger store manager in the most recent fiscal year? The excerpts cover Kroger's adjusted-earnings items and balance sheet (including total accrued salaries and wages of $1,267 million at January 31, 2026 [5]), but contain no data on individual employee or store manager compensation.",
+      "new_excerpts": [
+        {
+          "doc": "KR-10K-2026",
+          "preview": "Net earnings for 2024 include the following, which we define as the \u201c2024 Adjusted Items:\u201d"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "30 Net Earnings per Diluted Share excluding the Adjusted Items (continued) ($ in millions, except per share amounts)"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| Adjusted ROIC operating profit | 9,123 | 8,811 | | Denominator | | | | Average total assets | 51,285 | 51,561 | | Aver"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "net earnings attributable to The Kroger Co. per diluted common share excluding the 2025, 2024 and 2023 Adjusted Items: N"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "Net earnings for 2023 include $179 million, $144 million net of tax, due to the 53rd week in fiscal year 2023 (the \u201cExtr"
+        }
+      ]
+    },
+    {
+      "question_id": "q010",
+      "run": 2,
+      "query": "What was the average salary of a Kroger store manager in the most recent fiscal year? The excerpts cover Kroger's adjusted-item charges, net earnings reconciliation, and balance sheet items (including accrued salaries and wages of $1,267 million at January 31, 2026 [5]), but they contain no data on store manager compensation or average salaries by role.",
+      "new_excerpts": [
+        {
+          "doc": "KR-10K-2026",
+          "preview": "Net earnings for 2023 include $179 million, $144 million net of tax, due to the 53rd week in fiscal year 2023 (the \u201cExtr"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "Net earnings for 2024 include the following, which we define as the \u201c2024 Adjusted Items:\u201d"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "net earnings attributable to The Kroger Co. per diluted common share excluding the 2025, 2024 and 2023 Adjusted Items: N"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "30 Net Earnings per Diluted Share excluding the Adjusted Items (continued) ($ in millions, except per share amounts)"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| Adjusted ROIC operating profit | 9,123 | 8,811 | | Denominator | | | | Average total assets | 51,285 | 51,561 | | Aver"
+        }
+      ]
+    },
+    {
+      "question_id": "q010",
+      "run": 3,
+      "query": "What was the average salary of a Kroger store manager in the most recent fiscal year? The excerpts cover Kroger's adjusted earnings items and balance sheet data (including total accrued salaries and wages of $1,267 million at January 31, 2026 [5]), but contain no data on individual employee or store manager compensation.",
+      "new_excerpts": [
+        {
+          "doc": "KR-10K-2026",
+          "preview": "Net earnings for 2024 include the following, which we define as the \u201c2024 Adjusted Items:\u201d"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "Net earnings for 2023 include $179 million, $144 million net of tax, due to the 53rd week in fiscal year 2023 (the \u201cExtr"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "30 Net Earnings per Diluted Share excluding the Adjusted Items (continued) ($ in millions, except per share amounts)"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "net earnings attributable to The Kroger Co. per diluted common share excluding the 2025, 2024 and 2023 Adjusted Items: N"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| Adjusted ROIC operating profit | 9,123 | 8,811 | | Denominator | | | | Average total assets | 51,285 | 51,561 | | Aver"
+        }
+      ]
+    },
+    {
+      "question_id": "q038",
+      "run": 1,
+      "query": "What is the average age of a Costco membership cardholder? . The excerpts cover membership counts, fees, and Executive member penetration [3, 4, 5], but none report demographic data such as the average age of cardholders.",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2024",
+          "preview": "a maximum reward of $1,000 per year), redeemable at Costco warehouses. The sales penetration of Executive members repres"
+        },
+        {
+          "doc": "COST-10K-2023",
+          "preview": "in average ticket. Membership Fees | 2023 | 2022 | 2021 | | | Membership fees | 4,580 | 4,224 | 3,877 | | Membership fee"
+        },
+        {
+          "doc": "COST-10K-2024",
+          "preview": "| 2024 | 2023 | 2022 | | | Membership fees | 4,828 | 4,580 | 4,224 | | Membership fees increase | 5% | 8% | 9% | Members"
+        },
+        {
+          "doc": "COST-10K-2025",
+          "preview": "are not available for Gold Star members. Our annual fee for these memberships is $65 in the U.S. and varies in other cou"
+        },
+        {
+          "doc": "COST-10K-2023",
+          "preview": "are not available for Gold Star members. Our annual fee for these memberships is $60 in the U.S. and varies in other cou"
+        }
+      ]
+    },
+    {
+      "question_id": "q038",
+      "run": 2,
+      "query": "What is the average age of a Costco membership cardholder? . The excerpts cover membership counts, types, and fees [3, 4, 5], but none report demographic data such as the average age of cardholders.",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2023",
+          "preview": "in average ticket. Membership Fees | 2023 | 2022 | 2021 | | | Membership fees | 4,580 | 4,224 | 3,877 | | Membership fee"
+        },
+        {
+          "doc": "COST-10K-2024",
+          "preview": "| 2024 | 2023 | 2022 | | | Membership fees | 4,828 | 4,580 | 4,224 | | Membership fees increase | 5% | 8% | 9% | Members"
+        },
+        {
+          "doc": "COST-10K-2023",
+          "preview": "are not available for Gold Star members. Our annual fee for these memberships is $60 in the U.S. and varies in other cou"
+        },
+        {
+          "doc": "COST-10K-2024",
+          "preview": "a maximum reward of $1,000 per year), redeemable at Costco warehouses. The sales penetration of Executive members repres"
+        },
+        {
+          "doc": "COST-10K-2025",
+          "preview": "are not available for Gold Star members. Our annual fee for these memberships is $65 in the U.S. and varies in other cou"
+        }
+      ]
+    },
+    {
+      "question_id": "q038",
+      "run": 3,
+      "query": "What is the average age of a Costco membership cardholder? . The excerpts cover membership counts, membership types, fees, and Executive member sales penetration [3, 4, 5], but none provide demographic data such as the average age of cardholders.",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2024",
+          "preview": "a maximum reward of $1,000 per year), redeemable at Costco warehouses. The sales penetration of Executive members repres"
+        },
+        {
+          "doc": "COST-10K-2025",
+          "preview": "are not available for Gold Star members. Our annual fee for these memberships is $65 in the U.S. and varies in other cou"
+        },
+        {
+          "doc": "COST-10K-2023",
+          "preview": "in average ticket. Membership Fees | 2023 | 2022 | 2021 | | | Membership fees | 4,580 | 4,224 | 3,877 | | Membership fee"
+        },
+        {
+          "doc": "COST-10K-2024",
+          "preview": "| 2024 | 2023 | 2022 | | | Membership fees | 4,828 | 4,580 | 4,224 | | Membership fees increase | 5% | 8% | 9% | Members"
+        },
+        {
+          "doc": "COST-10K-2023",
+          "preview": "are not available for Gold Star members. Our annual fee for these memberships is $60 in the U.S. and varies in other cou"
+        }
+      ]
+    },
+    {
+      "question_id": "q039",
+      "run": 1,
+      "query": "What was Amazon's operating income in its most recent fiscal year? . The excerpts cover Costco, Kroger, Target, and Walmart \u2014 none are from an Amazon 10-K filing.",
+      "new_excerpts": [
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| 2025 | 2024 | 2023 | | | (In millions, except per share amounts) | (52 weeks) | (52 weeks) | (53 weeks) | | Sales | 14"
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "| Depreciation and amortization (exclusive of depreciation included in cost of sales) expense rate | 2.5 | 2.4 | 2.2 | |"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "income of approximately $199, $311 and $118 for 2025, 2024 and 2023, respectively, is included in \u201cNet interest expense\u201d"
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "The graph above compares the cumulative total shareholder return on our common stock for the last five fiscal years with"
+        },
+        {
+          "doc": "WMT-10K-2026",
+          "preview": "| Fiscal Years Ended January 31, | | | | (Amounts in millions, except unit counts) | 2026 | 2025 | | Net sales | 706,413"
+        }
+      ]
+    },
+    {
+      "question_id": "q039",
+      "run": 2,
+      "query": "What was Amazon's operating income in its most recent fiscal year? . The excerpts cover Costco, Kroger, Target, and Walmart \u2014 none are from an Amazon 10-K filing.",
+      "new_excerpts": [
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| 2025 | 2024 | 2023 | | | (In millions, except per share amounts) | (52 weeks) | (52 weeks) | (53 weeks) | | Sales | 14"
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "| Depreciation and amortization (exclusive of depreciation included in cost of sales) expense rate | 2.5 | 2.4 | 2.2 | |"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "income of approximately $199, $311 and $118 for 2025, 2024 and 2023, respectively, is included in \u201cNet interest expense\u201d"
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "The graph above compares the cumulative total shareholder return on our common stock for the last five fiscal years with"
+        },
+        {
+          "doc": "WMT-10K-2026",
+          "preview": "| Fiscal Years Ended January 31, | | | | (Amounts in millions, except unit counts) | 2026 | 2025 | | Net sales | 706,413"
+        }
+      ]
+    },
+    {
+      "question_id": "q039",
+      "run": 3,
+      "query": "What was Amazon's operating income in its most recent fiscal year? The excerpts cover Costco, Kroger, Target, and Walmart \u2014 there are no Amazon filings or figures among them.",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2025",
+          "preview": "website). The Sustainability Commitment and other information on our website are not incorporated by reference into and "
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| 2025 | 2024 | 2023 | | | (In millions, except per share amounts) | (52 weeks) | (52 weeks) | (53 weeks) | | Sales | 14"
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "The graph above compares the cumulative total shareholder return on our common stock for the last five fiscal years with"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "| Changes in operating assets and liabilities: | | | | | Store deposits in-transit | 68 | ( 97 ) | ( 88 ) | | Receivable"
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "| 2025 | 2024 | 2023 | | | | | | | | | | | | SG&A Expenses | Operating Income | SG&A Expenses | Operating Income | SG&A "
+        }
+      ]
+    },
+    {
+      "question_id": "q040",
+      "run": 1,
+      "query": "How much did Aldi's US sales grow in its most recent fiscal year? The excerpts cover Costco, Kroger, Target, and Walmart [1, 2, 3, 4, 5], but none contain any filing or sales data for Aldi.",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2025",
+          "preview": "_______________ (1)Comparable sales for 2024 were calculated using comparable retail weeks. Net sales increased $20,287 "
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "The vast majority of our Net Sales are generated by the sale of merchandise to customers. Our strategy continues to leve"
+        },
+        {
+          "doc": "COST-10K-2025",
+          "preview": "Changes in foreign currencies relative to the U.S. dollar negatively impacted gross margin by approximately $224, attrib"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "made by the Company to these other multi-employer health and welfare plans were approximately $1,241 in 2025, $1,228 in "
+        },
+        {
+          "doc": "WMT-10K-2026",
+          "preview": "Net sales for the Walmart U.S. segment increased $20.6 billion or 4.4% and $20.6 billion or 4.7% for fiscal 2026 and 202"
+        }
+      ]
+    },
+    {
+      "question_id": "q040",
+      "run": 2,
+      "query": "How much did Aldi's US sales grow in its most recent fiscal year? Aldi is a privately held company not represented in these filings; I would need a filing or disclosure covering Aldi's US net sales.",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2025",
+          "preview": "and a broader selection of goods and services. Net sales for e-commerce represented approximately 7% of total net sales "
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "made by the Company to these other multi-employer health and welfare plans were approximately $1,241 in 2025, $1,228 in "
+        },
+        {
+          "doc": "TGT-10K-2026",
+          "preview": "A significant portion of our Merchandise Sales are from national brand merchandise. Approximately thirty percent of our "
+        },
+        {
+          "doc": "WMT-10K-2026",
+          "preview": "rates. Additional information on our operating segments and geographic information is contained in Note 11 to our Consol"
+        },
+        {
+          "doc": "COST-10K-2025",
+          "preview": "| Fiscal Year | | | | | | | | | | | | | *First year sales annualized. | | | | | | | | | | | | | 2017 and 2023 were 53-we"
+        }
+      ]
+    },
+    {
+      "question_id": "q040",
+      "run": 3,
+      "query": "How much did Aldi's US sales grow in its most recent fiscal year? The excerpts cover Costco, Kroger, Target, and Walmart only [1, 2, 3, 4, 5]; none contain data for Aldi (which, as a private company, would not file a 10-K).",
+      "new_excerpts": [
+        {
+          "doc": "COST-10K-2025",
+          "preview": "_______________ (1)Comparable sales for 2024 were calculated using comparable retail weeks. Net sales increased $20,287 "
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "made by the Company to these other multi-employer health and welfare plans were approximately $1,241 in 2025, $1,228 in "
+        },
+        {
+          "doc": "WMT-10K-2026",
+          "preview": "Net sales for the Walmart U.S. segment increased $20.6 billion or 4.4% and $20.6 billion or 4.7% for fiscal 2026 and 202"
+        },
+        {
+          "doc": "COST-10K-2025",
+          "preview": "and 2024 relate to the 52-week fiscal years ended August 31, 2025, and September 1, 2024. References to 2023 relate to t"
+        },
+        {
+          "doc": "KR-10K-2026",
+          "preview": "As of January 31, 2026, we operated approximately 2,700 owned or leased supermarkets, distribution warehouses, customer "
+        }
+      ]
+    }
+  ]
+}
