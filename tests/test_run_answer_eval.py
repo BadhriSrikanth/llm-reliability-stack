@@ -193,6 +193,21 @@ def test_a_pilot_cannot_ask_for_an_excluded_or_unknown_question():
     assert [q.id for q in select_questions(questions, set(), only=["q001"])] == ["q001"]
 
 
+def test_selection_drops_duplicates_and_a_pilot_cannot_ask_for_one():
+    duplicate = GoldenQuestion(
+        id="q046",
+        question=LOOKUP.question,
+        category="lookup",
+        answerable=True,
+        expected_answer=LOOKUP.expected_answer,
+        spans=LOOKUP.spans,
+        duplicate_of="q001",
+    )
+    assert [q.id for q in select_questions([LOOKUP, duplicate], excluded=set())] == ["q001"]
+    with pytest.raises(ValueError, match="duplicates"):
+        select_questions([LOOKUP, duplicate], excluded=set(), only=["q046"])
+
+
 def test_a_pilot_never_writes_over_the_real_results(tmp_path: Path):
     assert answers_path(tmp_path, "m", pilot=True) != answers_path(tmp_path, "m")
 

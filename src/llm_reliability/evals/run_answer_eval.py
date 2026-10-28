@@ -45,7 +45,7 @@ from llm_reliability.evals.answer_grading import (
     summarize,
 )
 from llm_reliability.evals.contamination import load_exclusions, results_path
-from llm_reliability.evals.golden import GoldenQuestion, load_questions
+from llm_reliability.evals.golden import GoldenQuestion, distinct_questions, load_questions
 from llm_reliability.evals.matching import EXACT_TOLERANCE, ROUGH_TOLERANCE
 from llm_reliability.rag.pipeline import Answer, BaselineRAG
 from llm_reliability.rag.prompts import SYSTEM_PROMPT
@@ -133,10 +133,14 @@ class Collection:
 def select_questions(
     questions: list[GoldenQuestion], excluded: set[str], only: list[str] | None = None
 ) -> list[GoldenQuestion]:
-    """Every question the contamination check did not exclude, optionally narrowed."""
-    selected = [q for q in questions if q.id not in excluded]
+    """Every question the contamination check did not exclude and that does not repeat
+    another, optionally narrowed."""
+    selected = [q for q in distinct_questions(questions) if q.id not in excluded]
     if only is None:
         return selected
+    duplicates = {q.id: q.duplicate_of for q in questions if q.duplicate_of and q.id in only}
+    if duplicates:
+        raise ValueError(f"duplicates, not run - ask the original instead: {duplicates}")
     known = {q.id for q in questions}
     unknown = sorted(set(only) - known)
     if unknown:
@@ -284,9 +288,19 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.regrade:
         saved = json.loads(out.read_text(encoding="utf-8"))
-        answers = [SavedAnswer.from_dict(a) for a in saved["answers"]]
-        print(f"re-grading {len(answers)} saved answers from {out.name} - no model calls")
+        # The saved file keeps every call it made; grading covers only the questions
+        # selected now, so a question later marked as a duplicate drops out of the numbers
+        # without its answers being deleted.
+        selected = {q.id for q in questions}
+        all_answers = [SavedAnswer.from_dict(a) for a in saved["answers"]]
+        answers = [a for a in all_answers if a.question_id in selected]
+        dropped = sorted({a.question_id for a in all_answers} - selected)
+        print(
+            f"re-grading {len(answers)} of {len(all_answers)} saved answers from {out.name} "
+            f"- no model calls" + (f"; not graded: {dropped}" if dropped else "")
+        )
         grades = apply_overrides(grade_all(questions, answers), overrides)
+        saved["not_graded"] = dropped
         saved["overrides_file"] = override_file.name if overrides else None
         saved["summary"] = summarize(grades)
         saved["grades"] = [asdict(g) for g in grades]

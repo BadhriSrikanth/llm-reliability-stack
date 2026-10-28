@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from llm_reliability.config import load_settings
-from llm_reliability.evals.golden import GoldenQuestion, load_questions
+from llm_reliability.evals.golden import GoldenQuestion, distinct_questions, load_questions
 from llm_reliability.evals.retrieval_metrics import (
     Metrics,
     QuestionResult,
@@ -168,7 +168,8 @@ def run_pass(
                     "groups": question.groups,
                     "evidence_ranks": list(ranks),
                     "wanted": [
-                        f"{g}: " + ", ".join(
+                        f"{g}: "
+                        + ", ".join(
                             f"{s.doc_id}[{s.start}:{s.end}]" for s in question.alternatives(g)
                         )
                         for g in question.groups
@@ -264,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     ks = tuple(sorted({int(k) for k in args.k.split(",")}))
     settings = load_settings()
     questions_path = settings.data_path / "golden" / "questions.jsonl"
-    questions = load_questions(questions_path)
+    questions = distinct_questions(load_questions(questions_path))
 
     store = ChunkStore(settings.chroma_path)
     if store.count() == 0:
@@ -288,8 +289,7 @@ def main(argv: list[str] | None = None) -> int:
 
     answerable = [q for q in questions if q.answerable]
     stage = (
-        f"rerank={args.rerank} candidates={args.candidates} "
-        f"header={not args.no_context_header}"
+        f"rerank={args.rerank} candidates={args.candidates} header={not args.no_context_header}"
         if args.rerank
         else "rerank=off"
     )
