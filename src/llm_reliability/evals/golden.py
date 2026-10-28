@@ -60,6 +60,10 @@ class GoldenQuestion:
     expected_answer: str = ""
     spans: tuple[Span, ...] = ()
     notes: str = ""
+    # The id of a question this one repeats. Kept in the file rather than deleted, so
+    # saved results that include it still load, but never scored: a duplicate counts
+    # one question twice in every metric.
+    duplicate_of: str = ""
 
     @property
     def doc_ids(self) -> list[str]:
@@ -125,6 +129,10 @@ def _parse(record: dict[str, Any], line_no: int) -> GoldenQuestion:
     if any(not s.group for s in spans):
         raise ValueError(f"{qid}: every span must name the evidence group it satisfies")
 
+    duplicate_of = str(record.get("duplicate_of", "")).strip()
+    if duplicate_of == qid:
+        raise ValueError(f"{qid}: cannot be a duplicate of itself")
+
     return GoldenQuestion(
         id=qid,
         question=str(require("question")),
@@ -133,6 +141,7 @@ def _parse(record: dict[str, Any], line_no: int) -> GoldenQuestion:
         expected_answer=str(record.get("expected_answer", "")),
         spans=spans,
         notes=str(record.get("notes", "")),
+        duplicate_of=duplicate_of,
     )
 
 
@@ -158,4 +167,20 @@ def load_questions(path: Path) -> list[GoldenQuestion]:
 
     if not questions:
         raise ValueError(f"{path} contains no questions")
+
+    by_id = {q.id: q for q in questions}
+    for question in questions:
+        if not question.duplicate_of:
+            continue
+        original = by_id.get(question.duplicate_of)
+        if original is None:
+            raise ValueError(f"{question.id}: duplicate of unknown {question.duplicate_of!r}")
+        # One level only, so "which question is the real one" always has a direct answer.
+        if original.duplicate_of:
+            raise ValueError(f"{question.id}: duplicate of {original.id}, itself a duplicate")
     return questions
+
+
+def distinct_questions(questions: list[GoldenQuestion]) -> list[GoldenQuestion]:
+    """The questions that count: every one not marked as repeating another."""
+    return [q for q in questions if not q.duplicate_of]

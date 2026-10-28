@@ -23,7 +23,7 @@ from llm_reliability.evals.answer_grading import (
     grade,
     summarize,
 )
-from llm_reliability.evals.golden import GoldenQuestion, Span, load_questions
+from llm_reliability.evals.golden import GoldenQuestion, Span, distinct_questions, load_questions
 from llm_reliability.rag.prompts import ABSTAIN_PHRASE
 
 DATA = Path(__file__).parents[1] / "data"
@@ -401,7 +401,7 @@ def test_an_override_to_wrong_with_all_evidence_counts_as_unsupported():
 def _usable() -> list[GoldenQuestion]:
     verdicts = json.loads((DATA / "evals" / "contamination-claude-opus-5.json").read_text("utf-8"))
     excluded = {v["id"] for v in verdicts["verdicts"] if v["verdict"] == "contaminated"}
-    questions = load_questions(DATA / "golden" / "questions.jsonl")
+    questions = distinct_questions(load_questions(DATA / "golden" / "questions.jsonl"))
     return [q for q in questions if q.answerable and q.id not in excluded]
 
 
@@ -409,7 +409,8 @@ def test_every_usable_question_grades_its_own_expected_answer_as_correct():
     # Proves the rules fit the set actually being run: no question needs prose
     # grading, every comparison names its winner, and every figure parses.
     usable = _usable()
-    assert len(usable) == 30
+    # 30 usable after the rebuild, less q046, a word-for-word duplicate of q024.
+    assert len(usable) == 29
     for question in usable:
         text = question.expected_answer
         if question.category == "cross_company":

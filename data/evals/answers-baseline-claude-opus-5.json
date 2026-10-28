@@ -84,26 +84,26 @@
     "mean_latency_s": 7.788
   },
   "summary": {
-    "calls": 120,
+    "calls": 117,
     "invalid": 0,
     "needs_review": 0,
     "overridden": 6,
     "confirmed": 11,
     "answerable": {
-      "calls": 90,
-      "valid": 90,
+      "calls": 87,
+      "valid": 87,
       "invalid": 0,
       "counts": {
         "correct": 57,
         "near": 0,
         "wrong": 7,
-        "abstained": 26
+        "abstained": 23
       },
       "rates": {
-        "correct": 0.6333,
+        "correct": 0.6552,
         "near": 0.0,
-        "wrong": 0.0778,
-        "abstained": 0.2889
+        "wrong": 0.0805,
+        "abstained": 0.2644
       },
       "wrong_by_evidence": {
         "all": 0,
@@ -139,20 +139,20 @@
         "unsupported_rate": 0.0
       },
       "cross_year": {
-        "calls": 30,
-        "valid": 30,
+        "calls": 27,
+        "valid": 27,
         "invalid": 0,
         "counts": {
           "correct": 18,
           "near": 0,
           "wrong": 3,
-          "abstained": 9
+          "abstained": 6
         },
         "rates": {
-          "correct": 0.6,
+          "correct": 0.6667,
           "near": 0.0,
-          "wrong": 0.1,
-          "abstained": 0.3
+          "wrong": 0.1111,
+          "abstained": 0.2222
         },
         "wrong_by_evidence": {
           "all": 0,
@@ -1868,45 +1868,6 @@
           "match": "exact"
         }
       ],
-      "expected_winner": null,
-      "claimed_winner": null,
-      "review": [],
-      "rule_outcome": null,
-      "override_reason": null
-    },
-    {
-      "question_id": "q046",
-      "run": 1,
-      "category": "cross_year",
-      "outcome": "abstained",
-      "evidence": "none",
-      "groups": [],
-      "expected_winner": null,
-      "claimed_winner": null,
-      "review": [],
-      "rule_outcome": null,
-      "override_reason": null
-    },
-    {
-      "question_id": "q046",
-      "run": 2,
-      "category": "cross_year",
-      "outcome": "abstained",
-      "evidence": "none",
-      "groups": [],
-      "expected_winner": null,
-      "claimed_winner": null,
-      "review": [],
-      "rule_outcome": null,
-      "override_reason": null
-    },
-    {
-      "question_id": "q046",
-      "run": 3,
-      "category": "cross_year",
-      "outcome": "abstained",
-      "evidence": "none",
-      "groups": [],
       "expected_winner": null,
       "claimed_winner": null,
       "review": [],
@@ -8430,5 +8391,8 @@
       ]
     }
   ],
-  "overrides_file": "answers-baseline-overrides-claude-opus-5.json"
+  "overrides_file": "answers-baseline-overrides-claude-opus-5.json",
+  "not_graded": [
+    "q046"
+  ]
 }
