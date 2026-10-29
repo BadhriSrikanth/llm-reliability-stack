@@ -103,6 +103,12 @@ ask before spending.
 - **`--no-context-header` is built and has never been run.** Every reranking run scored the
   chunk's provenance header along with its text, so whether the header helps is an open
   question, not a result. A flag's existence tends to imply someone tested both sides.
+- **181 of 5,040 chunks start inside a table row.** Found 2026-10-29: q049's excerpt opens at
+  `equipment, net | 24,260`, the label's start left in the previous chunk, so a reader sees a
+  component name. It caused both of the critic's false alarms. Prose chunks starting mid-line
+  are by design (paragraphs split on sentences); table rows are meant never to split. **Do not
+  fix in passing:** re-chunking changes retrieval and invalidates every measured number. It
+  needs its own phase: fix, re-ingest, re-run retrieval (free) and the baseline (paid).
 - **The golden set is thin.** 55 questions, 45 answerable, 15 contaminated, 1 duplicate
   (q046 repeats q024; marked `duplicate_of`, never scored), **29 usable: 10 lookup, 9
   cross-year, 10 cross-company**. One question still moves a category by 0.10–0.11. A guard
