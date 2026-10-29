@@ -82,6 +82,12 @@ def test_an_unfinished_reply_decides_nothing():
     ("text", "expected"),
     [
         ('{"verdict": "sufficient", "missing": ""}', (True, "")),
+        # The reasoning fields come first, so the verdict is decided after the comparison.
+        (
+            '{"asked": "WMT net receivables", "used": "receivables from customers", '
+            '"verdict": "insufficient", "missing": "WMT receivables, net"}',
+            (False, "WMT receivables, net"),
+        ),
         ('```json\n{"verdict": "Insufficient", "missing": "x"}\n```', (False, "x")),
         ('Here: {"verdict": "insufficient", "missing": "y"} done', (False, "y")),
         ('{"verdict": "maybe"}', None),
