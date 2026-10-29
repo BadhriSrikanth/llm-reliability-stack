@@ -83,9 +83,23 @@ class LLMResponse:
         return self.stop_reason == "refusal"
 
 
+def price_for(model: str) -> tuple[float, float] | None:
+    """Pricing for a model id, including a dated snapshot of a listed alias.
+
+    The API reports the model that served the call, which can be a snapshot such as
+    "claude-haiku-4-5-20251001" for a request made to "claude-haiku-4-5". An exact
+    lookup would miss it and the call would be costed at 0.0 - a budget leak that
+    looks like a free call. So the longest listed alias the id starts with counts.
+    """
+    if model in PRICING:
+        return PRICING[model]
+    aliases = [alias for alias in PRICING if model.startswith(alias + "-")]
+    return PRICING[max(aliases, key=len)] if aliases else None
+
+
 def estimate_cost(model: str, usage: Usage) -> float:
     """Cost in USD for one call. Unknown models cost 0.0 and log a warning."""
-    pricing = PRICING.get(model)
+    pricing = price_for(model)
     if pricing is None:
         logger.warning(
             "No pricing entry for model %r — cost reported as 0.0. Add it to PRICING.", model

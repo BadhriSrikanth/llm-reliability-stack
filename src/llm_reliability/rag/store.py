@@ -108,6 +108,20 @@ class ChunkStore:
                 metadatas=[_to_metadata(c) for c in batch],
             )
 
+    def get(self, chunk_ids: list[str]) -> dict[str, Chunk]:
+        """Stored chunks by id; ids not in the store are simply absent from the result.
+
+        Lets saved results recover the exact text a model was shown - provenance header
+        included - from the offsets they recorded, without re-running retrieval.
+        """
+        response = self._collection.get(ids=chunk_ids, include=["documents", "metadatas"])
+        return {
+            chunk_id: _from_record(chunk_id, text, dict(meta))
+            for chunk_id, text, meta in zip(
+                response["ids"], response["documents"], response["metadatas"], strict=True
+            )
+        }
+
     def search(
         self,
         query_embedding: list[float],

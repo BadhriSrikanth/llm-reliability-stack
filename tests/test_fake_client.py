@@ -60,6 +60,16 @@ def test_cache_reads_are_cheaper_than_fresh_input():
     assert cached < fresh
 
 
+def test_a_dated_snapshot_is_priced_as_its_alias():
+    # The API reports the snapshot that served the call; an exact lookup would cost
+    # every critic call at 0.0 and the budget would leak without a sign.
+    usage = Usage(input_tokens=1_000_000, output_tokens=1_000_000)
+    assert estimate_cost("claude-haiku-4-5-20251001", usage) == 6.00
+    assert estimate_cost("claude-opus-5-20260115", usage) == 30.00
+    # A prefix must end at a dash: "claude-opus-50" is not a snapshot of "claude-opus-5".
+    assert estimate_cost("claude-opus-50", usage) == 0.0
+
+
 def test_unknown_model_costs_zero_rather_than_crashing():
     assert estimate_cost("not-a-real-model", Usage(input_tokens=1000)) == 0.0
 

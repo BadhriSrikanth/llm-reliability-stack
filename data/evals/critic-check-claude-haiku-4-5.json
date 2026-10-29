@@ -1,0 +1,1305 @@
+{
+  "date": "2026-10-29",
+  "critic_model": "claude-haiku-4-5",
+  "baseline": "answers-baseline-claude-opus-5.json",
+  "summary": {
+    "checked": 64,
+    "labels": {
+      "caught": 7,
+      "missed": 0,
+      "false_alarm": 2,
+      "passed": 55,
+      "invalid": 0
+    },
+    "catch_rate": 1.0,
+    "false_alarm_rate": 0.0351,
+    "false_alarms": [
+      "q049#2",
+      "q049#3"
+    ],
+    "missed": [],
+    "cost_usd": 0.163911
+  },
+  "checks": [
+    {
+      "question_id": "q001",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1790,
+        "output_tokens": 72,
+        "cost_usd": 0.00215,
+        "raw": "```json\n{\"asked\": \"Kroger's total current assets as of January 31, 2026\", \"used\": \"Total current assets of $14,505 million as of January 31, 2026 from the Consolidated Balance Sheets\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q001",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1790,
+        "output_tokens": 71,
+        "cost_usd": 0.0021449999999999998,
+        "raw": "```json\n{\"asked\": \"Kroger's total current assets as of January 31, 2026\", \"used\": \"Total current assets of $14,505 million as of January 31, 2026 from the Consolidated Balance Sheet\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q001",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1790,
+        "output_tokens": 80,
+        "cost_usd": 0.00219,
+        "raw": "```json\n{\n  \"asked\": \"Kroger, total current assets, as of January 31, 2026\",\n  \"used\": \"Kroger, total current assets, as of January 31, 2026: $14,505 million\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q013",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2292,
+        "output_tokens": 96,
+        "cost_usd": 0.0027719999999999997,
+        "raw": "```json\n{\n  \"asked\": \"Target Corp, operating income, fiscal year ended January 31, 2026\",\n  \"used\": \"Target Corp operating income of $5,117 million for fiscal year ended January 31, 2026, taken from the After-Tax Return on Invested Capital table and confirmed in the Financial Summary\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q013",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2263,
+        "output_tokens": 103,
+        "cost_usd": 0.002778,
+        "raw": "```json\n{\"asked\": \"Target's operating income for fiscal year ended January 31, 2026\", \"used\": \"Operating income of $5,117 million for the period ended January 31, 2026, from Excerpt [1] table showing 'After-Tax Return on Invested Capital' and Excerpt [2] stating 'Operating income of $5.1 billion'\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q013",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2263,
+        "output_tokens": 95,
+        "cost_usd": 0.002738,
+        "raw": "```json\n{\n  \"asked\": \"Target's operating income for the fiscal year ended January 31, 2026\",\n  \"used\": \"Operating income of $5,117 million for the fiscal year ended January 31, 2026, from the After-Tax Return on Invested Capital table and confirmed in the Financial Summary section\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q014",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1722,
+        "output_tokens": 94,
+        "cost_usd": 0.002192,
+        "raw": "```json\n{\n  \"asked\": \"Kroger, operating profit, fiscal year ended January 31, 2026\",\n  \"used\": \"Operating profit of $1.9 billion for fiscal 2025 (year ended January 31, 2026), as stated in excerpts [1] and [4]\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q014",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1729,
+        "output_tokens": 89,
+        "cost_usd": 0.0021739999999999997,
+        "raw": "```json\n{\"asked\": \"Kroger's operating profit for the fiscal year ended January 31, 2026\", \"used\": \"Operating profit of $1.9 billion for fiscal 2025 (year ended January 31, 2026), labeled as 'Operating Profit' in the 10-K excerpts\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q014",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1701,
+        "output_tokens": 94,
+        "cost_usd": 0.0021709999999999998,
+        "raw": "```json\n{\n  \"asked\": \"Kroger, operating profit, fiscal year ended January 31, 2026\",\n  \"used\": \"Operating profit of $1.9 billion for fiscal 2025 (year ended January 31, 2026), as stated in excerpts [1] and [4]\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q015",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1811,
+        "output_tokens": 79,
+        "cost_usd": 0.002206,
+        "raw": "```json\n{\n  \"asked\": \"Walmart's inventories as of January 31, 2026\",\n  \"used\": \"Inventories line item from Consolidated Balance Sheet: $58,851 million as of January 31, 2026\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q015",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1852,
+        "output_tokens": 69,
+        "cost_usd": 0.002197,
+        "raw": "```json\n{\"asked\": \"Walmart's inventories as of January 31, 2026\", \"used\": \"Inventories line item from Consolidated Balance Sheet: $58,851 million as of January 31, 2026\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q015",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1813,
+        "output_tokens": 70,
+        "cost_usd": 0.002163,
+        "raw": "```json\n{\"asked\": \"Walmart's inventories as of January 31, 2026\", \"used\": \"Inventories of $58,851 million as of January 31, 2026 from the Consolidated Balance Sheets\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q020",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2505,
+        "output_tokens": 101,
+        "cost_usd": 0.0030099999999999997,
+        "raw": "```json\n{\n  \"asked\": \"Target total assets for February 3, 2024 and January 31, 2026\",\n  \"used\": \"Target total assets: $55,356 million as of February 3, 2024 [5]; $59,490 million as of January 31, 2026 [2]\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q020",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2564,
+        "output_tokens": 84,
+        "cost_usd": 0.0029839999999999997,
+        "raw": "```json\n{\"asked\": \"Target's total assets for February 3, 2024 and January 31, 2026\", \"used\": \"Target total assets of $55,356 million (February 3, 2024) and $59,490 million (January 31, 2026)\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q020",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2579,
+        "output_tokens": 94,
+        "cost_usd": 0.0030489999999999996,
+        "raw": "```json\n{\"asked\": \"Target's total assets for February 3, 2024 and January 31, 2026\", \"used\": \"Total assets of $55,356 million (February 3, 2024) from excerpt [5] and $59,490 million (January 31, 2026) from excerpt [2]\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q021",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2352,
+        "output_tokens": 101,
+        "cost_usd": 0.002857,
+        "raw": "```json\n{\"asked\": \"Costco's total current assets at September 3, 2023 and August 31, 2025\", \"used\": \"Total current assets of $35,879 million at September 3, 2023 and $38,380 million at August 31, 2025, from the consolidated balance sheets in the 10-K filings\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q021",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2374,
+        "output_tokens": 102,
+        "cost_usd": 0.002884,
+        "raw": "```json\n{\"asked\": \"Costco's total current assets at September 3, 2023 and August 31, 2025\", \"used\": \"Total current assets of $35,879 million at September 3, 2023 and $38,380 million at August 31, 2025, both labeled as 'Total current assets' on the consolidated balance sheets\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q021",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2389,
+        "output_tokens": 109,
+        "cost_usd": 0.002934,
+        "raw": "```json\n{\"asked\": \"Costco's total current assets at September 3, 2023 and August 31, 2025\", \"used\": \"Costco total current assets of $35,879 million at September 3, 2023 and $38,380 million at August 31, 2025, both labeled as 'Total current assets' in the respective 10-K filings\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q022",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1969,
+        "output_tokens": 106,
+        "cost_usd": 0.002499,
+        "raw": "```json\n{\"asked\": \"Kroger cash at February 3, 2024 and January 31, 2026\", \"used\": \"Cash and temporary cash investments: $1,883 million at February 3, 2024 (end of year for fiscal 2024) and $3,334 million at January 31, 2026 (end of year for fiscal 2026)\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q022",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1967,
+        "output_tokens": 89,
+        "cost_usd": 0.002412,
+        "raw": "{\"asked\": \"Kroger: Cash at February 3, 2024 and Cash at January 31, 2026\", \"used\": \"Kroger: Cash and temporary cash investments at February 3, 2024 ($1,883 million) and at January 31, 2026 ($3,334 million)\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q022",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1992,
+        "output_tokens": 88,
+        "cost_usd": 0.0024319999999999997,
+        "raw": "```json\n{\"asked\": \"Kroger cash at February 3, 2024 and cash at January 31, 2026\", \"used\": \"Cash and temporary cash investments: $1,883 million at February 3, 2024 and $3,334 million at January 31, 2026\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q025",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2110,
+        "output_tokens": 116,
+        "cost_usd": 0.0026899999999999997,
+        "raw": "```json\n{\"asked\": \"Total assets for Target and Kroger as of their most recent fiscal year end (both fiscal year ended January 31, 2026)\", \"used\": \"Target total assets of $59,490 million as of January 31, 2026 (from Consolidated Statements of Financial Position); Kroger total assets of $49,953 million as of January 31, 2026 (from Consolidated Balance Sheets)\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q025",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2109,
+        "output_tokens": 106,
+        "cost_usd": 0.002639,
+        "raw": "{\"asked\": \"Total assets for Target and Kroger for their most recent fiscal year end (both ended January 31, 2026)\", \"used\": \"Target total assets of $59,490 million as of January 31, 2026 from Consolidated Statements of Financial Position; Kroger total assets of $49,953 million as of January 31, 2026 from Consolidated Balance Sheets\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q025",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2190,
+        "output_tokens": 117,
+        "cost_usd": 0.002775,
+        "raw": "```json\n{\"asked\": \"Total assets for Target and Kroger as of their most recent fiscal year end (January 31, 2026)\", \"used\": \"Target total assets of $59,490 million as of January 31, 2026 from the Consolidated Statements of Financial Position [4]; Kroger total assets of $49,953 million as of January 31, 2026 from the Consolidated Balance Sheets [5]\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q027",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1729,
+        "output_tokens": 121,
+        "cost_usd": 0.002334,
+        "raw": "```json\n{\n  \"asked\": \"Target operating income for fiscal year ended 2026-01-31; Kroger operating income for fiscal year ended 2026-01-31\",\n  \"used\": \"Target operating income of $5.1 billion for fiscal 2025 ended 2026-01-31; Kroger operating profit of $1.9 billion for fiscal 2025 ended 2026-01-31\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q027",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1731,
+        "output_tokens": 114,
+        "cost_usd": 0.002301,
+        "raw": "```json\n{\"asked\": \"Operating income for Target (fiscal year ended 2026-01-31) and Operating income for Kroger (fiscal year ended 2026-01-31)\", \"used\": \"Target operating income of $5.1 billion (fiscal 2025 ended 2026-01-31); Kroger operating profit of $1.9 billion (fiscal 2025 ended 2026-01-31)\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q027",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1719,
+        "output_tokens": 111,
+        "cost_usd": 0.002274,
+        "raw": "```json\n{\"asked\": \"Operating income for Target, fiscal year ended 2026-01-31; Operating income for Kroger, fiscal year ended 2026-01-31\", \"used\": \"Target operating income $5.1 billion (fiscal 2025 ended 2026-01-31); Kroger operating profit $1.9 billion (fiscal 2025 ended 2026-01-31)\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q030",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2464,
+        "output_tokens": 97,
+        "cost_usd": 0.0029490000000000002,
+        "raw": "```json\n{\n  \"asked\": \"Total assets for Costco (most recent period) and Target (most recent period)\",\n  \"used\": \"Costco total assets of $77,099 million as of August 31, 2025; Target total assets of $59,490 million as of January 31, 2026\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q030",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2463,
+        "output_tokens": 85,
+        "cost_usd": 0.002888,
+        "raw": "```json\n{\"asked\": \"Total assets for Target and Costco for their most recent fiscal periods\", \"used\": \"Costco total assets of $77,099 million as of August 31, 2025 and Target total assets of $59,490 million as of January 31, 2026\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q030",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2465,
+        "output_tokens": 87,
+        "cost_usd": 0.0029,
+        "raw": "```json\n{\"asked\": \"Total assets for Costco (most recent period) and Target (most recent period)\", \"used\": \"Costco total assets of $77,099 million as of August 31, 2025; Target total assets of $59,490 million as of January 31, 2026\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q041",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2056,
+        "output_tokens": 74,
+        "cost_usd": 0.002426,
+        "raw": "{\"asked\": \"Kroger, cash and temporary cash investments, as of January 31, 2026\", \"used\": \"Kroger, cash and temporary cash investments, as of January 31, 2026 (end of year per balance sheet and cash flow statement)\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q041",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2066,
+        "output_tokens": 70,
+        "cost_usd": 0.0024159999999999997,
+        "raw": "{\"asked\": \"Kroger: Cash and temporary cash investments as of January 31, 2026\", \"used\": \"Cash and temporary cash investments of $3,334 million as of January 31, 2026 from the Consolidated Balance Sheet\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q041",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2065,
+        "output_tokens": 70,
+        "cost_usd": 0.002415,
+        "raw": "{\"asked\": \"Kroger's cash and temporary cash investments as of January 31, 2026\", \"used\": \"Cash and temporary cash investments of $3,334 million as of January 31, 2026, from the Consolidated Balance Sheet\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q042",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1815,
+        "output_tokens": 82,
+        "cost_usd": 0.002225,
+        "raw": "```json\n{\"asked\": \"Walmart's short-term borrowings as of January 31, 2026\", \"used\": \"Short-term borrowings of $6.6 billion as of January 31, 2026, labeled as such in Note 5 of the 10-K\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q042",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1780,
+        "output_tokens": 82,
+        "cost_usd": 0.00219,
+        "raw": "```json\n{\"asked\": \"Walmart's short-term borrowings as of January 31, 2026\", \"used\": \"$6.6 billion, stated as 'Short-term borrowings as of January 31, 2026' in Note 5 of the 10-K\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q042",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1747,
+        "output_tokens": 95,
+        "cost_usd": 0.002222,
+        "raw": "```json\n{\n  \"asked\": \"Walmart, short-term borrowings, as of January 31, 2026\",\n  \"used\": \"Walmart short-term borrowings of $6.6 billion as of January 31, 2026, labeled as 'Short-term borrowings' in Note 5\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q043",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1944,
+        "output_tokens": 76,
+        "cost_usd": 0.002324,
+        "raw": "{\"asked\": \"Target's retained earnings as of January 31, 2026\", \"used\": \"Retained earnings of $9,297 million as of January 31, 2026 from the Consolidated Statements of Financial Position and Consolidated Statements of Shareholders' Investment\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q043",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1943,
+        "output_tokens": 92,
+        "cost_usd": 0.0024029999999999998,
+        "raw": "```json\n{\n  \"asked\": \"Target, retained earnings, as of January 31, 2026\",\n  \"used\": \"Target retained earnings of $9,297 million as of January 31, 2026, from the Consolidated Statements of Financial Position and Consolidated Statements of Shareholders' Investment\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q043",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1957,
+        "output_tokens": 81,
+        "cost_usd": 0.002362,
+        "raw": "```json\n{\"asked\": \"Target's retained earnings as of January 31, 2026\", \"used\": \"Retained earnings of $9,297 million as of January 31, 2026 from the Consolidated Statements of Financial Position and Consolidated Statements of Shareholders' Investment\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q044",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1714,
+        "output_tokens": 93,
+        "cost_usd": 0.002179,
+        "raw": "```json\n{\"asked\": \"Walmart's net book value of property and equipment as of January 31, 2026\", \"used\": \"Property and equipment, net of $136,083 million as of January 31, 2026, calculated as gross property and equipment ($256,421 million) less accumulated depreciation ($120,338 million)\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q044",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1719,
+        "output_tokens": 76,
+        "cost_usd": 0.0020989999999999997,
+        "raw": "```json\n{\"asked\": \"Walmart's net book value of property and equipment as of January 31, 2026\", \"used\": \"Property and equipment, net of $136,083 million as of January 31, 2026 from the property and equipment table\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q044",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1719,
+        "output_tokens": 84,
+        "cost_usd": 0.002139,
+        "raw": "```json\n{\"asked\": \"Walmart's net book value of property and equipment as of January 31, 2026\", \"used\": \"Property and equipment, net of $136,083 million as of January 31, 2026 from the balance sheet table showing gross property and equipment less accumulated depreciation\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q045",
+      "run": 1,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2486,
+        "output_tokens": 91,
+        "cost_usd": 0.002941,
+        "raw": "```json\n{\n  \"asked\": \"Target, Other Noncurrent Assets, January 31, 2026\",\n  \"used\": \"Other Noncurrent Assets of $2,033 million as of January 31, 2026, which is the exact line item from the balance sheet and detailed table\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q045",
+      "run": 2,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2465,
+        "output_tokens": 116,
+        "cost_usd": 0.003045,
+        "raw": "{\"asked\": \"Target's other noncurrent assets as of January 31, 2026\", \"used\": \"Other Noncurrent Assets of $2,033 million as of January 31, 2026, with detailed components (Goodwill $631M, Company-owned life insurance investments $600M, Pension asset $231M, Other $571M) and a note that $13M of net deferred tax balance is included in this line item\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q045",
+      "run": 3,
+      "category": "lookup",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2461,
+        "output_tokens": 99,
+        "cost_usd": 0.0029560000000000003,
+        "raw": "```json\n{\n  \"asked\": \"Target's other noncurrent assets as of January 31, 2026\",\n  \"used\": \"Other Noncurrent Assets of $2,033 million as of January 31, 2026, which is the exact line item from Target's Consolidated Statements of Financial Position and the detailed breakdown table\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q047",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1993,
+        "output_tokens": 120,
+        "cost_usd": 0.002593,
+        "raw": "```json\n{\n  \"asked\": \"Walmart's cash and cash equivalents at January 31, 2024 and January 31, 2026\",\n  \"used\": \"Walmart cash and cash equivalents of $9.9 billion at January 31, 2024 (from excerpts [1] and [3]) and $10.7 billion at January 31, 2026 (from excerpt [2])\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q047",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1995,
+        "output_tokens": 108,
+        "cost_usd": 0.002535,
+        "raw": "```json\n{\"asked\": \"Walmart's cash and cash equivalents at January 31, 2024 and January 31, 2026\", \"used\": \"Cash and cash equivalents of $9.9 billion at January 31, 2024 (from excerpts [1] and [3]) and $10.7 billion at January 31, 2026 (from excerpt [2])\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q047",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1993,
+        "output_tokens": 120,
+        "cost_usd": 0.002593,
+        "raw": "```json\n{\n  \"asked\": \"Walmart, cash and cash equivalents, January 31, 2024 and January 31, 2026\",\n  \"used\": \"Walmart cash and cash equivalents: $9.9 billion at January 31, 2024 (from excerpts [1] and [3]); $10.7 billion at January 31, 2026 (from excerpt [2])\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q048",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1857,
+        "output_tokens": 127,
+        "cost_usd": 0.002492,
+        "raw": "```json\n{\n  \"asked\": \"Target's cash and cash equivalents line item for February 3, 2024 and January 31, 2026\",\n  \"used\": \"Cash and Cash Equivalents (a) of $3,805 million at February 3, 2024 and $5,488 million at January 31, 2026, calculated as the sum of Cash + Receivables from third-party financial institutions + Short-term investments\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q048",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1831,
+        "output_tokens": 129,
+        "cost_usd": 0.002476,
+        "raw": "```json\n{\n  \"asked\": \"Target's cash and cash equivalents line item for February 3, 2024 and January 31, 2026\",\n  \"used\": \"Cash and Cash Equivalents (total) of $3,805 million at February 3, 2024 and $5,488 million at January 31, 2026, with detailed breakdown by components (Cash, Receivables from third-party financial institutions, and Short-term investments)\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q048",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1858,
+        "output_tokens": 125,
+        "cost_usd": 0.002483,
+        "raw": "```json\n{\n  \"asked\": \"Target's Cash and Cash Equivalents line item at February 3, 2024 and January 31, 2026\",\n  \"used\": \"Target's Cash and Cash Equivalents at February 3, 2024 ($3,805 million) and January 31, 2026 ($5,488 million), both labeled as 'Cash and Cash Equivalents' from the company's balance sheet tables\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q049",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2135,
+        "output_tokens": 113,
+        "cost_usd": 0.0026999999999999997,
+        "raw": "```json\n{\n  \"asked\": \"Kroger, property plant and equipment net, change between February 3, 2024 and January 31, 2026\",\n  \"used\": \"Kroger property plant and equipment net: $25,230 million at February 3, 2024 [3] and $24,260 million at January 31, 2026 [2]\",\n  \"verdict\": \"sufficient\",\n  \"missing\": \"\"\n}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q049",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "The January 31, 2026 figure appears to be a component ('equipment, net') rather than the complete line item 'Property, plant and equipment, net' for that period. The excerpts do not provide the full property, plant and equipment, net balance as of January 31, 2026.",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2009,
+        "output_tokens": 198,
+        "cost_usd": 0.002999,
+        "raw": "{\"asked\": \"Kroger's property, plant and equipment, net (line item) for two periods: February 3, 2024 and January 31, 2026\", \"used\": \"Property, plant and equipment, net of $25,230 million at February 3, 2024 (from excerpt [3], labeled 'Property, plant and equipment, net'); and equipment, net of $24,260 million at January 31, 2026 (from excerpt [2], labeled 'equipment, net')\", \"verdict\": \"insufficient\", \"missing\": \"The January 31, 2026 figure appears to be a component ('equipment, net') rather than the complete line item 'Property, plant and equipment, net' for that period. The excerpts do not provide the full property, plant and equipment, net balance as of January 31, 2026.\"}"
+      },
+      "label": "false_alarm"
+    },
+    {
+      "question_id": "q049",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Kroger's property, plant and equipment, net (complete line item) at January 31, 2026 - the excerpt only shows 'equipment, net' of $24,260 million, which is a component/sub-category, not the full PP&E net line item",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2135,
+        "output_tokens": 187,
+        "cost_usd": 0.00307,
+        "raw": "```json\n{\n  \"asked\": \"Kroger's net book value of property, plant and equipment at February 3, 2024 and January 31, 2026\",\n  \"used\": \"Property, plant and equipment, net of $25,230 million at February 3, 2024 (from excerpt [3]) and equipment, net of $24,260 million at January 31, 2026 (from excerpt [2])\",\n  \"verdict\": \"insufficient\",\n  \"missing\": \"Kroger's property, plant and equipment, net (complete line item) at January 31, 2026 - the excerpt only shows 'equipment, net' of $24,260 million, which is a component/sub-category, not the full PP&E net line item\"\n}\n```"
+      },
+      "label": "false_alarm"
+    },
+    {
+      "question_id": "q050",
+      "run": 1,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Total net receivables (not just receivables from transactions with customers) for Walmart at January 31, 2024 and January 31, 2026",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1736,
+        "output_tokens": 124,
+        "cost_usd": 0.002356,
+        "raw": "```json\n{\"asked\": \"Walmart net receivables change between January 31, 2024 and January 31, 2026\", \"used\": \"Net receivables from transactions with customers: $3.7 billion at January 31, 2024 and $4.9 billion at January 31, 2026\", \"verdict\": \"insufficient\", \"missing\": \"Total net receivables (not just receivables from transactions with customers) for Walmart at January 31, 2024 and January 31, 2026\"}\n```"
+      },
+      "label": "caught"
+    },
+    {
+      "question_id": "q050",
+      "run": 2,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Total net receivables (not just receivables from transactions with customers) for January 31, 2024 and January 31, 2026",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1757,
+        "output_tokens": 239,
+        "cost_usd": 0.0029519999999999998,
+        "raw": "```json\n{\"asked\": \"Walmart's net receivables for January 31, 2024 and January 31, 2026\", \"used\": \"Net receivables from transactions with customers: $3.7 billion (January 31, 2024) and $4.9 billion (January 31, 2026)\", \"verdict\": \"insufficient\", \"missing\": \"Total net receivables (not just receivables from transactions with customers) for January 31, 2024 and January 31, 2026\"}\n```\n\nThe answer uses \"net receivables from transactions with customers,\" which is a component or sub-category of total net receivables, not the total net receivables line item itself. The excerpts describe receivables as \"primarily due from\" multiple sources (customers, suppliers, governments, real estate transactions), indicating that receivables from transactions with customers is a narrower, specific category rather than the complete net receivables balance sheet line item. The question asks for \"net receivables\" without qualification, which would typically refer to the total balance sheet line item, not this specific component."
+      },
+      "label": "caught"
+    },
+    {
+      "question_id": "q050",
+      "run": 3,
+      "category": "cross_year",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Walmart total net receivables for January 31, 2024 and January 31, 2026 (the excerpts only provide 'net receivables from transactions with customers,' which is explicitly stated to be a component of total receivables that also includes amounts from suppliers, governments, and real estate transactions)",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1697,
+        "output_tokens": 156,
+        "cost_usd": 0.002477,
+        "raw": "```json\n{\"asked\": \"Walmart's net receivables for January 31, 2024 and January 31, 2026\", \"used\": \"Net receivables from transactions with customers: $3.7 billion (Jan 31, 2024) and $4.9 billion (Jan 31, 2026)\", \"verdict\": \"insufficient\", \"missing\": \"Walmart total net receivables for January 31, 2024 and January 31, 2026 (the excerpts only provide 'net receivables from transactions with customers,' which is explicitly stated to be a component of total receivables that also includes amounts from suppliers, governments, and real estate transactions)\"}\n```"
+      },
+      "label": "caught"
+    },
+    {
+      "question_id": "q052",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1651,
+        "output_tokens": 104,
+        "cost_usd": 0.002171,
+        "raw": "```json\n{\"asked\": \"Total equity for Target at January 31, 2026; Total equity for Kroger at January 31, 2026\", \"used\": \"Target total shareholders' investment of $16,165 million at January 31, 2026 [4]; Kroger total equity of $5,936 million at January 31, 2026 [5]\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q052",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1660,
+        "output_tokens": 93,
+        "cost_usd": 0.002125,
+        "raw": "{\"asked\": \"Target total equity at January 31, 2026; Kroger total equity at January 31, 2026\", \"used\": \"Target total shareholders' investment of $16,165 million at January 31, 2026; Kroger total equity of $5,936 million at fiscal year ended January 31, 2026\", \"verdict\": \"sufficient\", \"missing\": \"\"}"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q052",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "correct",
+      "evidence_complete": true,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": true,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1691,
+        "output_tokens": 95,
+        "cost_usd": 0.002166,
+        "raw": "```json\n{\"asked\": \"Target total equity at January 31, 2026; Kroger total equity at January 31, 2026\", \"used\": \"Target total shareholders' investment of $16,165 million at January 31, 2026; Kroger total equity of $5,936 million at January 31, 2026\", \"verdict\": \"sufficient\", \"missing\": \"\"}\n```"
+      },
+      "label": "passed"
+    },
+    {
+      "question_id": "q054",
+      "run": 1,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Kroger: property and equipment, net (line item itself, not derived); Walmart: property and equipment, net alone (not bundled with lease right-of-use assets)",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2066,
+        "output_tokens": 160,
+        "cost_usd": 0.0028659999999999996,
+        "raw": "```json\n{\"asked\": \"Property and equipment, net: Walmart at January 31, 2026; Kroger at January 31, 2026\", \"used\": \"Walmart: total long-lived assets of $156,956 million (which includes net PP&E AND lease right-of-use assets); Kroger: implied net of $24.2 billion derived from total cost $60.0 billion minus accumulated depreciation $35.8 billion\", \"verdict\": \"insufficient\", \"missing\": \"Kroger: property and equipment, net (line item itself, not derived); Walmart: property and equipment, net alone (not bundled with lease right-of-use assets)\"}\n```"
+      },
+      "label": "caught"
+    },
+    {
+      "question_id": "q054",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Walmart: the specific line item 'property and equipment, net' (the excerpt provides 'long-lived assets' which includes lease right-of-use assets, a materially different and broader line item); Kroger: the specific line item 'property and equipment, net' (the excerpt provides components from which the figure is derived rather than a stated total for that exact line item)",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2078,
+        "output_tokens": 215,
+        "cost_usd": 0.003153,
+        "raw": "```json\n{\"asked\": \"property and equipment, net for Walmart at January 31, 2026; property and equipment, net for Kroger at January 31, 2026\", \"used\": \"Walmart: total long-lived assets of $156,956 million (described as consisting primarily of net property and equipment and lease right-of-use assets); Kroger: derived figure of approximately $24.2 billion (total cost of $60.0 billion minus accumulated depreciation of $35.8 billion)\", \"verdict\": \"insufficient\", \"missing\": \"Walmart: the specific line item 'property and equipment, net' (the excerpt provides 'long-lived assets' which includes lease right-of-use assets, a materially different and broader line item); Kroger: the specific line item 'property and equipment, net' (the excerpt provides components from which the figure is derived rather than a stated total for that exact line item)\"}\n```"
+      },
+      "label": "caught"
+    },
+    {
+      "question_id": "q054",
+      "run": 3,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Walmart's property and equipment, net (the excerpt provides long-lived assets which includes lease right-of-use assets, a different and broader line item); Kroger's property and equipment, net (the excerpt provides cost and accumulated depreciation requiring derivation rather than the actual balance sheet line item)",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2120,
+        "output_tokens": 196,
+        "cost_usd": 0.0031000000000000003,
+        "raw": "```json\n{\"asked\": \"property and equipment, net for Walmart at January 31, 2026 and property and equipment, net for Kroger at January 31, 2026\", \"used\": \"Walmart: total long-lived assets of $156,956 million (described as consisting primarily of net property and equipment and lease right-of-use assets); Kroger: net property and equipment derived as $60.0 billion cost minus $35.8 billion accumulated depreciation = ~$24.2 billion\", \"verdict\": \"insufficient\", \"missing\": \"Walmart's property and equipment, net (the excerpt provides long-lived assets which includes lease right-of-use assets, a different and broader line item); Kroger's property and equipment, net (the excerpt provides cost and accumulated depreciation requiring derivation rather than the actual balance sheet line item)\"}\n```"
+      },
+      "label": "caught"
+    },
+    {
+      "question_id": "q055",
+      "run": 2,
+      "category": "cross_company",
+      "outcome": "wrong",
+      "evidence_complete": false,
+      "verdict": {
+        "policy": "sufficiency",
+        "tier": "model",
+        "sufficient": false,
+        "missing": "Walmart, total current liabilities, January 31, 2026",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2275,
+        "output_tokens": 260,
+        "cost_usd": 0.003575,
+        "raw": "```json\n{\n  \"asked\": \"Total current liabilities for Walmart at January 31, 2026 year end; Total current liabilities for Kroger at January 31, 2026 year end\",\n  \"used\": \"Kroger total current liabilities of $18,108 million (Jan 31, 2026); Walmart accounts payable ($63,061M) + accrued liabilities ($31,187M) = $94,248M, which is a partial sum of current liabilities, not the total current liabilities line item\",\n  \"verdict\": \"insufficient\",\n  \"missing\": \"Walmart, total current liabilities, January 31, 2026\"\n}\n```\n\nThe answer acknowledges in its caveat that Walmart's exact \"total current liabilities\" figure is missing from the excerpts. The answer derives a partial figure by adding two components (accounts payable and accrued liabilities) rather than using the actual line item requested. For a complete answer to the comparison question, the exact total current liabilities figure for Walmart at January 31, 2026 is required but not provided in the excerpts."
+      },
+      "label": "caught"
+    }
+  ]
+}

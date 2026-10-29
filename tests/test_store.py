@@ -59,6 +59,18 @@ def test_round_trip_preserves_offsets_and_metadata(store: ChunkStore):
     assert result.chunk.metadata["fiscal_year"] == 2026
 
 
+def test_get_recovers_stored_chunks_by_id_and_skips_unknown_ones(store: ChunkStore):
+    original = _chunk("WMT-10K-2026", 4210, "Cost of sales 535,395")
+    store.add([original], [_vec(1.0)])
+
+    # The id is rebuilt from what a results file saves: doc, source text, offset.
+    rebuilt = make_chunk_id("WMT-10K-2026", "Cost of sales 535,395", 4210)
+    found = store.get([rebuilt, "WMT-10K-2026:not-a-chunk"])
+    assert list(found) == [rebuilt]
+    assert found[rebuilt].text == original.text
+    assert found[rebuilt].char_start == 4210
+
+
 def test_reingest_is_idempotent(store: ChunkStore):
     chunks = [_chunk("WMT-10K-2026", 0, "text one"), _chunk("WMT-10K-2026", 50, "text two")]
     store.add(chunks, [_vec(1.0), _vec(0.5)])
