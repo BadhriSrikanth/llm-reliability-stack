@@ -90,22 +90,32 @@ class BaselineRAG:
         where: dict[str, Any] | None = None,
     ) -> Answer:
         retrieval = self._retriever.search(question, k=k, where=where)
+        return self.answer(question, retrieval.results, retrieval_s=retrieval.latency_s)
 
+    @property
+    def retriever(self) -> SearchBackend:
+        return self._retriever
+
+    def answer(
+        self, question: str, results: list[SearchResult], retrieval_s: float = 0.0
+    ) -> Answer:
+        """Answer from excerpts already in hand: the generation half of `ask`, also used
+        by the Phase 3 loop to answer again from a first pass plus a retry."""
         # Nothing retrieved means nothing to ground an answer in. Calling the
         # model here would invite exactly the behaviour the system exists to
         # prevent, and would cost money to do it.
-        if retrieval.is_empty:
+        if not results:
             logger.info("no chunks retrieved for %r; abstaining without a model call", question)
             return Answer(
                 question=question,
                 text=f"{ABSTAIN_PHRASE} — no relevant excerpts were found in the corpus.",
-                retrieval_s=retrieval.latency_s,
+                retrieval_s=retrieval_s,
                 model_called=False,
             )
 
         started = time.perf_counter()
         response = self._client.complete(
-            [Message(role="user", content=build_user_message(question, retrieval.results))],
+            [Message(role="user", content=build_user_message(question, results))],
             model=self._model,
             system=SYSTEM_PROMPT,
             max_tokens=self._max_tokens,
@@ -115,10 +125,10 @@ class BaselineRAG:
         return Answer(
             question=question,
             text=response.text,
-            sources=retrieval.results,
+            sources=list(results),
             usage=response.usage,
             cost_usd=response.cost_usd,
-            retrieval_s=retrieval.latency_s,
+            retrieval_s=retrieval_s,
             generation_s=generation_s,
             model=response.model,
             stop_reason=response.stop_reason,

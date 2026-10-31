@@ -41,10 +41,12 @@ from llm_reliability.evals.answer_grading import Excerpt, text_coverage
 from llm_reliability.evals.golden import GoldenQuestion
 from llm_reliability.rag.prompts import ABSTAIN_PHRASE
 from llm_reliability.rag.retrieval import SearchBackend
+from llm_reliability.rag.retry import RETRY_BUDGET, decompose, retry_excerpts
 from llm_reliability.rag.store import SearchResult
 
+__all__ = ["decompose", "missing_statement", "retry_excerpts"]
+
 STRATEGIES = ("missing", "decompose", "deeper", "combined")
-RETRY_BUDGET = 5
 
 # Sentences that say what an answer could not find.
 _MISSING = re.compile(
@@ -52,9 +54,6 @@ _MISSING = re.compile(
     r"isn't|is not|would be)\b",
     re.IGNORECASE,
 )
-_CHANGE = re.compile(r"^How did (?P<item>.+?) change between (?P<d1>.+?) and (?P<d2>.+?)\?$")
-_COMPARISON = re.compile(r"^Which company (?P<pred>.+?),\s*(?P<a>[A-Z]\w+) or (?P<b>[A-Z]\w+)\?$")
-_COMPARATIVE = re.compile(r"\b(higher|more|larger|greater|bigger)\s+", re.IGNORECASE)
 
 
 def missing_statement(answer: str) -> str:
@@ -63,33 +62,6 @@ def missing_statement(answer: str) -> str:
     sentences = re.split(r"(?<=[.!?])\s+|\n+", body)
     picked = [s.strip(" -*") for s in sentences if _MISSING.search(s)]
     return " ".join(p for p in picked if p) or body.strip()
-
-
-def decompose(question: str) -> list[str]:
-    """One query per figure the question needs, or [] when it needs only one."""
-    if m := _CHANGE.match(question):
-        return [f"{m['item']} as of {m['d1']}", f"{m['item']} as of {m['d2']}"]
-    if m := _COMPARISON.match(question):
-        predicate = _COMPARATIVE.sub("", m["pred"])
-        return [f"{company} {predicate}" for company in (m["a"], m["b"])]
-    return []
-
-
-def retry_excerpts(
-    lists: list[list[SearchResult]], seen: set[str], budget: int = RETRY_BUDGET
-) -> list[SearchResult]:
-    """Up to `budget` excerpts the first pass did not already have, taken round-robin
-    across the retry's result lists so every sub-query is represented."""
-    taken: list[SearchResult] = []
-    used = set(seen)
-    for position in range(max((len(results) for results in lists), default=0)):
-        for results in lists:
-            if position < len(results) and results[position].chunk.chunk_id not in used:
-                used.add(results[position].chunk.chunk_id)
-                taken.append(results[position])
-                if len(taken) == budget:
-                    return taken
-    return taken
 
 
 def as_excerpt(result: SearchResult) -> Excerpt:
