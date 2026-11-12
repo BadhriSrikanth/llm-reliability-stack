@@ -114,6 +114,10 @@ class ChunkStore:
         Lets saved results recover the exact text a model was shown - provenance header
         included - from the offsets they recorded, without re-running retrieval.
         """
+        # Chroma rejects an empty id list outright, and an answer the router declined
+        # has no excerpts at all - asking for none must get nothing back, not an error.
+        if not chunk_ids:
+            return {}
         response = self._collection.get(ids=chunk_ids, include=["documents", "metadatas"])
         return {
             chunk_id: _from_record(chunk_id, text, dict(meta))

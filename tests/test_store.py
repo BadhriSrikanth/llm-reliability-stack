@@ -71,6 +71,12 @@ def test_get_recovers_stored_chunks_by_id_and_skips_unknown_ones(store: ChunkSto
     assert found[rebuilt].char_start == 4210
 
 
+def test_get_with_no_ids_returns_nothing_rather_than_raising(store: ChunkStore):
+    # A router-declined answer has no excerpts; rebuilding it asks for zero chunks.
+    store.add([_chunk("WMT-10K-2026", 0, "text")], [_vec(1.0)])
+    assert store.get([]) == {}
+
+
 def test_reingest_is_idempotent(store: ChunkStore):
     chunks = [_chunk("WMT-10K-2026", 0, "text one"), _chunk("WMT-10K-2026", 50, "text two")]
     store.add(chunks, [_vec(1.0), _vec(0.5)])
