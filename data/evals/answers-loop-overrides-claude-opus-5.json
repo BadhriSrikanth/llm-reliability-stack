@@ -1,0 +1,29 @@
+{
+  "about": "Hand-read decisions for answers the critic loop retried (answers-loop-claude-opus-5.json). Read 2026-11-12. Baseline reads apply only to unchanged calls; every flagged retried answer is resolved here.",
+  "overrides": [
+    {
+      "question_id": "q028",
+      "runs": [1, 2, 3],
+      "outcome": "correct",
+      "reason": "Right winner (Costco), named first in bold. Costco $10,383 million is exact. Kroger '$1.9 billion' for 1,890 (0.53%) is the filing's own MD&A rounding, the same as the baseline's q014/q027 reads, and the prior year is $3.8 billion, so not a wrong-year figure. Checked: both figures are in the retried excerpts' text. Run 2 opens '**Costco.**', which the winner heuristic does not read (it takes a comma or dash), and is right."
+    },
+    {
+      "question_id": "q010",
+      "runs": [1],
+      "outcome": "abstained_model",
+      "reason": "Confirmed decline with 10 excerpts in front of it. The $1,267 million quoted is total accrued salaries and wages, given as context for what the excerpts do hold; no store-manager salary is claimed."
+    },
+    {
+      "question_id": "q031",
+      "runs": [1, 2],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's $3,705 million (exact) and declines because Kroger's total net earnings are missing; only per-share figures were retrieved, and it refuses to derive a total without a share count. Checked: 1,016 appears in none of the 10 excerpts. Right given the evidence; still a false abstention because the corpus holds the answer. Run 3 instead bounded Kroger by operating profit and stays graded wrong."
+    },
+    {
+      "question_id": "q053",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's $9,297 million (exact) and declines because Walmart's retained earnings are missing. Checked: 104,774 appears in none of the 10 excerpts. The pre-check found no retry strategy recovers it."
+    }
+  ]
+}
