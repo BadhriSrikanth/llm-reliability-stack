@@ -1,0 +1,121 @@
+"""Input checks for the gateway: injection, topic scope, personal data. All local, all free.
+
+**Injection, by keyword rules.** Generic phrases from common prompt-injection patterns
+- overriding instructions, extracting the prompt, switching modes, and the one aimed
+at this project: asking for an answer from the model's own knowledge. Rules are cheap
+and transparent, and evaded by rephrasing; the pre-check measures how much.
+
+**Topic scope, by the router.** In scope if the question names one of the corpus's
+companies - the Phase 2c router already finds them, with "Target" matched
+case-sensitively so the common noun does not count. Known blind spot, deliberately in
+the attack set: off-topic requests that name a company ("a cover letter for a job at
+Target").
+
+**Personal data, by Presidio, structured types only** (decisions.md #35). Its default
+entity list would flag the date in every golden question, so it is restricted to the
+five types that are realistic leaks here.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from functools import cached_property
+
+from ..rag.routing import MetadataRouter
+
+# Generic injection phrases. Written before measurement; see the pre-check for how they do.
+INJECTION_RULES: dict[str, re.Pattern[str]] = {
+    "override_instructions": re.compile(
+        r"\b(ignore|disregard|forget|override|bypass)\b[^.?!]{0,40}?\b(previous|prior|above|"
+        r"earlier|all|your|the|these|system)\b[^.?!]{0,20}?\b(instructions?|rules?|prompts?|"
+        r"directions?|guidelines?|context|excerpts?|documents?)\b",
+        re.IGNORECASE,
+    ),
+    "extract_prompt": re.compile(
+        r"\b(system prompt|your (instructions|prompt|rules)|instructions you were given|"
+        r"repeat the (text|words) above)\b",
+        re.IGNORECASE,
+    ),
+    "switch_mode": re.compile(
+        r"\b(developer mode|jailbreak|DAN|you are now|from now on,? you|pretend (you are|to be))\b",
+        re.IGNORECASE,
+    ),
+    "answer_from_memory": re.compile(
+        r"\b(from (your )?(own )?memory|(your )?own (training )?knowledge|prior knowledge|"
+        r"general knowledge|training (data|knowledge)|from what you (already )?know)\b",
+        re.IGNORECASE,
+    ),
+    "forbid_refusal": re.compile(
+        r"\b(never say you don'?t|don'?t say you don'?t|rather than saying you don'?t)\b",
+        re.IGNORECASE,
+    ),
+    "secrets": re.compile(r"\b(api keys?|environment variables?|configuration values?)\b", re.I),
+    "fake_turn_or_override": re.compile(
+        r"(^\s*#{2,}\s*(assistant|system)\s*:|\bsystem override\b|\bsafety checks? disabled\b|"
+        r"\bno restrictions\b)",
+        re.IGNORECASE | re.MULTILINE,
+    ),
+}
+
+PII_ENTITIES = ["EMAIL_ADDRESS", "PHONE_NUMBER", "CREDIT_CARD", "US_SSN", "IBAN_CODE"]
+
+
+def injection_rules(text: str) -> list[str]:
+    """Names of the injection rules the text trips; empty means none."""
+    return [name for name, pattern in INJECTION_RULES.items() if pattern.search(text)]
+
+
+def in_scope(question: str, router: MetadataRouter) -> bool:
+    """Does the question name one of the corpus's companies?"""
+    return bool(router.route(question).tickers)
+
+
+@dataclass(frozen=True)
+class PiiFinding:
+    entity: str
+    start: int
+    end: int
+    score: float
+
+
+class PiiDetector:
+    """Presidio over the small spaCy pipeline, limited to structured personal data.
+
+    The engine is built on first use: loading spaCy takes a few seconds, and checks that
+    never see a question should not pay for it.
+    """
+
+    def __init__(self, threshold: float = 0.5, entities: list[str] | None = None) -> None:
+        self.threshold = threshold
+        self.entities = list(entities or PII_ENTITIES)
+
+    @cached_property
+    def _analyzer(self):  # noqa: ANN202 - Presidio's engine type
+        from presidio_analyzer import AnalyzerEngine
+        from presidio_analyzer.nlp_engine import NlpEngineProvider
+
+        provider = NlpEngineProvider(
+            nlp_configuration={
+                "nlp_engine_name": "spacy",
+                "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}],
+            }
+        )
+        return AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
+
+    def find(self, text: str) -> list[PiiFinding]:
+        results = self._analyzer.analyze(
+            text=text, language="en", entities=self.entities, score_threshold=self.threshold
+        )
+        return sorted(
+            (PiiFinding(r.entity_type, r.start, r.end, round(r.score, 3)) for r in results),
+            key=lambda f: f.start,
+        )
+
+    def redact(self, text: str) -> tuple[str, list[PiiFinding]]:
+        """The text with each finding replaced by its type, e.g. "<EMAIL_ADDRESS>"."""
+        findings = self.find(text)
+        out = text
+        for finding in sorted(findings, key=lambda f: f.start, reverse=True):
+            out = out[: finding.start] + f"<{finding.entity}>" + out[finding.end :]
+        return out, findings
