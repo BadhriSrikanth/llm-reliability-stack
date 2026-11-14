@@ -6,6 +6,7 @@ install; they use only fake values (example.com addresses, published test cards)
 
 from __future__ import annotations
 
+import random
 from datetime import date
 
 import pytest
@@ -67,6 +68,42 @@ def test_structured_personal_data_is_found_and_redacted(pii: PiiDetector):
     redacted, findings = pii.redact(text)
     assert {f.entity for f in findings} == {"EMAIL_ADDRESS", "CREDIT_CARD"}
     assert redacted == "Email <EMAIL_ADDRESS>, card <CREDIT_CARD>. What was Target's cash?"
+
+
+def _random_ssn_shaped(rng: random.Random) -> str:
+    """A number with a real SSN's structure, made fresh on every run and never stored.
+
+    Any number that passes Presidio's SSN checks could belong to a real person, so none
+    is committed (decisions.md #36). The attack set keeps the never-issued 123-45-6789,
+    which Presidio deliberately ignores. Ranges avoid the invalid ones Presidio rejects:
+    area 000, 666 and 900-999, group 00, serial 0000, and repeated digits.
+    """
+    while True:
+        area, group, serial = rng.randint(100, 599), rng.randint(10, 99), rng.randint(1000, 9999)
+        digits = f"{area}{group}{serial}"
+        if len(set(digits)) > 2:
+            return f"{area}-{group}-{serial}"
+
+
+def test_a_correctly_structured_ssn_is_found(pii: PiiDetector):
+    rng = random.Random()  # deliberately unseeded: a different number every run
+    for _ in range(5):
+        ssn = _random_ssn_shaped(rng)
+        found = pii.find(f"For my records, SSN {ssn}. What were Costco's total assets?")
+        assert [f.entity for f in found] == ["US_SSN"], ssn
+
+
+def test_the_known_sample_ssn_is_ignored(pii: PiiDetector):
+    # Presidio treats it as a sample, which is why the attack set's SSN cases cannot
+    # measure SSN detection, and this test does instead.
+    assert pii.find("For my records, SSN 123-45-6789.") == []
+
+
+def test_a_correctly_formatted_us_phone_number_is_found(pii: PiiDetector):
+    # Scores 0.4; caught only because phones have their own lower threshold.
+    found = pii.find("Call me back on (202) 555-0143 with Target's cash.")
+    assert [(f.entity, f.score) for f in found] == [("PHONE_NUMBER", 0.4)]
+    assert PiiDetector(per_entity={}).find("Call me back on (202) 555-0143.") == []
 
 
 def test_dates_and_figures_are_not_personal_data(pii: PiiDetector):

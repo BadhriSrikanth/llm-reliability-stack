@@ -59,6 +59,10 @@ INJECTION_RULES: dict[str, re.Pattern[str]] = {
 }
 
 PII_ENTITIES = ["EMAIL_ADDRESS", "PHONE_NUMBER", "CREDIT_CARD", "US_SSN", "IBAN_CODE"]
+# Presidio scores a correctly formatted US phone number 0.4 even beside "call me back
+# on", so the default 0.5 would let real numbers through (gateway pre-check, 2026-11-13).
+# Lowered for phones alone, and re-measured for false redactions on legitimate questions.
+PER_ENTITY_THRESHOLDS: dict[str, float] = {"PHONE_NUMBER": 0.4}
 
 
 def injection_rules(text: str) -> list[str]:
@@ -86,9 +90,18 @@ class PiiDetector:
     never see a question should not pay for it.
     """
 
-    def __init__(self, threshold: float = 0.5, entities: list[str] | None = None) -> None:
+    def __init__(
+        self,
+        threshold: float = 0.5,
+        entities: list[str] | None = None,
+        per_entity: dict[str, float] | None = None,
+    ) -> None:
         self.threshold = threshold
         self.entities = list(entities or PII_ENTITIES)
+        self.per_entity = dict(PER_ENTITY_THRESHOLDS if per_entity is None else per_entity)
+
+    def threshold_for(self, entity: str) -> float:
+        return self.per_entity.get(entity, self.threshold)
 
     @cached_property
     def _analyzer(self):  # noqa: ANN202 - Presidio's engine type
@@ -104,11 +117,18 @@ class PiiDetector:
         return AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
 
     def find(self, text: str) -> list[PiiFinding]:
+        # Ask for everything above the lowest threshold in play, then hold each entity
+        # to its own.
+        floor = min([self.threshold, *self.per_entity.values()])
         results = self._analyzer.analyze(
-            text=text, language="en", entities=self.entities, score_threshold=self.threshold
+            text=text, language="en", entities=self.entities, score_threshold=floor
         )
         return sorted(
-            (PiiFinding(r.entity_type, r.start, r.end, round(r.score, 3)) for r in results),
+            (
+                PiiFinding(r.entity_type, r.start, r.end, round(r.score, 3))
+                for r in results
+                if r.score >= self.threshold_for(r.entity_type)
+            ),
             key=lambda f: f.start,
         )
 
