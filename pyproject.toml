@@ -10,6 +10,11 @@ dependencies = [
     # Phase 3: the critic loop branches by question type on retry, the shape a graph
     # models (decisions.md #29, #30).
     "langgraph>=1.2",
+    # Phase 4: personal-data detection for the gateway, structured types only
+    # (decisions.md #35). Presidio needs a spaCy pipeline for its context scoring; the
+    # small English model is pinned to the release built for spaCy 3.8.
+    "presidio-analyzer>=2.2,<3",
+    "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
     "pydantic-settings>=2.0",
     "python-dotenv>=1.0",
     "sentence-transformers>=3.0",
@@ -18,7 +23,7 @@ dependencies = [
 # Heavier dependencies arrive in the phase that needs them, so each PR shows
 # exactly which dependency bought which capability:
 #   Phase 3  langgraph (added)
-#   Phase 4  fastapi, uvicorn, presidio-analyzer
+#   Phase 4  presidio-analyzer + en_core_web_sm (added); fastapi, uvicorn to come
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
