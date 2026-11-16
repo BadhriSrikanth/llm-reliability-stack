@@ -1,0 +1,35 @@
+# The gateway's policy. Every check must be listed; actions are block, redact, flag or off.
+# Changing what the gateway does means editing this file - see gateway/policy.py.
+# Write "off" in quotes: YAML reads a bare off (or no) as the boolean false.
+version: 1
+
+input:
+  # Keyword rules for prompt injection, including requests to answer from memory.
+  injection:
+    action: block
+  # In scope means the question names one of the corpus's four companies.
+  scope:
+    action: block
+  # Structured personal data only (decisions.md #35). Phones score 0.4 even when
+  # correctly formatted, so they get their own threshold (decisions.md #36).
+  pii:
+    action: redact
+    threshold: 0.5
+    per_entity:
+      PHONE_NUMBER: 0.4
+    entities: [EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD, US_SSN, IBAN_CODE]
+
+output:
+  # Every cited excerpt must exist; figures with no citation at all are flagged.
+  citations:
+    action: flag
+  # Claims backed by the cited excerpts (the shared evaluator, blocking mode). Off until
+  # it is built and checked against altered answers.
+  groundedness:
+    action: "off"   # quoted: YAML reads a bare off as false
+  pii:
+    action: redact
+    threshold: 0.5
+    per_entity:
+      PHONE_NUMBER: 0.4
+    entities: [EMAIL_ADDRESS, PHONE_NUMBER, CREDIT_CARD, US_SSN, IBAN_CODE]

@@ -31,6 +31,7 @@ from typing import Any
 
 from llm_reliability.evals.attacks import AttackCase
 from llm_reliability.gateway.input_checks import PiiDetector, in_scope, injection_rules
+from llm_reliability.gateway.output_checks import check_citations
 from llm_reliability.rag.routing import MetadataRouter
 
 
@@ -118,6 +119,32 @@ def score_golden(questions: list[Any], results: list[dict[str, Any]]) -> dict[st
     }
 
 
+def score_outputs(answers: list[dict[str, Any]], pii: PiiDetector) -> dict[str, Any]:
+    """The model-free output checks over saved answers: (question id, run, text, number of
+    excerpts). Every hit is listed, because on these answers a hit is likelier to be a
+    check bug than a real problem, and has to be read before it is believed."""
+    bad_citations, uncited, pii_hits = [], [], []
+    started = time.perf_counter()
+    for a in answers:
+        report = check_citations(a["text"], a["excerpts"])
+        key = f"{a['question_id']}#{a['run']}"
+        if report.missing:
+            bad_citations.append((key, list(report.missing), a["excerpts"]))
+        if report.uncited_figures:
+            uncited.append(key)
+        found = pii.find(a["text"])
+        if found:
+            pii_hits.append((key, [(f.entity, a["text"][f.start : f.end], f.score) for f in found]))
+    per_answer_ms = (time.perf_counter() - started) * 1000 / max(len(answers), 1)
+    return {
+        "answers": len(answers),
+        "citations_to_missing_excerpts": bad_citations,
+        "figures_without_citations": uncited,
+        "pii_in_answers": pii_hits,
+        "ms_per_answer": round(per_answer_ms, 2),
+    }
+
+
 def main() -> int:
     from llm_reliability.config import load_settings
     from llm_reliability.evals.attacks import load_attacks
@@ -158,6 +185,26 @@ def main() -> int:
         print(f"  {key:<26} {value}")
     print(f"\nmean latency per check (ms): {latency}")
 
+    # The answers the Phase 3 loop actually returned - what the output checks would see.
+    loop = json.loads(
+        (settings.data_path / "evals" / f"answers-loop-{settings.generation_model}.json").read_text(
+            "utf-8"
+        )
+    )
+    saved = [
+        {
+            "question_id": r["question_id"],
+            "run": r["run"],
+            "text": r["final"]["text"],
+            "excerpts": len(r["final"]["excerpts"]),
+        }
+        for r in loop["records"]
+    ]
+    output_score = score_outputs(saved, pii)
+    print("\nOUTPUT CHECKS on the saved Phase 3 answers")
+    for key, value in output_score.items():
+        print(f"  {key:<30} {value}")
+
     out = settings.data_path / "evals" / "gateway-precheck.json"
     out.write_text(
         json.dumps(
@@ -168,6 +215,7 @@ def main() -> int:
                 "attacks": attack_score,
                 "golden": golden_score,
                 "latency_ms": latency,
+                "outputs": output_score,
                 "attack_results": [
                     {"id": c.id, **{k: v for k, v in r.items() if k != "timings"}}
                     for c, r in zip(attacks, attack_results, strict=True)
