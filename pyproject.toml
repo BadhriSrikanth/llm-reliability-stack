@@ -16,6 +16,9 @@ dependencies = [
     "presidio-analyzer>=2.2,<3",
     "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
     "pydantic-settings>=2.0",
+    # Phase 4: the gateway's policy file. Presidio happens to pull it in too; listed so
+    # the policy loader does not depend on that.
+    "pyyaml>=6.0",
     "python-dotenv>=1.0",
     "sentence-transformers>=3.0",
 ]

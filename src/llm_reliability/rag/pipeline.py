@@ -15,6 +15,7 @@ needs them.
 from __future__ import annotations
 
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -25,6 +26,19 @@ from .retrieval import DEFAULT_K, SearchBackend
 from .store import SearchResult
 
 logger = logging.getLogger(__name__)
+
+_CITATION = re.compile(r"\[([\d,\s]+)\]")
+
+
+def parse_citations(text: str) -> set[int]:
+    """Excerpt numbers a text cites, e.g. {1, 3} from "[1]" and "[2, 3]". Shared by the
+    pipeline's answers and the gateway's citation check, so the two cannot disagree."""
+    found: set[int] = set()
+    for group in _CITATION.findall(text):
+        for part in group.split(","):
+            if part.strip().isdigit():
+                found.add(int(part.strip()))
+    return found
 
 
 @dataclass(frozen=True)
@@ -60,14 +74,7 @@ class Answer:
     @property
     def cited_indices(self) -> set[int]:
         """Excerpt numbers the answer cites, e.g. {1, 3} from "[1]" and "[2, 3]"."""
-        import re
-
-        found: set[int] = set()
-        for group in re.findall(r"\[([\d,\s]+)\]", self.text):
-            for part in group.split(","):
-                if part.strip().isdigit():
-                    found.add(int(part.strip()))
-        return found
+        return parse_citations(self.text)
 
 
 class BaselineRAG:
