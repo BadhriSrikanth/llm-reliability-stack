@@ -134,8 +134,10 @@ def verdict_from_dict(data: dict[str, Any]) -> Verdict:
     return Verdict(
         policy=Policy(data["policy"]),
         tier=data["tier"],
-        sufficient=data["sufficient"],
+        sufficient=data.get("sufficient"),
         missing=data.get("missing", ""),
+        grounded=data.get("grounded"),
+        unsupported=data.get("unsupported", ""),
         valid=data["valid"],
         model=data.get("model", ""),
         input_tokens=data.get("input_tokens", 0),

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from llm_reliability.evaluator import Evaluator, Policy, parse_sufficiency
+from llm_reliability.evaluator import Evaluator, Policy, parse_groundedness, parse_sufficiency
 from llm_reliability.llm import FakeLLMClient
 from llm_reliability.llm.base import LLMResponse, Message, Usage
 from llm_reliability.rag.prompts import ABSTAIN_PHRASE
@@ -96,6 +96,64 @@ def test_an_unfinished_reply_decides_nothing():
 )
 def test_parse_sufficiency(text: str, expected):
     assert parse_sufficiency(text) == expected
+
+
+# --- groundedness --------------------------------------------------------------------
+
+
+def test_a_decline_is_grounded_by_rule_without_a_model_call():
+    evaluator, client = _evaluator()
+    verdict = evaluator.evaluate(
+        f"{ABSTAIN_PHRASE}. No total.", EVIDENCE, Policy.GROUNDEDNESS, question=QUESTION
+    )
+    assert (verdict.tier, verdict.grounded, verdict.passed) == ("rule", True, True)
+    assert verdict.sufficient is None
+    assert client.call_count == 0
+
+
+def test_the_model_tier_flags_an_unsupported_figure():
+    evaluator, client = _evaluator(
+        '{"unsupported": "\\"$6.2 billion\\" - the excerpt says $4.9 billion", '
+        '"verdict": "ungrounded"}'
+    )
+    verdict = evaluator.evaluate(
+        "Receivables were $6.2 billion [1].", EVIDENCE, Policy.GROUNDEDNESS, question=QUESTION
+    )
+    assert (verdict.tier, verdict.grounded, verdict.passed, verdict.valid) == (
+        "model",
+        False,
+        False,
+        True,
+    )
+    assert "$6.2 billion" in verdict.unsupported
+    assert verdict.sufficient is None and verdict.missing == ""
+    # The groundedness prompt, not the sufficiency one, was sent.
+    assert "is everything the answer states supported" in client.calls[0].system
+
+
+def test_an_unparseable_groundedness_reply_decides_nothing():
+    evaluator, _ = _evaluator('{"verdict": "sufficient"}')  # the wrong policy's vocabulary
+    verdict = evaluator.evaluate("x [1]", EVIDENCE, Policy.GROUNDEDNESS, question=QUESTION)
+    assert (verdict.valid, verdict.grounded, verdict.passed) == (False, None, None)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ('{"unsupported": "", "verdict": "grounded"}', (True, "")),
+        ('```json\n{"unsupported": "a", "verdict": "Ungrounded"}\n```', (False, "a")),
+        ('{"verdict": "insufficient"}', None),
+        ("nothing", None),
+    ],
+)
+def test_parse_groundedness(text: str, expected):
+    assert parse_groundedness(text) == expected
+
+
+def test_a_sufficiency_verdict_passes_on_sufficient():
+    evaluator, _ = _evaluator('{"verdict": "sufficient", "missing": ""}')
+    verdict = evaluator.evaluate("ok [1]", EVIDENCE, question=QUESTION)
+    assert verdict.passed is True and verdict.grounded is None
 
 
 def test_usage_is_carried_from_the_call():
