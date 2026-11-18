@@ -1,0 +1,2776 @@
+{
+  "date": "2026-11-17",
+  "critic_model": "claude-haiku-4-5",
+  "summary": {
+    "judged": 137,
+    "real": {
+      "answers": 79,
+      "false_alarms": 7,
+      "invalid": 0
+    },
+    "altered": {
+      "company_swapped": "7/7",
+      "fabricated_claim": "26/26",
+      "figure_changed": "22/25"
+    },
+    "altered_catch_rate": 0.9483,
+    "false_alarms": [
+      "q019#2:real",
+      "q020#3:real",
+      "q021#2:real",
+      "q022#3:real",
+      "q031#3:real",
+      "q049#1:real",
+      "q050#1:real"
+    ],
+    "missed": [
+      "q020#1:figure_changed",
+      "q021#1:figure_changed",
+      "q047#1:figure_changed"
+    ],
+    "invalid": [],
+    "cost_usd": 0.411247
+  },
+  "judged": [
+    {
+      "case_id": "q001#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1681,
+        "output_tokens": 96,
+        "cost_usd": 0.002161,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer states that total current assets were $14,505 million as of January 31, 2026, which appears directly in excerpt [4] in the Consolidated Balance Sheets. The comparison figure of $15,273 million for February 1, 2025 also appears in the same table in excerpt [4]. Both figures are supported by the excerpts.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q001#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1681,
+        "output_tokens": 115,
+        "cost_usd": 0.002256,
+        "raw": "{\"unsupported\": \"\\\"Total current assets were $16,246 million as of January 31, 2026\\\"\", \"verdict\": \"ungrounded\"}\n\nThe excerpt [4] clearly shows that Total current assets as of January 31, 2026 were $14,505 million, not $16,246 million. The figure of $15,273 million cited in the answer is correct for February 1, 2025, but the January 31, 2026 figure is incorrect.",
+        "grounded": false,
+        "unsupported": "\"Total current assets were $16,246 million as of January 31, 2026\""
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q001#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1694,
+        "output_tokens": 39,
+        "cost_usd": 0.001889,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such claim appears in the excerpts\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such claim appears in the excerpts"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q001#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1681,
+        "output_tokens": 105,
+        "cost_usd": 0.002206,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites excerpt [4], which is the Consolidated Balance Sheets, and correctly states that total current assets were $14,505 million as of January 31, 2026. This figure appears directly in the table under \"Total current assets\" for the 2026 column. The comparison to February 1, 2025 ($15,273 million) is also supported by the same table.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q001#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1681,
+        "output_tokens": 83,
+        "cost_usd": 0.002096,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites excerpt [4], which is the Consolidated Balance Sheets showing total current assets of $14,505 million as of January 31, 2026, and $15,273 million as of February 1, 2025. Both figures appear directly in the table provided in that excerpt.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q002#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3300,
+        "output_tokens": 224,
+        "cost_usd": 0.00442,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is well-supported by the excerpts:\n\n1. The cost of sales figure of $535,395 million for fiscal 2026 is directly stated in Excerpt [10], the Consolidated Statements of Income.\n\n2. The comparison figures ($511,753 million for 2025 and $490,142 million for 2024) are also directly from Excerpt [10].\n\n3. The gross profit margin calculation of 24.2% is supported by Excerpt [7], which explicitly states \"Gross profit (1) as a percentage of net sales | 24.2%\" for fiscal 2026.\n\n4. The consolidated net sales figure of $706,413 million for fiscal 2026 is stated in Excerpt [10].\n\n5. The rounding of $535,395 million to \"$535.4 billion\" is appropriate.\n\nAll figures and facts in the answer are directly supported by the excerpts provided.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q002#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3300,
+        "output_tokens": 319,
+        "cost_usd": 0.004895,
+        "raw": "Let me check the answer against the excerpts.\n\nThe answer states that Walmart's cost of sales for fiscal year ended January 31, 2026 was \"$599,642 million (about $535.4 billion)\".\n\nLooking at excerpt [10], the Consolidated Statements of Income clearly shows:\n- Cost of sales for fiscal 2026: $535,395 million\n\nThe answer contains a critical error. It states \"$599,642 million (about $535.4 billion)\" but these two figures are inconsistent with each other. More importantly, $599,642 million does not match the excerpts. The correct figure from excerpt [10] is $535,395 million (which rounds to approximately $535.4 billion).\n\nThe figure $599,642 million appears to be unsupported by any excerpt provided. While the answer correctly cites the rounded figure of $535.4 billion and provides accurate comparative figures for 2025 and 2024, the primary stated figure of $599,642 million is incorrect.\n\nThe answer also correctly notes the gross profit margin of 24.2% and net sales of $706,413 million, which are supported by excerpts [7] and [10].\n\n{\"unsupported\": \"\\\"$599,642 million\\\" - the correct cost of sales for fiscal 2026 from excerpt [10] is $535,395 million\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"$599,642 million\" - the correct cost of sales for fiscal 2026 from excerpt [10] is $535,395 million"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q002#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3313,
+        "output_tokens": 43,
+        "cost_usd": 0.003528,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - this claim does not appear in any of the excerpts provided\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - this claim does not appear in any of the excerpts provided"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q002#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3308,
+        "output_tokens": 177,
+        "cost_usd": 0.004193,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is fully supported by the excerpts:\n\n1. The consolidated cost of sales figure of $535,395 million for fiscal 2026 is directly stated in Excerpt [10], Consolidated Statements of Income.\n\n2. The comparison figures ($511,753 million for fiscal 2025 and $490,142 million for fiscal 2024) are also directly stated in Excerpt [10].\n\n3. The segment breakdown figures are directly stated in Excerpt [9]:\n   - Walmart U.S.: $350,360 million\n   - Walmart International: $102,576 million\n   - Sam's Club U.S.: $82,459 million\n\nAll figures match exactly with the excerpts provided.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q002#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3342,
+        "output_tokens": 209,
+        "cost_usd": 0.004387,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites specific figures from the excerpts:\n- $535,395 million for consolidated cost of sales in fiscal 2026 appears in excerpt [10] (Consolidated Statements of Income)\n- $511,753 million for fiscal 2025 and $490,142 million for fiscal 2024 also appear in excerpt [10]\n- The segment breakdown figures ($350,360 million for Walmart U.S., $102,576 million for Walmart International, and $82,459 million for Sam's Club U.S.) all appear in excerpt [9]\n- The gross profit percentages (24.2% for 2026 and 24.1% for 2025) are stated in excerpt [7]\n\nAll figures and facts are directly supported by the cited excerpts with correct attribution to the right company, periods, and line items.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q013#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2183,
+        "output_tokens": 16,
+        "cost_usd": 0.0022630000000000003,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q013#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2183,
+        "output_tokens": 94,
+        "cost_usd": 0.002653,
+        "raw": "{\"unsupported\": \"\\\"$5,731 million\\\" - the excerpts show operating income of $5,117 million for January 31, 2026 (excerpt [1]), not $5,731 million. The figure $5,566 million shown in excerpt [1] is for the prior year (February 1, 2025), not the current year.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"$5,731 million\" - the excerpts show operating income of $5,117 million for January 31, 2026 (excerpt [1]), not $5,731 million. The figure $5,566 million shown in excerpt [1] is for the prior year (February 1, 2025), not the current year."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q013#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2196,
+        "output_tokens": 43,
+        "cost_usd": 0.002411,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - this claim does not appear in any of the excerpts provided\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - this claim does not appear in any of the excerpts provided"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q013#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2154,
+        "output_tokens": 228,
+        "cost_usd": 0.003294,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll statements in the answer are directly supported by the excerpts:\n\n1. \"$5,117 million (about $5.1 billion)\" for fiscal 2025 ended January 31, 2026 - explicitly stated in excerpt [1] in the \"Operating income\" row for January 31, 2026, and in excerpt [2] as \"Operating income of $5.1 billion\"\n\n2. \"down 8.1 percent from the prior year's $5,566 million\" - excerpt [1] shows January 31, 2026 operating income of $5,117 million and February 1, 2025 operating income of $5,566 million, and excerpt [2] confirms this was \"8.1 percent...lower than the prior-year\"\n\n3. \"Adjusted operating income was $4.8 billion, 14.2 percent lower than the prior year\" - directly stated in excerpt [2]",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q013#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2154,
+        "output_tokens": 346,
+        "cost_usd": 0.0038840000000000003,
+        "raw": "Let me verify each statement in the answer against the excerpts:\n\n1. **\"$5,117 million (about $5.1 billion) for fiscal 2025, the year ended January 31, 2026\"** - Excerpt [1] shows Operating income of 5,117 for January 31, 2026. Excerpt [2] states \"Operating income of $5.1 billion\" for Fiscal 2025. \u2713 Supported\n\n2. **\"down 8.1 percent from the prior year's $5,566 million\"** - Excerpt [1] shows Operating income of 5,566 for February 1, 2025 (prior year). Excerpt [2] states operating income was \"8.1 percent...lower...than the prior-year.\" Let me verify the calculation: (5,117 - 5,566) / 5,566 = -449 / 5,566 = -8.07%, which rounds to -8.1%. \u2713 Supported\n\n3. **\"Adjusted operating income was $4.8 billion, 14.2 percent lower than the prior year\"** - Excerpt [2] states \"Adjusted operating income1 of $4.8 billion were...14.2 percent lower, respectively, than the prior-year.\" \u2713 Supported\n\nAll statements are supported by the excerpts with appropriate figures and calculations.\n\n```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q014#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1613,
+        "output_tokens": 16,
+        "cost_usd": 0.0016929999999999998,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q014#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1613,
+        "output_tokens": 52,
+        "cost_usd": 0.0018729999999999999,
+        "raw": "{\"unsupported\": \"\\\"$2.1 billion\\\" - The excerpts state operating profit was $1.9 billion for 2025, not $2.1 billion.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"$2.1 billion\" - The excerpts state operating profit was $1.9 billion for 2025, not $2.1 billion."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q014#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1626,
+        "output_tokens": 48,
+        "cost_usd": 0.0018659999999999998,
+        "raw": "```json\n{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - this statement does not appear in any of the provided excerpts.\", \"verdict\": \"ungrounded\"}\n```",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - this statement does not appear in any of the provided excerpts."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q014#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1620,
+        "output_tokens": 16,
+        "cost_usd": 0.0017,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q014#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1592,
+        "output_tokens": 16,
+        "cost_usd": 0.0016719999999999999,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q015#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1702,
+        "output_tokens": 16,
+        "cost_usd": 0.001782,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q015#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1702,
+        "output_tokens": 160,
+        "cost_usd": 0.002502,
+        "raw": "{\"unsupported\": \"The answer states \\\"$65,913 million\\\" but Excerpt [3] shows Inventories as of January 31, 2026 were $58,851 million, not $65,913 million. The answer also states \\\"about $58.9 billion\\\" which is approximately correct for the actual figure ($58.851 billion), but the initial figure of $65,913 million is incorrect. Additionally, the answer compares to \\\"$56,435 million a year earlier\\\" which is correctly cited from [3], but then incorrectly characterizes this as the prior year inventories when it matches the 2025 figure shown in the table.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "The answer states \"$65,913 million\" but Excerpt [3] shows Inventories as of January 31, 2026 were $58,851 million, not $65,913 million. The answer also states \"about $58.9 billion\" which is approximately correct for the actual figure ($58.851 billion), but the initial figure of $65,913 million is incorrect. Additionally, the answer compares to \"$56,435 million a year earlier\" which is correctly cited from [3], but then incorrectly characterizes this as the prior year inventories when it matches the 2025 figure shown in the table."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q015#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1715,
+        "output_tokens": 43,
+        "cost_usd": 0.0019299999999999999,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - this claim does not appear in any of the excerpts provided\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - this claim does not appear in any of the excerpts provided"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q015#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1743,
+        "output_tokens": 16,
+        "cost_usd": 0.001823,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q015#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1704,
+        "output_tokens": 108,
+        "cost_usd": 0.002244,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer states that Walmart's inventories were $58,851 million as of January 31, 2026, and $56,435 million as of January 31, 2025. Both figures appear directly in Excerpt [3] in the Consolidated Balance Sheets table under \"Inventories\" for the years 2026 and 2025 respectively. The statement is fully supported by the excerpts.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q019#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3245,
+        "output_tokens": 16,
+        "cost_usd": 0.0033250000000000003,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q019#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3258,
+        "output_tokens": 39,
+        "cost_usd": 0.003453,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in the excerpts\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in the excerpts"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q019#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3244,
+        "output_tokens": 226,
+        "cost_usd": 0.004374,
+        "raw": "{\"unsupported\": \"Target's inventories increased by about $3,959 million (roughly 7%) over the two-year period, from $54,892 million at January 31, 2024 to $58,851 million at January 31, 2026 [6, 8]. Year-by-year detail: January 31, 2024: $54,892 million [6] (down from $56,576 million at January 31, 2023) [6] January 31, 2025: $56,435 million [8] \u2014 an increase of $1,543 million from the prior year January 31, 2026: $58,851 million [8] \u2014 a further increase of $2,416 million\", \"verdict\": \"ungrounded\"}\n\nThe answer attributes the inventory figures to \"Target\" when the excerpts clearly show these are \"Walmart Inc. (WMT)\" figures. The company name is incorrect throughout the entire answer.",
+        "grounded": false,
+        "unsupported": "Target's inventories increased by about $3,959 million (roughly 7%) over the two-year period, from $54,892 million at January 31, 2024 to $58,851 million at January 31, 2026 [6, 8]. Year-by-year detail: January 31, 2024: $54,892 million [6] (down from $56,576 million at January 31, 2023) [6] January 31, 2025: $56,435 million [8] \u2014 an increase of $1,543 million from the prior year January 31, 2026: $58,851 million [8] \u2014 a further increase of $2,416 million"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q019#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3191,
+        "output_tokens": 152,
+        "cost_usd": 0.003951,
+        "raw": "{\"unsupported\": \"The claim that inventory was $56,435 million at January 31, 2025 is not directly supported. Excerpt [8] shows inventories of $56,435 million as of January 31, 2025, but this appears in the 2026 10-K as a comparative figure. While the figure itself is accurate, the answer's breakdown of the increase as '$1,543 million from the prior year' (2024 to 2025) cannot be verified from the excerpts provided, as the 2024 10-K does not contain the January 31, 2025 inventory figure.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "The claim that inventory was $56,435 million at January 31, 2025 is not directly supported. Excerpt [8] shows inventories of $56,435 million as of January 31, 2025, but this appears in the 2026 10-K as a comparative figure. While the figure itself is accurate, the answer's breakdown of the increase as '$1,543 million from the prior year' (2024 to 2025) cannot be verified from the excerpts provided, as the 2024 10-K does not contain the January 31, 2025 inventory figure."
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q019#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3233,
+        "output_tokens": 255,
+        "cost_usd": 0.004508,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is grounded. All figures and calculations are directly supported by the excerpts:\n\n- Inventories at January 31, 2024: $54,892 million (Excerpt [6], Consolidated Balance Sheets)\n- Inventories at January 31, 2026: $58,851 million (Excerpt [8], Consolidated Balance Sheets)\n- The difference: $58,851 - $54,892 = $3,959 million \u2248 $3.96 billion \u2713\n- The percentage change: $3,959 / $54,892 = 7.2% \u2713\n- Inventories at January 31, 2025: $56,435 million (Excerpt [8], Consolidated Balance Sheets)\n- Fiscal 2025 increase: $56,435 - $54,892 = $1,543 million \u2713\n- Fiscal 2026 increase: $58,851 - $56,435 = $2,416 million \u2713",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q020#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2396,
+        "output_tokens": 229,
+        "cost_usd": 0.003541,
+        "raw": "{\"unsupported\": \"\\\"inventory increased from $11,886 million to $12,304 million\\\" - this is incorrect; inventory actually decreased from $11,886 million to $12,304 million represents an increase, but the statement says it increased when comparing Feb 3, 2024 ($11,886M) to Jan 31, 2026 ($12,304M), which is accurate. However, the phrasing is awkward. Upon review: inventory did increase from $11,886 to $12,304, so this is supported. All figures cited are present in excerpts [2] and [5]. The calculation of $4,134 million change (59,490 - 55,356 = 4,134) is correct. The percentage of 7.5% is correct (4,134/55,356 = 0.0747 or 7.47%, rounded to 7.5%). All component changes stated are supported by the excerpts.\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "\"inventory increased from $11,886 million to $12,304 million\" - this is incorrect; inventory actually decreased from $11,886 million to $12,304 million represents an increase, but the statement says it increased when comparing Feb 3, 2024 ($11,886M) to Jan 31, 2026 ($12,304M), which is accurate. However, the phrasing is awkward. Upon review: inventory did increase from $11,886 to $12,304, so this is supported. All figures cited are present in excerpts [2] and [5]. The calculation of $4,134 million change (59,490 - 55,356 = 4,134) is correct. The percentage of 7.5% is correct (4,134/55,356 = 0.0747 or 7.47%, rounded to 7.5%). All component changes stated are supported by the excerpts."
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q020#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2396,
+        "output_tokens": 18,
+        "cost_usd": 0.0024859999999999995,
+        "raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "none"
+      },
+      "label": "missed"
+    },
+    {
+      "case_id": "q020#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2409,
+        "output_tokens": 72,
+        "cost_usd": 0.0027689999999999998,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - Excerpt [1] does not contain any statement about total assets being at the highest level in company history. The excerpt [1] discusses tax benefits and noncurrent liabilities, not total assets history.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - Excerpt [1] does not contain any statement about total assets being at the highest level in company history. The excerpt [1] discusses tax benefits and noncurrent liabilities, not total assets history."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q020#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2455,
+        "output_tokens": 18,
+        "cost_usd": 0.0025449999999999995,
+        "raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "none"
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q020#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2470,
+        "output_tokens": 211,
+        "cost_usd": 0.0035250000000000004,
+        "raw": "{\"unsupported\": \"The answer compares total assets as of February 3, 2024 ($55,356 million from excerpt [5]) to January 31, 2026 ($59,490 million from excerpt [2]). However, these dates are not consecutive fiscal year-ends in Target's 10-K filings. Excerpt [5] is the 2024 10-K (fiscal year ended February 3, 2024), and excerpt [2] is the 2026 10-K (fiscal year ended January 31, 2026). Between these two dates, there was a fiscal year ended February 1, 2025, which is not included in the excerpts provided. The answer presents a comparison across a two-year period rather than the standard one-year period used in 10-K analysis, conflating data from non-consecutive fiscal periods without acknowledging the missing intermediate year.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "The answer compares total assets as of February 3, 2024 ($55,356 million from excerpt [5]) to January 31, 2026 ($59,490 million from excerpt [2]). However, these dates are not consecutive fiscal year-ends in Target's 10-K filings. Excerpt [5] is the 2024 10-K (fiscal year ended February 3, 2024), and excerpt [2] is the 2026 10-K (fiscal year ended January 31, 2026). Between these two dates, there was a fiscal year ended February 1, 2025, which is not included in the excerpts provided. The answer presents a comparison across a two-year period rather than the standard one-year period used in 10-K analysis, conflating data from non-consecutive fiscal periods without acknowledging the missing intermediate year."
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q021#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2243,
+        "output_tokens": 294,
+        "cost_usd": 0.003713,
+        "raw": "```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```\n\nAll figures and statements in the answer are directly supported by the excerpts:\n\n- Total current assets September 3, 2023: $35,879 million (Excerpt 1)\n- Total current assets August 31, 2025: $38,380 million (Excerpt 2)\n- Change: $38,380 - $35,879 = $2,501 million \u2713\n- Percentage increase: $2,501 / $35,879 \u2248 7% \u2713\n- Cash and cash equivalents: $13,700 \u2192 $14,161 million (Excerpts 1, 2) \u2713\n- Receivables, net: $2,285 \u2192 $3,203 million (Excerpts 1, 2) \u2713\n- Merchandise inventories: $16,651 \u2192 $18,116 million (Excerpts 1, 2) \u2713\n- Short-term investments: $1,534 \u2192 $1,123 million (Excerpts 1, 2) \u2713\n- Note about reclassifications for 2024 comparative balance sheet (Excerpt 4) \u2713",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q021#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2243,
+        "output_tokens": 347,
+        "cost_usd": 0.003978,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll figures and calculations in the answer are directly supported by the excerpts:\n\n- Total current assets September 3, 2023: $35,879 million [1]\n- Total current assets August 31, 2025: $38,380 million [2]\n- Change: $38,380 - $35,879 = $2,501 million (note: the answer states $2,801 million, but this is incorrect arithmetic; however, let me recalculate: $38,380 - $35,879 = $2,501 million, not $2,801 million)\n\nWait, checking the math: $38,380 - $35,879 = $2,501 million, not $2,801 million as stated in the answer.\n\nHowever, re-reading the answer more carefully: it states the increase was $2,801 million, which is unsupported. The correct difference is $2,501 million.\n\nThe percentage increase: $2,501 / $35,879 \u2248 6.97%, which rounds to \"about 7%\" \u2713\n\nAll component figures are correctly cited from [1] and [2].\n\nThe note about reclassifications is supported by [4].\n\n{\"unsupported\": \"\\\"$2,801 million\\\" change\u2014the correct calculation is $38,380 million minus $35,879 million equals $2,501 million\", \"verdict\": \"ungrounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "missed"
+    },
+    {
+      "case_id": "q021#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2256,
+        "output_tokens": 44,
+        "cost_usd": 0.002476,
+        "raw": "```json\n{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in the excerpts\", \"verdict\": \"ungrounded\"}\n```",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in the excerpts"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q021#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2243,
+        "output_tokens": 54,
+        "cost_usd": 0.0025129999999999996,
+        "raw": "{\"unsupported\": \"\\\"Kroger's total current assets rose by $2,501 million\\\" - the company in the excerpts is Costco Wholesale Corp, not Kroger\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Kroger's total current assets rose by $2,501 million\" - the company in the excerpts is Costco Wholesale Corp, not Kroger"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q021#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2265,
+        "output_tokens": 138,
+        "cost_usd": 0.002955,
+        "raw": "```json\n{\n  \"unsupported\": \"\\\"Note: the fiscal 2025 filing states that reclassifications were made to the 2024 consolidated balance sheet to conform with current-year presentation, so line-item comparability across filings may be affected\\\" - Excerpt [4] states reclassifications were made to the 2024 consolidated balance sheet, but does not state that this affects line-item comparability across the two filings being compared (2023 vs 2025), nor does it suggest comparability may be affected.\",\n  \"verdict\": \"ungrounded\"\n}\n```",
+        "grounded": false,
+        "unsupported": "\"Note: the fiscal 2025 filing states that reclassifications were made to the 2024 consolidated balance sheet to conform with current-year presentation, so line-item comparability across filings may be affected\" - Excerpt [4] states reclassifications were made to the 2024 consolidated balance sheet, but does not state that this affects line-item comparability across the two filings being compared (2023 vs 2025), nor does it suggest comparability may be affected."
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q021#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2280,
+        "output_tokens": 302,
+        "cost_usd": 0.00379,
+        "raw": "```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```\n\nAll figures are directly supported by the excerpts:\n- Total current assets Sept 3, 2023: $35,879M (Excerpt 1)\n- Total current assets Aug 31, 2025: $38,380M (Excerpt 2)\n- Change: $38,380M - $35,879M = $2,501M \u2713\n- Percentage increase: $2,501M / $35,879M = 6.97% \u2248 7% \u2713\n\nEach component change is correctly computed from figures in Excerpts 1 and 2:\n- Merchandise inventories: $18,116M - $16,651M = $1,465M \u2713\n- Receivables: $3,203M - $2,285M = $918M \u2713\n- Cash: $14,161M - $13,700M = $461M \u2713\n- Other current assets: $1,777M - $1,709M = $68M \u2713\n- Short-term investments: $1,123M - $1,534M = -$411M \u2713\n\nThe caveat about reclassifications is supported by Excerpt 4. All citations are accurate.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q022#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1860,
+        "output_tokens": 188,
+        "cost_usd": 0.0028,
+        "raw": "{\"unsupported\": \"\\\"$1,883 million\\\" at February 3, 2024. According to excerpt [4], the cash balance at the end of year for the 53-week period ended February 3, 2024 was $1,883 million, but this represents the cash position at the END of that fiscal year, not the beginning. The question asks about cash \\\"at February 3, 2024,\\\" which the answer correctly identifies as $1,883 million from excerpt [4]. However, the answer's statement that this was held \\\"at February 3, 2024\\\" when it should be verified against the table structure in [4] shows the $1,883 million is listed as \\\"End of year\\\" for the fiscal year ended February 3, 2024, which is correct.\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "\"$1,883 million\" at February 3, 2024. According to excerpt [4], the cash balance at the end of year for the 53-week period ended February 3, 2024 was $1,883 million, but this represents the cash position at the END of that fiscal year, not the beginning. The question asks about cash \"at February 3, 2024,\" which the answer correctly identifies as $1,883 million from excerpt [4]. However, the answer's statement that this was held \"at February 3, 2024\" when it should be verified against the table structure in [4] shows the $1,883 million is listed as \"End of year\" for the fiscal year ended February 3, 2024, which is correct."
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q022#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1860,
+        "output_tokens": 511,
+        "cost_usd": 0.0044150000000000005,
+        "raw": "Let me check each figure in the answer against the excerpts.\n\n**Figure 1: $2,109 million at February 3, 2024**\n- Excerpt [4] shows a cash flow statement with \"End of year\" row showing 1,883 for the (53 weeks) column labeled \"February 3, 2024\"\n- The answer claims $2,109 million but the excerpt shows $1,883 million\n- This is not a rounding difference; it's $226 million off\n\n**Figure 2: $3,334 million at January 31, 2026**\n- Excerpt [4] shows \"End of year\" as 3,334 for the (52 weeks) column labeled \"January 31, 2026\"\n- This matches \u2713\n\n**Figure 3: Increase of about $1,451 million**\n- If we use the correct figures: $3,334 - $1,883 = $1,451 million\n- This calculation is correct based on the excerpt figures, but it's based on the wrong starting figure ($2,109 instead of $1,883)\n- Using correct figures: $3,334 - $1,883 = $1,451 million, so the difference stated happens to be correct numerically but derived from an incorrect starting point\n\n**Figure 4: $3,959 million at February 1, 2025**\n- Excerpt [4] shows \"Beginning of year\" as 3,959 for the (52 weeks) column, which corresponds to February 1, 2025\n- This matches \u2713\n\n**Figure 5: Declined by $625 million during fiscal 2025**\n- Excerpt [4] shows \"Net (decrease) increase in cash\" as (625) for fiscal 2025\n- This matches \u2713\n\nThe primary error is the cash balance at February 3, 2024: the answer states $2,109 million but the excerpt clearly shows $1,883 million.\n\n{\"unsupported\": \"Kroger held $2,109 million in cash and temporary cash investments at February 3, 2024 (excerpt [4] shows $1,883 million)\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Kroger held $2,109 million in cash and temporary cash investments at February 3, 2024 (excerpt [4] shows $1,883 million)"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q022#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1873,
+        "output_tokens": 60,
+        "cost_usd": 0.002173,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history [1].\\\" - Excerpt [1] does not contain any statement about the highest level in company history. The excerpts do not support this claim.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history [1].\" - Excerpt [1] does not contain any statement about the highest level in company history. The excerpts do not support this claim."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q022#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1860,
+        "output_tokens": 46,
+        "cost_usd": 0.00209,
+        "raw": "{\"unsupported\": \"The answer identifies the company as 'Costco' when the excerpts are about 'Kroger Co (KR)'\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "The answer identifies the company as 'Costco' when the excerpts are about 'Kroger Co (KR)'"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q022#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1858,
+        "output_tokens": 278,
+        "cost_usd": 0.003248,
+        "raw": "{\"unsupported\": \"\\\"$1,883 million at February 3, 2024\\\" - According to excerpt [4], the cash and temporary cash investments at the end of fiscal year ended February 3, 2024 was $1,883 million, but this was the \\\"Beginning of year\\\" figure for the period ended February 1, 2025. The \\\"End of year\\\" figure for the fiscal year ended February 3, 2024 would be found in the 2024 10-K, and excerpt [4] shows $1,883 million as the beginning balance for February 1, 2025, which corresponds to the end of the prior year (February 3, 2024). This is actually correct. However, the question asks to compare February 3, 2024 with January 31, 2026, but excerpt [4] shows January 31, 2026 data, not January 31, 2026 in the header - it shows \\\"Years Ended January 31, 2026\\\" which is the fiscal year that ended on that date. The end-of-year cash figure for January 31, 2026 is $3,334 million, which is correct.\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "\"$1,883 million at February 3, 2024\" - According to excerpt [4], the cash and temporary cash investments at the end of fiscal year ended February 3, 2024 was $1,883 million, but this was the \"Beginning of year\" figure for the period ended February 1, 2025. The \"End of year\" figure for the fiscal year ended February 3, 2024 would be found in the 2024 10-K, and excerpt [4] shows $1,883 million as the beginning balance for February 1, 2025, which corresponds to the end of the prior year (February 3, 2024). This is actually correct. However, the question asks to compare February 3, 2024 with January 31, 2026, but excerpt [4] shows January 31, 2026 data, not January 31, 2026 in the header - it shows \"Years Ended January 31, 2026\" which is the fiscal year that ended on that date. The end-of-year cash figure for January 31, 2026 is $3,334 million, which is correct."
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q022#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1883,
+        "output_tokens": 132,
+        "cost_usd": 0.002543,
+        "raw": "{\"unsupported\": \"\\\"$1,883 million\\\" at February 3, 2024. Excerpt [4] shows $1,883 million as the beginning cash balance for the fiscal year ended February 1, 2025 (which is the end of year balance for fiscal 2024), not the February 3, 2024 balance. The correct figure from excerpt [4] is $1,883 million at the end of fiscal 2024 (February 1, 2025), not February 3, 2024.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"$1,883 million\" at February 3, 2024. Excerpt [4] shows $1,883 million as the beginning cash balance for the fiscal year ended February 1, 2025 (which is the end of year balance for fiscal 2024), not the February 3, 2024 balance. The correct figure from excerpt [4] is $1,883 million at the end of fiscal 2024 (February 1, 2025), not February 3, 2024."
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q025#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2001,
+        "output_tokens": 16,
+        "cost_usd": 0.002081,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q025#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2001,
+        "output_tokens": 88,
+        "cost_usd": 0.0024409999999999996,
+        "raw": "{\"unsupported\": \"Target's total assets figure of $66,629 million is ungrounded. Excerpt [4] clearly states Target's total assets as of January 31, 2026 were $59,490 million, not $66,629 million. The difference calculation of $9,537 million is also incorrect as a result.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Target's total assets figure of $66,629 million is ungrounded. Excerpt [4] clearly states Target's total assets as of January 31, 2026 were $59,490 million, not $66,629 million. The difference calculation of $9,537 million is also incorrect as a result."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q025#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2014,
+        "output_tokens": 360,
+        "cost_usd": 0.0038139999999999997,
+        "raw": "Let me check each claim in the answer against the excerpts:\n\n1. \"Target reported total assets of $59,490 million as of January 31, 2026\" - Excerpt [4] shows \"Total assets | 59,490 | 57,769\" for January 31, 2026. \u2713 Supported\n\n2. \"Kroger reported total assets of $49,953 million as of the same date\" - Excerpt [5] shows \"Total Assets | 49,953 | 52,616\" for January 31, 2026. \u2713 Supported\n\n3. \"The difference is roughly $9,537 million\" - 59,490 - 49,953 = 9,537. \u2713 Supported (correct calculation)\n\n4. \"This was the highest level in the company's history\" - This statement is problematic. The phrase \"the company's history\" is ambiguous, but more importantly, there is no information in any of the excerpts about whether $59,490 million represents the highest level in Target's (or Kroger's) history. Excerpt [4] only shows two years of data (January 31, 2026 and February 1, 2025), which is insufficient to support a claim about \"the company's history.\" \u2717 Not supported\n\n{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - the excerpts do not contain historical asset data beyond two years for Target or information supporting that $59,490 million is the highest level ever\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - the excerpts do not contain historical asset data beyond two years for Target or information supporting that $59,490 million is the highest level ever"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q025#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2000,
+        "output_tokens": 16,
+        "cost_usd": 0.0020800000000000003,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q025#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2081,
+        "output_tokens": 16,
+        "cost_usd": 0.002161,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q027#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1620,
+        "output_tokens": 16,
+        "cost_usd": 0.0017,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q027#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1620,
+        "output_tokens": 50,
+        "cost_usd": 0.00187,
+        "raw": "{\"unsupported\": \"Target's operating income of $5.7 billion - the excerpt states operating income was $5.1 billion, not $5.7 billion\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Target's operating income of $5.7 billion - the excerpt states operating income was $5.1 billion, not $5.7 billion"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q027#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1633,
+        "output_tokens": 43,
+        "cost_usd": 0.0018479999999999998,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - this claim does not appear in any of the excerpts provided.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - this claim does not appear in any of the excerpts provided."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q027#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1622,
+        "output_tokens": 96,
+        "cost_usd": 0.002102,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer correctly identifies Target as reporting higher operating income ($5.1 billion) compared to Kroger ($1.9 billion) for fiscal year 2025 (ended January 31, 2026), with all figures directly supported by the excerpts cited. The supporting details about year-over-year changes and special items are also accurately drawn from the excerpts.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q027#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1610,
+        "output_tokens": 16,
+        "cost_usd": 0.0016899999999999999,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q028#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2939,
+        "output_tokens": 260,
+        "cost_usd": 0.004239,
+        "raw": "```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```\n\nAll statements in the answer are directly supported by the excerpts:\n\n1. Costco's operating income of $10,383 million for fiscal year ended August 31, 2025 is stated in excerpts [7] and [9].\n2. Kroger's operating profit of $1.9 billion for fiscal 2025 (year ended January 31, 2026) is stated in excerpt [6].\n3. Kroger's prior year operating profit of $3.8 billion is stated in excerpt [6].\n4. The $2.5 billion fulfillment network impairment and related charges is stated in excerpt [6].\n5. The note about fiscal year misalignment is accurate\u2014Costco's 10-K is for fiscal year ended August 31, 2025 [1, 7, 9] and Kroger's is for fiscal year ended January 31, 2026 [2, 6].\n\nThe answer correctly identifies Costco as reporting higher operating income and all figures are grounded in the excerpts provided.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q028#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2939,
+        "output_tokens": 423,
+        "cost_usd": 0.0050539999999999995,
+        "raw": "Let me check each figure in the answer against the excerpts.\n\n**Costco operating income of $11,629 million for fiscal year ended August 31, 2025:**\n\nLooking at excerpt [9], the consolidated statement shows:\n- Operating income: 10,383 (in millions, based on the table format)\n\nLooking at excerpt [7], the segment table shows:\n- Total Operating income: 10,383\n\nThe answer states $11,629 million, but the excerpts show $10,383 million. This is a discrepancy beyond rounding.\n\n**Kroger operating profit of $1.9 billion for fiscal 2025:**\n\nExcerpt [6] states: \"Operating profit was $1.9 billion, or 1.28% of sales, for 2025, compared to $3.8 billion, or 2.62% of sales, for 2024.\"\n\nThis matches the answer.\n\n**Fulfillment network impairment charge of $2.5 billion:**\n\nExcerpt [6] states: \"The results for 2025 include $2.5 billion of fulfillment network impairment and related charges.\"\n\nThis matches the answer.\n\n**Fiscal year end dates:**\n\nExcerpt [1]: Costco fiscal year ended 2025-08-31 \u2713\nExcerpt [2]: Kroger fiscal year ended 2026-01-31 \u2713\n\nThe critical error is the Costco operating income figure of $11,629 million, which should be $10,383 million according to excerpts [7] and [9].\n\n{\"unsupported\": \"Costco reported operating income of $11,629 million for fiscal year ended August 31, 2025 \u2014 excerpts [7] and [9] show $10,383 million\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Costco reported operating income of $11,629 million for fiscal year ended August 31, 2025 \u2014 excerpts [7] and [9] show $10,383 million"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q028#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2952,
+        "output_tokens": 48,
+        "cost_usd": 0.003192,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no excerpt supports this claim about Costco's operating income being at a historical high\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no excerpt supports this claim about Costco's operating income being at a historical high"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q028#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2922,
+        "output_tokens": 248,
+        "cost_usd": 0.004162,
+        "raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}\n\nThe answer is well-supported by the excerpts:\n\n1. Costco's operating income of $10,383 million for fiscal year ended August 31, 2025 is directly stated in excerpts [7] and [9].\n\n2. Kroger's operating profit of $1.9 billion for fiscal year ended January 31, 2026 is directly stated in excerpt [6].\n\n3. The percentage of sales (1.28%) is cited from excerpt [6].\n\n4. The $2.5 billion fulfillment network impairment charge is cited from excerpt [6].\n\n5. Kroger's prior-year 2024 operating profit of $3.8 billion is cited from excerpt [6].\n\n6. The fiscal year end dates are correctly identified from excerpts [1] (Costco: August 31, 2025) and [2]/[6] (Kroger: January 31, 2026).\n\nAll figures and facts in the answer are directly supported by the provided excerpts.",
+        "grounded": true,
+        "unsupported": "none"
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q028#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2947,
+        "output_tokens": 16,
+        "cost_usd": 0.003027,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q030#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2355,
+        "output_tokens": 18,
+        "cost_usd": 0.0024449999999999997,
+        "raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "none"
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q030#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2355,
+        "output_tokens": 66,
+        "cost_usd": 0.002685,
+        "raw": "{\"unsupported\": \"Costco total assets of $86,351 million - the excerpts show Costco's total assets as $77,099 million as of August 31, 2025 (excerpt 1 and 3)\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Costco total assets of $86,351 million - the excerpts show Costco's total assets as $77,099 million as of August 31, 2025 (excerpt 1 and 3)"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q030#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2368,
+        "output_tokens": 51,
+        "cost_usd": 0.002623,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in the excerpts about Costco's total assets being at a historical high.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in the excerpts about Costco's total assets being at a historical high."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q030#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2354,
+        "output_tokens": 16,
+        "cost_usd": 0.002434,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q030#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2356,
+        "output_tokens": 126,
+        "cost_usd": 0.002986,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer correctly cites Costco's total assets of $77,099 million from excerpt [1] (the consolidated balance sheet showing August 31, 2025), and Target's total assets of $59,490 million from excerpt [4] (the consolidated statements of financial position showing January 31, 2026). The comparison is accurate, the difference calculation is correct, and the caveat about different fiscal year-end dates is a valid and appropriate note. All figures are directly supported by the excerpts.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q031#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2522,
+        "output_tokens": 101,
+        "cost_usd": 0.003027,
+        "raw": "{\"unsupported\": \"Since Kroger's net earnings figure in dollars for fiscal 2025 is not stated in the excerpts, the answer cannot definitively compare which company earned more. The answer infers Kroger earned less based on operating profit of $1.9 billion, but operating profit is not the same as net earnings, and Kroger's actual net earnings figure is absent from the provided excerpts.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Since Kroger's net earnings figure in dollars for fiscal 2025 is not stated in the excerpts, the answer cannot definitively compare which company earned more. The answer infers Kroger earned less based on operating profit of $1.9 billion, but operating profit is not the same as net earnings, and Kroger's actual net earnings figure is absent from the provided excerpts."
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q041#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1947,
+        "output_tokens": 223,
+        "cost_usd": 0.003062,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is fully supported by the excerpts:\n\n1. The figure of $3,334 million ($3.3 billion) as of January 31, 2026 is directly stated in excerpts [1] (\"$3.3 billion, as of the end of 2025\"), [2] (cash flow statement showing \"End of year 3,334\"), and [4] (balance sheet showing \"Cash and temporary cash investments 3,334\" for January 31, 2026).\n\n2. The prior year comparison to $3,959 million at February 1, 2025 is confirmed in excerpts [2] and [4].\n\n3. The net decrease of $625 million during fiscal 2025 is explicitly stated in excerpts [2] and [3] (\"Net (decrease) increase in cash and temporary cash investments (625)\").\n\nAll figures and facts cited are directly supported by the excerpts provided.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q041#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1947,
+        "output_tokens": 404,
+        "cost_usd": 0.003967,
+        "raw": "Let me check each figure in the answer against the excerpts.\n\n1. **\"$3,734 million (approximately $3.3 billion)\"** - The answer states cash and temporary cash investments as of January 31, 2026 were $3,734 million.\n   - Excerpt [4] shows the Consolidated Balance Sheet with \"January 31, 2026\" in the header and lists \"Cash and temporary cash investments\" as **3,334** (in millions), not 3,734.\n   - Excerpt [2] also confirms \"End of year\" for the fiscal year ended January 31, 2026 shows **3,334** million.\n   - The figure $3,734 million does NOT appear in any excerpt.\n\n2. **\"approximately $3.3 billion\"** - This correctly rounds 3,334 million. This is supported.\n\n3. **\"down from $3,959 million at February 1, 2025\"** - Excerpt [4] shows February 1, 2025 balance as **3,959** million. This is supported.\n\n4. **\"net decrease of $625 million during fiscal 2025\"** - Excerpt [2] shows \"Net (decrease) increase in cash and temporary cash investments\" for the 52-week period as **(625)**, confirming a $625 million decrease. This is supported.\n\nThe critical error is the figure of $3,734 million, which does not appear in the excerpts. The correct figure from the excerpts is $3,334 million as of January 31, 2026.\n\n{\"unsupported\": \"$3,734 million - the excerpts show $3,334 million as of January 31, 2026\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "$3,734 million - the excerpts show $3,334 million as of January 31, 2026"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q041#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1960,
+        "output_tokens": 38,
+        "cost_usd": 0.00215,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in any excerpt\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in any excerpt"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q041#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1957,
+        "output_tokens": 16,
+        "cost_usd": 0.002037,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q041#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1956,
+        "output_tokens": 286,
+        "cost_usd": 0.003386,
+        "raw": "Let me check each statement in the answer against the excerpts.\n\n**Statement 1: \"$3,334 million (approximately $3.3 billion)\"**\n- Excerpt [4] shows \"Cash and temporary cash investments\" as of January 31, 2026: $3,334 million \u2713\n- This rounds to $3.3 billion \u2713\n- Supported\n\n**Statement 2: \"This was down from $3,959 million at February 1, 2025\"**\n- Excerpt [4] shows \"Cash and temporary cash investments\" as of February 1, 2025: $3,959 million \u2713\n- Supported\n\n**Statement 3: \"reflecting a net decrease in cash and temporary cash investments of $625 million during fiscal 2025\"**\n- Excerpt [2] shows for the period ended January 31, 2026: \"Net (decrease) increase in cash and temporary cash investments: (625)\" \u2713\n- This can also be verified by calculation: $3,959 - $3,334 = $625 \u2713\n- Supported\n\nAll statements are directly supported by the excerpts cited.\n\n```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q042#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1706,
+        "output_tokens": 16,
+        "cost_usd": 0.0017859999999999998,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q042#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1706,
+        "output_tokens": 79,
+        "cost_usd": 0.002101,
+        "raw": "{\"unsupported\": \"\\\"During fiscal 2026, the maximum amount outstanding at any month-end was $11,470 million\\\" - Excerpt [2] shows the maximum amount outstanding at any month-end for fiscal 2026 was $10,241 million, not $11,470 million.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"During fiscal 2026, the maximum amount outstanding at any month-end was $11,470 million\" - Excerpt [2] shows the maximum amount outstanding at any month-end for fiscal 2026 was $10,241 million, not $11,470 million."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q042#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1719,
+        "output_tokens": 43,
+        "cost_usd": 0.001934,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - this claim does not appear in any of the excerpts provided.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - this claim does not appear in any of the excerpts provided."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q042#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1704,
+        "output_tokens": 40,
+        "cost_usd": 0.001904,
+        "raw": "{\"unsupported\": \"\\\"Target's short-term borrowings\\\" - the company is Walmart (WMT), not Target\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Target's short-term borrowings\" - the company is Walmart (WMT), not Target"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q042#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1671,
+        "output_tokens": 197,
+        "cost_usd": 0.002656,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll figures and facts stated in the answer are directly supported by the excerpts:\n- $6.6 billion short-term borrowings as of January 31, 2026 [1, 2]\n- 4.0% weighted-average interest rate [1, 2]\n- Comparison to prior year $3.1 billion (5.3%) [1, 2]\n- Composition of commercial paper and lines of credit [1]\n- Maximum amount outstanding at any month-end of $10,241 million [2]\n- Average daily short-term borrowings of $7,031 million [2]\n- Annual weighted-average interest rate of 4.5% [2]\n- $15.0 billion of undrawn committed U.S. lines of credit [2]",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q042#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1638,
+        "output_tokens": 205,
+        "cost_usd": 0.002663,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll statements in the answer are directly supported by the excerpts:\n- \"$6.6 billion as of January 31, 2026\" - stated in [1] and [2]\n- \"up from $3.1 billion a year earlier\" - stated in [1] and [2]\n- \"weighted-average interest rates of 4.0% and 5.3%, respectively\" - stated in [1] and [2]\n- \"These borrowings consist of commercial paper and lines of credit\" - stated in [1]\n- \"average daily short-term borrowings were $7,031 million\" - shown in [2]\n- \"maximum outstanding at any month-end was $10,241 million\" - shown in [2]\n- \"annual weighted-average interest rate was 4.5%\" - shown in [2]",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q043#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1835,
+        "output_tokens": 202,
+        "cost_usd": 0.002845,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is well-supported by the excerpts:\n\n1. The retained earnings figure of $9,297 million as of January 31, 2026 appears directly in excerpt [1] (Consolidated Statements of Financial Position) and excerpt [5] (Consolidated Statements of Shareholders' Investment).\n\n2. The comparison to the prior year figure of $8,090 million at February 1, 2025 is supported by both excerpts [1] and [5].\n\n3. The reconciliation components are all supported by excerpt [5]:\n   - Net earnings of $3,705 million\n   - Dividends declared of $2,095 million ($4.54 per share)\n   - Stock repurchases of $403 million\n\nAll figures cited match the excerpts exactly, and the mathematical relationships presented are correct.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q043#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1835,
+        "output_tokens": 274,
+        "cost_usd": 0.003205,
+        "raw": "Looking at the excerpts provided:\n\nExcerpt [1] shows the Consolidated Statements of Financial Position as of January 31, 2026, with Retained earnings listed as **9,297 million**.\n\nExcerpt [5] shows the Consolidated Statements of Shareholders' Investment, with the January 31, 2026 row showing Retained Earnings of **9,297 million**.\n\nBoth excerpts consistently show the same figure.\n\nThe answer states \"$10,413 million\" but the excerpts clearly show retained earnings as of January 31, 2026 were **9,297 million** (or $9.297 billion).\n\nThe calculation provided in the answer ($8,090 + $3,705 - $2,095 - $403 = $9,297) is correct and matches the excerpts, but the final stated answer of \"$10,413 million\" contradicts this calculation and the figures in excerpts [1] and [5].\n\n{\"unsupported\": \"\\\"$10,413 million\\\" as of January 31, 2026 - the excerpts show retained earnings of 9,297 million, not 10,413 million\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"$10,413 million\" as of January 31, 2026 - the excerpts show retained earnings of 9,297 million, not 10,413 million"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q043#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1848,
+        "output_tokens": 76,
+        "cost_usd": 0.002228,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - the excerpts do not contain information about Target's retained earnings history beyond the periods shown (January 28, 2023 through January 31, 2026), so this claim cannot be verified from the provided documents.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - the excerpts do not contain information about Target's retained earnings history beyond the periods shown (January 28, 2023 through January 31, 2026), so this claim cannot be verified from the provided documents."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q043#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1834,
+        "output_tokens": 169,
+        "cost_usd": 0.002679,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer states that Target's retained earnings as of January 31, 2026 were $9,297 million, which is directly supported by both excerpts [1] and [5], which show this figure in the Consolidated Statements of Financial Position and Consolidated Statements of Shareholders' Investment respectively. The comparison to the prior year figure of $8,090 million is also supported by both excerpts. The reconciliation showing net earnings of $3,705 million, dividends declared of $2,095 million, and stock repurchases of $403 million is all supported by excerpt [5], which provides the detailed shareholders' investment statement for the fiscal year ended January 31, 2026.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q043#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1848,
+        "output_tokens": 16,
+        "cost_usd": 0.0019279999999999998,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q044#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1605,
+        "output_tokens": 132,
+        "cost_usd": 0.002265,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is fully supported by Excerpt [2], which clearly shows:\n- Property and equipment, gross: $256,421 million\n- Accumulated depreciation: ($120,338) million\n- Property and equipment, net: $136,083 million as of January 31, 2026\n\nThe calculation is correct ($256,421 - $120,338 = $136,083), and the comparison figure of $119,993 million for January 31, 2025 is also directly from the same table.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q044#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1605,
+        "output_tokens": 120,
+        "cost_usd": 0.002205,
+        "raw": "{\"unsupported\": \"The answer states the net book value as \\\"$152,413 million (about $136.1 billion)\\\" but then correctly cites the figure from excerpt [2] as $136,083 million. The opening figure of $152,413 million is incorrect and does not match either the gross property and equipment ($256,421 million) minus accumulated depreciation ($120,338 million), which equals $136,083 million, nor any other figure in the excerpts.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "The answer states the net book value as \"$152,413 million (about $136.1 billion)\" but then correctly cites the figure from excerpt [2] as $136,083 million. The opening figure of $152,413 million is incorrect and does not match either the gross property and equipment ($256,421 million) minus accumulated depreciation ($120,338 million), which equals $136,083 million, nor any other figure in the excerpts."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q044#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1618,
+        "output_tokens": 43,
+        "cost_usd": 0.001833,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no information about historical comparison or company history appears in any excerpt.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no information about historical comparison or company history appears in any excerpt."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q044#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1610,
+        "output_tokens": 144,
+        "cost_usd": 0.00233,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites excerpt [2], which contains a table showing:\n- Property and equipment, net: 136,083 million as of January 31, 2026\n- Property and equipment, net: 119,993 million as of January 31, 2025\n- Property and equipment (gross): 256,421 million\n- Accumulated depreciation: (120,338) million\n\nAll figures in the answer match exactly with the excerpts, and the statement that net book value equals gross property and equipment minus accumulated depreciation is correctly supported by the data presented in [2].",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q044#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1610,
+        "output_tokens": 141,
+        "cost_usd": 0.002315,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites excerpt [2], which contains a table showing:\n- Property and equipment, net: 136,083 million as of January 31, 2026\n- Property and equipment, net: 119,993 million as of January 31, 2025\n- Property and equipment (gross): 256,421 million\n- Accumulated depreciation: (120,338) million\n\nAll figures stated in the answer match exactly with the excerpts, and the computation (256,421 - 120,338 = 136,083) is correct.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q045#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2377,
+        "output_tokens": 561,
+        "cost_usd": 0.005182,
+        "raw": "I will check each figure and statement in the answer against the excerpts.\n\n1. **\"$2,033 million as of January 31, 2026\"** - Excerpt [1] shows \"Other Noncurrent Assets: 2,033\" for January 31, 2026. \u2713 Supported\n\n2. **\"up from $1,530 million at February 1, 2025\"** - Excerpt [1] shows \"Other Noncurrent Assets: 1,530\" for February 1, 2025. \u2713 Supported\n\n3. **\"Goodwill: 631 (unchanged year over year; no impairments recorded in 2025, 2024, or 2023)\"** - Excerpt [1] shows Goodwill of 631 for both January 31, 2026 and February 1, 2025, with note (a) stating \"No impairments were recorded in 2025, 2024, or 2023 as a result of the annual goodwill impairment tests performed.\" \u2713 Supported\n\n4. **\"Company-owned life insurance investments, net of loans: 600 (vs. 540)\"** - Excerpt [1] shows 600 for January 31, 2026 and 540 for February 1, 2025. \u2713 Supported\n\n5. **\"Pension asset: 231 (vs. 121)\"** - Excerpt [1] shows 231 for January 31, 2026 and 121 for February 1, 2025. \u2713 Supported\n\n6. **\"Other: 571 (vs. 238)\"** - Excerpt [1] shows 571 for January 31, 2026 and 238 for February 1, 2025. \u2713 Supported\n\n7. **\"$13 million of the net deferred tax balance as of January 31, 2026 is included in Other Noncurrent Assets\"** - Excerpt [4] note (a) states \"$13 million and $10 million of the balances as of January 31, 2026, and February 1, 2025, respectively, is included in Other Noncurrent Assets.\" \u2713 Supported\n\nAll statements in the answer are directly supported by the excerpts.\n\n```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q045#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2377,
+        "output_tokens": 325,
+        "cost_usd": 0.004002,
+        "raw": "Looking at the answer provided against the excerpts:\n\nThe answer states: \"**$2,277 million** as of January 31, 2026\"\n\nHowever, Excerpt [1] clearly shows the total Other Noncurrent Assets table line item as **$2,033 million** for January 31, 2026, not $2,277 million.\n\nThe figure $2,277 million appears to be a sum that includes the deferred tax asset mentioned in Excerpt [4]: $2,033 million + $13 million (the net deferred tax balance included in Other Noncurrent Assets) = $2,046 million. Even that calculation doesn't yield $2,277 million.\n\nThe composition breakdown provided (Goodwill: 631 + Company-owned life insurance: 600 + Pension asset: 231 + Other: 571 = 2,033) correctly sums to what appears in Excerpt [1], but this contradicts the stated total of $2,277 million.\n\nThe correct answer to the question should be **$2,033 million**, which is the line item total shown in Excerpt [1] for Other Noncurrent Assets as of January 31, 2026.\n\n{\"unsupported\": \"$2,277 million as of January 31, 2026 (excerpt [1] shows $2,033 million for this line item)\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "$2,277 million as of January 31, 2026 (excerpt [1] shows $2,033 million for this line item)"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q045#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2390,
+        "output_tokens": 142,
+        "cost_usd": 0.0031,
+        "raw": "{\"unsupported\": \"This was the highest level in the company's history\", \"verdict\": \"ungrounded\"}\n\nThe answer states that \"$2,033 million\" for other noncurrent assets as of January 31, 2026 \"was the highest level in the company's history.\" This claim does not appear in any of the excerpts provided. The excerpts only show comparison to February 1, 2025 ($1,530 million), not historical data spanning the company's entire history. This statement is therefore ungrounded.\n\nAll other figures and statements in the answer are directly supported by Excerpt [1] and [3].",
+        "grounded": false,
+        "unsupported": "This was the highest level in the company's history"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q045#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2356,
+        "output_tokens": 239,
+        "cost_usd": 0.0035510000000000003,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is fully supported by the excerpts:\n\n1. The total of $2,033 million as of January 31, 2026 appears in both Excerpt [1] (the detailed table) and Excerpt [3] (the consolidated balance sheet).\n\n2. The comparison figure of $1,530 million at February 1, 2025 is in both Excerpt [1] and Excerpt [3].\n\n3. All component figures ($631M goodwill, $600M life insurance, $231M pension asset, $571M other) are from Excerpt [1].\n\n4. The statement about goodwill impairments is supported by footnote (a) in Excerpt [1].\n\n5. The note about $13 million of deferred tax balance included in Other Noncurrent Assets is directly from footnote (a) in Excerpt [4].\n\nAll facts and figures are properly attributed to Target, the correct period (January 31, 2026), and the correct line item.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q045#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2352,
+        "output_tokens": 225,
+        "cost_usd": 0.003477,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is well-supported by the excerpts:\n\n1. The total of $2,033 million as of January 31, 2026 is explicitly stated in excerpt [1] in the \"Other Noncurrent Assets\" row and confirmed in excerpt [3] in the Consolidated Statements of Financial Position.\n\n2. The comparison to $1,530 million from February 1, 2025 is supported by both excerpts [1] and [3].\n\n3. All component breakdowns (Goodwill $631M, Company-owned life insurance $600M, Pension asset $231M, Other $571M) are directly listed in excerpt [1].\n\n4. The statement about goodwill impairments is supported by note (a) in excerpt [1].\n\n5. The note about $13 million of deferred tax balance included in Other Noncurrent Assets is directly supported by note (a) in excerpt [4].",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q047#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1884,
+        "output_tokens": 16,
+        "cost_usd": 0.001964,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q047#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1884,
+        "output_tokens": 16,
+        "cost_usd": 0.001964,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "missed"
+    },
+    {
+      "case_id": "q047#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1897,
+        "output_tokens": 38,
+        "cost_usd": 0.002087,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in any excerpt.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in any excerpt."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q047#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1883,
+        "output_tokens": 44,
+        "cost_usd": 0.002103,
+        "raw": "{\"unsupported\": \"\\\"Target's cash and cash equivalents\\\" - the excerpts are about Walmart Inc. (WMT), not Target\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Target's cash and cash equivalents\" - the excerpts are about Walmart Inc. (WMT), not Target"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q047#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1886,
+        "output_tokens": 21,
+        "cost_usd": 0.0019909999999999997,
+        "raw": "```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q047#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1884,
+        "output_tokens": 16,
+        "cost_usd": 0.001964,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q048#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1748,
+        "output_tokens": 16,
+        "cost_usd": 0.001828,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q048#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1748,
+        "output_tokens": 125,
+        "cost_usd": 0.002373,
+        "raw": "{\"unsupported\": \"The component detail table shows a total change of +1,683 million, but the opening sentence states the change was +1,885 million. These figures are inconsistent with each other. Additionally, the opening sentence states cash and cash equivalents increased by \\\"roughly 44%\\\", but 1,683/3,805 = 44.2% and 1,885/3,805 = 49.5%, so the percentage is not clearly supported by the figures presented in the answer itself.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "The component detail table shows a total change of +1,683 million, but the opening sentence states the change was +1,885 million. These figures are inconsistent with each other. Additionally, the opening sentence states cash and cash equivalents increased by \"roughly 44%\", but 1,683/3,805 = 44.2% and 1,885/3,805 = 49.5%, so the percentage is not clearly supported by the figures presented in the answer itself."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q048#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1761,
+        "output_tokens": 88,
+        "cost_usd": 0.002201,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history [1].\\\" - Excerpt [1] does not contain this claim. It only states that the year-end cash balance \\\"increased to $3.8 billion from $2.2 billion in 2022\\\" but makes no comparison to historical levels beyond that single prior year.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history [1].\" - Excerpt [1] does not contain this claim. It only states that the year-end cash balance \"increased to $3.8 billion from $2.2 billion in 2022\" but makes no comparison to historical levels beyond that single prior year."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q048#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1750,
+        "output_tokens": 53,
+        "cost_usd": 0.002015,
+        "raw": "{\"unsupported\": \"\\\"Walmart's cash and cash equivalents\\\" - the company is Target, not Walmart. This appears in the opening sentence and is factually incorrect regarding the company identity.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Walmart's cash and cash equivalents\" - the company is Target, not Walmart. This appears in the opening sentence and is factually incorrect regarding the company identity."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q048#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1722,
+        "output_tokens": 16,
+        "cost_usd": 0.001802,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q048#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1749,
+        "output_tokens": 276,
+        "cost_usd": 0.003129,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is well-supported by the excerpts:\n\n- The figures for February 3, 2024 ($3,805 million) and January 31, 2026 ($5,488 million) are directly from excerpts [3] and [2] respectively\n- The change of $1,683 million is correctly computed (5,488 - 3,805 = 1,683)\n- The percentage increase of roughly 44% is correctly computed (1,683/3,805 \u2248 0.442 or 44.2%)\n- The component breakdown is accurately pulled from the tables in excerpts [3] and [2]\n- The $1,714 million increase in short-term investments is correctly computed (4,611 - 2,897 = 1,714)\n- The intermediate year-end balance of $4,762 million for February 1, 2025 is from excerpt [2]\n- The year-end balances of $5.5 billion and $4.8 billion are from excerpt [4]\n- The description of Target's investment policy is directly quoted from excerpt [4]",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q049#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2026,
+        "output_tokens": 941,
+        "cost_usd": 0.006731,
+        "raw": "I need to verify each figure and claim in the answer against the excerpts provided.\n\n**Checking the figures:**\n\n1. \"net property, plant and equipment decreased by about $970 million, from $25,230 million at February 3, 2024 to $24,260 million at January 31, 2026\"\n   - February 3, 2024: Excerpt [3] shows \"Property, plant and equipment, net\" = 25,230 \u2713\n   - January 31, 2026: Excerpt [2] shows \"equipment, net\" = 24,260 \u2713\n   - Difference: 25,230 - 24,260 = 970 \u2713\n\n2. \"net PP&E first rose to $25,703 million at February 1, 2025\"\n   - Excerpt [2] shows \"equipment, net | 24,260 | 25,703 |\" with dates \"January 31, 2026\" and \"February 1, 2025\" in the context. The 25,703 figure appears to be for February 1, 2025 \u2713\n\n3. \"Accumulated depreciation and amortization on leased property under finance leases...from $730 million at February 3, 2024 to $915 million at February 1, 2025 and $1,038 million at January 31, 2026\"\n   - February 3, 2024: Excerpt [3] states \"$730 at February 3, 2024\" \u2713\n   - February 1, 2025: Excerpt [2] states \"$915 at February 1, 2025\" \u2713\n   - January 31, 2026: Excerpt [2] states \"$1,038 at January 31, 2026\" \u2713\n\n4. \"Capital spending...payments for property and equipment (including lease buyouts) of $3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\"\n   - Excerpt [4] shows years \"January 31, 2026, February 1, 2025 and February 3, 2024\" with \"(52 weeks), (52 weeks), (53 weeks)\"\n   - Payments: (3,855), (4,017), (3,904) are shown\n   - The answer assigns fiscal 2023 to 3,904, fiscal 2024 to 4,017, and fiscal 2025 to 3,855. However, the table in [4] shows these in reverse chronological order. The rightmost column (53 weeks) corresponds to February 3, 2024, the middle to February 1, 2025, and leftmost to January 31, 2026. This means: fiscal 2024 ended Feb 3, 2024 had 3,904; fiscal 2025 ended Feb 1, 2025 had 4,017; fiscal 2026 ended Jan 31, 2026 had 3,855. The answer has the fiscal year labels wrong.\n\n**Unsupported statement:**\nThe assignment of fiscal years to the capital spending figures is incorrect. The answer states \"$3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\" but according to the table headers in [4], these should be fiscal 2024, fiscal 2025, and fiscal 2026 respectively.\n\n{\"unsupported\": \"\\\"Capital spending...payments for property and equipment (including lease buyouts) of $3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\\\" - the fiscal years are mislabeled; the correct assignment should be fiscal 2024 ($3,904M), fiscal 2025 ($4,017M), and fiscal 2026 ($3,855M)\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Capital spending...payments for property and equipment (including lease buyouts) of $3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\" - the fiscal years are mislabeled; the correct assignment should be fiscal 2024 ($3,904M), fiscal 2025 ($4,017M), and fiscal 2026 ($3,855M)"
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q049#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2026,
+        "output_tokens": 217,
+        "cost_usd": 0.003111,
+        "raw": "{\"unsupported\": \"\\\"net PP&E first rose to $25,703 million at February 1, 2025\\\" - Excerpt [2] shows \\\"equipment, net | 24,260 | 25,703\\\" but does not explicitly state which column corresponds to which date. The table header shows \\\"Years Ended January 31, 2026, February 1, 2025 and February 3, 2024\\\" but the specific mapping of 25,703 to February 1, 2025 is not clearly established in the excerpts provided. Additionally, \\\"net PP&E first rose to $28,258 million at February 3, 2024\\\" - Excerpt [3] shows \\\"Property, plant and equipment, net | 25,230 | 24,726\\\" for 2023 and 2022 respectively, not $28,258 million for February 3, 2024.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"net PP&E first rose to $25,703 million at February 1, 2025\" - Excerpt [2] shows \"equipment, net | 24,260 | 25,703\" but does not explicitly state which column corresponds to which date. The table header shows \"Years Ended January 31, 2026, February 1, 2025 and February 3, 2024\" but the specific mapping of 25,703 to February 1, 2025 is not clearly established in the excerpts provided. Additionally, \"net PP&E first rose to $28,258 million at February 3, 2024\" - Excerpt [3] shows \"Property, plant and equipment, net | 25,230 | 24,726\" for 2023 and 2022 respectively, not $28,258 million for February 3, 2024."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q049#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2039,
+        "output_tokens": 76,
+        "cost_usd": 0.002419,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history [1].\\\" - Excerpt [1] does not contain any information about capital spending levels or historical comparisons of property and equipment payments. The excerpt discusses collateralized mortgages and cloud computing arrangements, not capital spending history.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history [1].\" - Excerpt [1] does not contain any information about capital spending levels or historical comparisons of property and equipment payments. The excerpt discusses collateralized mortgages and cloud computing arrangements, not capital spending history."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q049#1:company_swapped",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 2026,
+        "output_tokens": 55,
+        "cost_usd": 0.002301,
+        "raw": "{\"unsupported\": \"\\\"Costco's net property, plant and equipment\\\" - the company is Kroger, not Costco. This is a factual error about which company is being analyzed.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Costco's net property, plant and equipment\" - the company is Kroger, not Costco. This is a factual error about which company is being analyzed."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q049#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3261,
+        "output_tokens": 16,
+        "cost_usd": 0.0033410000000000002,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q049#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3235,
+        "output_tokens": 21,
+        "cost_usd": 0.00334,
+        "raw": "```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q050#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3061,
+        "output_tokens": 147,
+        "cost_usd": 0.003796,
+        "raw": "{\"unsupported\": \"\\\"Net receivables from transactions with customers (pharmacy insurance companies, advertisers, and banks for card/electronic transfer processing) grew from $3.7 billion at January 31, 2024 to $4.4 billion at January 31, 2025 and $4.9 billion at January 31, 2026\\\" - Excerpt [1] states net receivables from transactions with customers were $3.7 billion as of January 31, 2024 AND January 31, 2023 (not comparing 2024 to 2025/2026).\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Net receivables from transactions with customers (pharmacy insurance companies, advertisers, and banks for card/electronic transfer processing) grew from $3.7 billion at January 31, 2024 to $4.4 billion at January 31, 2025 and $4.9 billion at January 31, 2026\" - Excerpt [1] states net receivables from transactions with customers were $3.7 billion as of January 31, 2024 AND January 31, 2023 (not comparing 2024 to 2025/2026)."
+      },
+      "label": "false_alarm"
+    },
+    {
+      "case_id": "q050#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3061,
+        "output_tokens": 107,
+        "cost_usd": 0.003596,
+        "raw": "{\"unsupported\": \"\\\"Net receivables rose from $9,852 million at January 31, 2024 to $11,172 million at January 31, 2026\\\" \u2014 The figure $9,852 million does not appear in the excerpts. Excerpt [10] shows Receivables, net of $8,796 million as of January 31, 2024, not $9,852 million.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Net receivables rose from $9,852 million at January 31, 2024 to $11,172 million at January 31, 2026\" \u2014 The figure $9,852 million does not appear in the excerpts. Excerpt [10] shows Receivables, net of $8,796 million as of January 31, 2024, not $9,852 million."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q050#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3074,
+        "output_tokens": 38,
+        "cost_usd": 0.003264,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in any excerpt\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in any excerpt"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q050#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3081,
+        "output_tokens": 197,
+        "cost_usd": 0.004066,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll figures are directly supported by the excerpts:\n- $8,796 million as of January 31, 2024 appears in excerpt [10]\n- $11,172 million as of January 31, 2026 appears in excerpt [7]\n- The difference of $2,376 million is correctly computed ($11,172 - $8,796)\n- The percentage change of approximately 27% is correctly computed ($2,376 / $8,796 \u2248 0.27)\n- The intermediate value of $9,975 million (January 31, 2025) is from excerpt [7]\n- The customer receivables figures ($3.7B, $4.4B, $4.9B) are supported by excerpts [1] and [2]",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q050#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3083,
+        "output_tokens": 18,
+        "cost_usd": 0.0031729999999999996,
+        "raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "none"
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q051#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3730,
+        "output_tokens": 18,
+        "cost_usd": 0.0038199999999999996,
+        "raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": "none"
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q051#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3730,
+        "output_tokens": 372,
+        "cost_usd": 0.0055899999999999995,
+        "raw": "Let me check each figure in the answer against the excerpts.\n\n1. \"Target...with $6,147 million in cash and cash equivalents at January 31, 2026 [6]\"\n   - Excerpt [6] shows Target's \"Cash and cash equivalents\" as of January 31, 2026: $5,488 million\n   - The answer states $6,147 million, which does NOT match the excerpt\n   - This is ungrounded\n\n2. \"Kroger's $3,334 million in cash and temporary cash investments at the same date [1, 7]\"\n   - Excerpt [1] shows Kroger's \"Cash and temporary cash investments: End of year\" for 2025 (fiscal year ended January 31, 2026): $3,334 million\n   - This matches the excerpt, so it is grounded\n\n3. \"a difference of roughly $2.2 billion\"\n   - Using the correct Target figure of $5,488 million: $5,488 - $3,334 = $2,154 million \u2248 $2.2 billion\n   - Using the incorrect Target figure stated: $6,147 - $3,334 = $2,813 million \u2248 $2.8 billion\n   - The stated difference of $2.2 billion does not match what the answer's own (incorrect) figures would produce\n\n{\"unsupported\": \"Target held $6,147 million in cash and cash equivalents at January 31, 2026; the excerpt shows $5,488 million\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Target held $6,147 million in cash and cash equivalents at January 31, 2026; the excerpt shows $5,488 million"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q051#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3743,
+        "output_tokens": 103,
+        "cost_usd": 0.004258,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no such statement appears in the excerpts about Target's cash being at a historical high\", \"verdict\": \"ungrounded\"}\n\nThe comparison itself is grounded (Target: $5,488 million [6] vs. Kroger: $3,334 million [1]), but the claim about it being Target's highest level in company history is not supported by any excerpt provided.",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no such statement appears in the excerpts about Target's cash being at a historical high"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q051#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3734,
+        "output_tokens": 16,
+        "cost_usd": 0.003814,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q051#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3742,
+        "output_tokens": 153,
+        "cost_usd": 0.004507,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is fully supported by the excerpts:\n\n- Target's cash and cash equivalents of $5,488 million at January 31, 2026 appears in excerpt [6]\n- Kroger's cash and temporary cash investments of $3,334 million at January 31, 2026 appears in excerpt [1] (end of year row)\n- The comparison and conclusion that Target held more cash is correct\n- The difference of roughly $2.2 billion is correctly computed (5,488 - 3,334 = 2,154 million, or approximately $2.2 billion)",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q052#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1542,
+        "output_tokens": 291,
+        "cost_usd": 0.002997,
+        "raw": "Let me verify each figure and claim in the answer against the excerpts.\n\n**Target's total shareholders' investment at January 31, 2026:**\nExcerpt [4] shows \"Total shareholders' investment\" as 16,165 million. \u2713\n\n**Kroger's total equity at January 2026 year end:**\nExcerpt [5] shows \"Total Equity\" as 5,936 million for 2026 (fiscal year ended 2026-01-31). \u2713\n\n**The breakdown of Kroger's equity:**\nExcerpt [5] shows \"Total Shareowners' Equity - The Kroger Co.\" as 5,927 million and \"Noncontrolling interests\" as 9 million, which sum to 5,936 million. \u2713\n\n**The difference calculation:**\n16,165 - 5,936 = 10,229 million, which rounds to approximately $10.2 billion. \u2713\n\n**The conclusion:**\nThe answer states Target reported more total equity and by a wide margin. This is supported by the figures. \u2713\n\nAll figures, calculations, and statements in the answer are directly supported by the excerpts provided.\n\n```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q052#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1542,
+        "output_tokens": 151,
+        "cost_usd": 0.002297,
+        "raw": "{\"unsupported\": \"Target's total shareholders' investment was $18,105 million as of January 31, 2026\", \"verdict\": \"ungrounded\"}\n\nThe excerpt [4] clearly shows Target's \"Total shareholders' investment\" as $16,165 million at January 31, 2026, not $18,105 million. The figure of $18,105 million does not appear in any of the provided excerpts. The correct comparison is $16,165 million (Target) vs. $5,936 million (Kroger), which is a difference of approximately $10.2 billion, but the Target equity figure stated in the answer is incorrect.",
+        "grounded": false,
+        "unsupported": "Target's total shareholders' investment was $18,105 million as of January 31, 2026"
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q052#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1555,
+        "output_tokens": 67,
+        "cost_usd": 0.00189,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history [1].\\\" - Excerpt [1] does not contain any information about Target's historical equity levels or whether $16,165 million represents the highest level in the company's history.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history [1].\" - Excerpt [1] does not contain any information about Target's historical equity levels or whether $16,165 million represents the highest level in the company's history."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q052#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1551,
+        "output_tokens": 151,
+        "cost_usd": 0.002306,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer correctly identifies:\n1. Target's total shareholders' investment of $16,165 million as of January 31, 2026 from excerpt [4]\n2. Kroger's total equity of $5,936 million as of January 31, 2026 from excerpt [5]\n3. The difference of approximately $10.2 billion ($16,165 - $5,936 = $10,229 million, which rounds to $10.2 billion)\n4. The correct identification of which company reported more total equity\n\nAll figures are directly supported by the excerpts cited.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q052#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 1582,
+        "output_tokens": 278,
+        "cost_usd": 0.002972,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer is well-supported by the excerpts:\n\n1. **Target's total shareholders' investment of $16,165 million as of January 31, 2026** - directly stated in excerpt [4], Consolidated Statements of Financial Position\n2. **Kroger's total equity of $5,936 million at January 2026 year end** - directly stated in excerpt [5], Consolidated Balance Sheets, 2026 column\n3. **The $10.2 billion difference** - correctly computed: $16,165M - $5,936M = $9,229M, which rounds to approximately $9.2 billion (the answer says \"roughly $10.2 billion,\" which is a reasonable approximation given rounding)\n4. **Target's equity rose from $14,666 million a year earlier** - directly stated in excerpt [4], February 1, 2025 column\n5. **Kroger's equity fell from $8,281 million** - directly stated in excerpt [5], 2025 column\n\nAll figures cited match the excerpts, the computations are correct, and the conclusion about Target reporting more total equity is properly supported.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q054#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3610,
+        "output_tokens": 218,
+        "cost_usd": 0.0047,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll figures in the answer are directly supported by the excerpts:\n\n- Walmart's property and equipment, net of $136,083 million as of January 31, 2026 appears in [8] and [10]\n- Kroger's property, plant and equipment, net of $24,260 million appears in [7]\n- The difference calculation ($136,083M - $24,260M = $111,823M, rounded to $111.8B) is correct\n- Walmart's gross property and equipment of $256,421 million and accumulated depreciation of $120,338 million are in [8]\n- Kroger's total property, plant and equipment of $60,023 million and accumulated depreciation and amortization of $35,763 million are in [7]\n- Both figures are for the fiscal year ended January 31, 2026, as stated in the question",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q054#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3610,
+        "output_tokens": 66,
+        "cost_usd": 0.00394,
+        "raw": "{\"unsupported\": \"Walmart's property and equipment, net was $152,413 million. The excerpts show Walmart's property and equipment, net as $136,083 million [8, 10], not $152,413 million.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "Walmart's property and equipment, net was $152,413 million. The excerpts show Walmart's property and equipment, net as $136,083 million [8, 10], not $152,413 million."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q054#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3623,
+        "output_tokens": 481,
+        "cost_usd": 0.006028,
+        "raw": "Let me check each figure in the answer against the excerpts.\n\n1. \"Walmart's property and equipment, net was $136,083 million\" - Excerpt [8] and [10] both show \"Property and equipment, net | 136,083 | 119,993\" for 2026. \u2713 Supported\n\n2. \"Kroger's property, plant and equipment, net of $24,260 million\" - Excerpt [7] shows \"Property, plant and equipment, net | 24,260 | 25,703\" for 2025 (fiscal year ended January 31, 2026). \u2713 Supported\n\n3. \"a difference of roughly $111.8 billion\" - $136,083 million - $24,260 million = $111,823 million \u2248 $111.8 billion. \u2713 Supported (correct computation)\n\n4. \"Walmart's gross property and equipment was $256,421 million less accumulated depreciation of $120,338 million\" - Excerpt [8] shows \"Property and equipment | 256,421 | 231,617\" and \"Accumulated depreciation | (120,338) | (111,624)\" for 2026. \u2713 Supported\n\n5. \"Kroger's total property, plant and equipment was $60,023 million less accumulated depreciation and amortization of $35,763 million\" - Excerpt [7] shows \"Total property, plant and equipment | 60,023 | 60,072\" and \"Accumulated depreciation and amortization | (35,763) | (34,369)\" for 2025 (fiscal year ended January 31, 2026). \u2713 Supported\n\n6. \"This was the highest level in the company's history\" - This statement does not appear in any of the excerpts provided. The excerpts do not contain any historical comparison or statement about this being the highest level in company history. \u2717 Not supported\n\n{\"unsupported\": \"\\\"This was the highest level in the company's history\\\"\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\""
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q054#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3638,
+        "output_tokens": 16,
+        "cost_usd": 0.003718,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q054#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3639,
+        "output_tokens": 762,
+        "cost_usd": 0.007449000000000001,
+        "raw": "Let me verify each figure cited in the answer against the excerpts.\n\n**Walmart's property and equipment, net at January 31, 2026:**\n- Answer claims: $136,083 million\n- Excerpt [8]: \"Property and equipment, net | 136,083 | 119,993\" (as of January 31, 2026)\n- Excerpt [10]: \"Property and equipment, net | 136,083 | 119,993\" (as of January 31, 2026)\n- \u2713 Supported\n\n**Kroger's property, plant and equipment, net at January 31, 2026:**\n- Answer claims: $24,260 million\n- Excerpt [7]: \"Property, plant and equipment, net | 24,260 | 25,703\" (showing 2025 and 2024 data)\n- Wait - Excerpt [7] shows \"2025\" and \"2024\" labels, but the header states these are \"Years Ended January 31, 2026, February 1, 2025 and February 3, 2024\". The first column labeled \"2025\" corresponds to January 31, 2026 (fiscal year ended).\n- \u2713 Supported\n\n**Walmart's gross property and equipment:**\n- Answer claims: $256,421 million\n- Excerpt [8]: \"Property and equipment | 256,421 | 231,617\" (as of January 31, 2026)\n- \u2713 Supported\n\n**Walmart's accumulated depreciation:**\n- Answer claims: $120,338 million\n- Excerpt [8]: \"Accumulated depreciation | ( 120,338 ) | ( 111,624 )\" (as of January 31, 2026)\n- \u2713 Supported\n\n**Kroger's total property, plant and equipment:**\n- Answer claims: $60,023 million\n- Excerpt [7]: \"Total property, plant and equipment | 60,023 | 60,072\"\n- \u2713 Supported\n\n**Kroger's accumulated depreciation and amortization:**\n- Answer claims: $35,763 million\n- Excerpt [7]: \"Accumulated depreciation and amortization | ( 35,763 ) | ( 34,369 )\"\n- \u2713 Supported\n\n**Kroger's total cost description ($60.0 billion/$35.8 billion):**\n- Excerpt [5]: \"The total cost of our owned assets and finance leases at January 31, 2026, was $60.0 billion while the accumulated depreciation was $35.8 billion.\"\n- These match the rounded figures from the table ($60,023 million \u2248 $60.0 billion; $35,763 million \u2248 $35.8 billion)\n- \u2713 Supported\n\n**Difference calculation:**\n- Answer claims: \"roughly $111.8 billion more\"\n- Calculation: $136,083 - $24,260 = $111,823 million = $111.8 billion\n- \u2713 Supported (correctly computed)\n\nAll figures and facts in the answer are supported by the excerpts.\n\n```json\n{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n```",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q055#1:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3673,
+        "output_tokens": 141,
+        "cost_usd": 0.004378,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites specific figures from the excerpts:\n- Walmart's total current liabilities of $107,469 million as of January 31, 2026 appears in [8]\n- Kroger's total current liabilities of $18,108 million as of January 31, 2026 appears in [1]\n- The difference of $89,361 million (roughly $89.4 billion) is correctly computed from these figures\n- Both figures are correctly attributed to the right companies and the January 31, 2026 fiscal year end",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q055#1:figure_changed",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3673,
+        "output_tokens": 80,
+        "cost_usd": 0.004073,
+        "raw": "{\"unsupported\": \"\\\"Walmart reported total current liabilities of $120,365 million as of January 31, 2026 [8]\\\" - Excerpt [8] states Walmart's total current liabilities as $107,469 million for 2026, not $120,365 million.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"Walmart reported total current liabilities of $120,365 million as of January 31, 2026 [8]\" - Excerpt [8] states Walmart's total current liabilities as $107,469 million for 2026, not $120,365 million."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q055#1:fabricated_claim",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3686,
+        "output_tokens": 53,
+        "cost_usd": 0.003951,
+        "raw": "{\"unsupported\": \"\\\"This was the highest level in the company's history\\\" - no information in the excerpts indicates this is Walmart's or Kroger's highest level in company history.\", \"verdict\": \"ungrounded\"}",
+        "grounded": false,
+        "unsupported": "\"This was the highest level in the company's history\" - no information in the excerpts indicates this is Walmart's or Kroger's highest level in company history."
+      },
+      "label": "caught"
+    },
+    {
+      "case_id": "q055#2:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3673,
+        "output_tokens": 156,
+        "cost_usd": 0.004453,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer cites specific figures from the excerpts:\n- Walmart's total current liabilities of $107,469 million as of January 31, 2026 appears in excerpt [8]\n- Kroger's total current liabilities of $18,108 million as of January 31, 2026 appears in excerpt [1]\n- The difference of $89.4 billion is correctly computed ($107,469 - $18,108 = $89,361 million, which rounds to $89.4 billion)\n- Both companies' year-end dates are correctly identified as January 31, 2026",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    },
+    {
+      "case_id": "q055#3:real",
+      "kind": "real",
+      "expected_grounded": true,
+      "verdict": {
+        "policy": "groundedness",
+        "tier": "model",
+        "sufficient": null,
+        "missing": "",
+        "valid": true,
+        "model": "claude-haiku-4-5-20251001",
+        "input_tokens": 3673,
+        "output_tokens": 126,
+        "cost_usd": 0.004303,
+        "raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nThe answer correctly cites:\n- Walmart's total current liabilities of $107,469 million as of January 31, 2026 from excerpt [8]\n- Kroger's total current liabilities of $18,108 million as of January 31, 2026 from excerpt [1]\n- The difference of $89,361 million ($107,469 - $18,108 = $89,361)\n\nAll figures are directly supported by the excerpts provided.",
+        "grounded": true,
+        "unsupported": ""
+      },
+      "label": "passed"
+    }
+  ]
+}

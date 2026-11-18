@@ -23,10 +23,11 @@ output:
   # Every cited excerpt must exist; figures with no citation at all are flagged.
   citations:
     action: flag
-  # Claims backed by the cited excerpts (the shared evaluator, blocking mode). Off until
-  # it is built and checked against altered answers.
+  # Claims backed by the cited excerpts (the shared evaluator). Measured 2026-11-17: catches
+  # 55/58 deliberate defects but wrongly blocks 6/78 correct answers (Haiku reasoning
+  # errors, e.g. Kroger's fiscal-year labels). Flag, don't block (decisions.md #37).
   groundedness:
-    action: "off"   # quoted: YAML reads a bare off as false
+    action: flag
   pii:
     action: redact
     threshold: 0.5
