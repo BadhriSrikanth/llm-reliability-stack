@@ -41,12 +41,15 @@ def test_the_committed_policy_loads_as_documented():
     assert policy.input.pii.action == "redact"
     assert policy.input.pii.per_entity == {"PHONE_NUMBER": 0.4}
     assert policy.output.citations.action == "flag"
-    # Not built yet, so off; the quoting is what makes this load as the word "off".
-    assert policy.output.groundedness.action == "off"
+    # Flag, not block: 6/78 correct answers were wrongly blocked (decisions.md #37).
+    assert policy.output.groundedness.action == "flag"
 
 
 def test_a_bare_off_is_refused_with_an_explanation(tmp_path: Path):
-    text = POLICY.read_text(encoding="utf-8").replace('action: "off"', "action: off")
+    text = POLICY.read_text(encoding="utf-8").replace(
+        "groundedness:\n    action: flag", "groundedness:\n    action: off"
+    )
+    assert "action: off" in text  # the replacement must actually have happened
     path = tmp_path / "policy.yaml"
     path.write_text(text, encoding="utf-8")
     with pytest.raises(ValueError, match="in quotes"):
