@@ -19,6 +19,11 @@ dependencies = [
     # Phase 4: the gateway's policy file. Presidio happens to pull it in too; listed so
     # the policy loader does not depend on that.
     "pyyaml>=6.0",
+    # Phase 4: the gateway's HTTP layer. httpx and uvicorn already arrive with chromadb;
+    # listed so the gateway does not depend on that.
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "uvicorn>=0.30",
     "python-dotenv>=1.0",
     "sentence-transformers>=3.0",
 ]
@@ -26,7 +31,7 @@ dependencies = [
 # Heavier dependencies arrive in the phase that needs them, so each PR shows
 # exactly which dependency bought which capability:
 #   Phase 3  langgraph (added)
-#   Phase 4  presidio-analyzer + en_core_web_sm (added); fastapi, uvicorn to come
+#   Phase 4  presidio-analyzer + en_core_web_sm, pyyaml, fastapi + httpx + uvicorn (added)
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
