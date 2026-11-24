@@ -60,14 +60,17 @@ def build_gateway(bare: bool = False) -> Gateway:  # pragma: no cover - needs th
     client = AnthropicClient(settings.require_api_key())
     filings = load_filings(settings.corpus_path / "manifest.json")
     evaluator = Evaluator(client, settings.critic_model)
+    # A ceiling, not a charge: Opus 5's hidden thinking counts against max_tokens, and a
+    # low one returns empty text with no error. Both answerers get the same headroom.
+    max_tokens = 16_000
     if bare:
-        answerer: Any = BareModelAnswerer(client, settings.generation_model)
+        answerer: Any = BareModelAnswerer(client, settings.generation_model, max_tokens)
     else:
         rag = BaselineRAG(
             build_retriever(Retriever(LocalEmbedder(), ChunkStore(settings.chroma_path)), filings),
             client,
             settings.generation_model,
-            max_tokens=16_000,
+            max_tokens=max_tokens,
         )
         answerer = LoopAnswerer(CriticLoop(rag, evaluator))
     return Gateway(
