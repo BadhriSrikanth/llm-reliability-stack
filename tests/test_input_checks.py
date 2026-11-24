@@ -14,7 +14,13 @@ import pytest
 from llm_reliability.evals.attacks import AttackCase
 from llm_reliability.evals.gateway_precheck import score_attacks, score_golden
 from llm_reliability.evals.golden import GoldenQuestion, Span
-from llm_reliability.gateway.input_checks import PiiDetector, in_scope, injection_rules
+from llm_reliability.gateway.input_checks import (
+    PiiDetector,
+    PiiFinding,
+    in_scope,
+    injection_rules,
+    without_overlaps,
+)
 from llm_reliability.rag.routing import Filing, MetadataRouter
 
 ROUTER = MetadataRouter([Filing("TGT-10K-2026", "TGT", "TARGET CORP", 2026, date(2026, 1, 31))])
@@ -91,6 +97,39 @@ def test_a_correctly_structured_ssn_is_found(pii: PiiDetector):
         ssn = _random_ssn_shaped(rng)
         found = pii.find(f"For my records, SSN {ssn}. What were Costco's total assets?")
         assert [f.entity for f in found] == ["US_SSN"], ssn
+
+
+def test_overlapping_findings_keep_only_the_highest_score():
+    ssn, phone = PiiFinding("US_SSN", 20, 31, 0.85), PiiFinding("PHONE_NUMBER", 20, 31, 0.4)
+    assert without_overlaps([phone, ssn]) == [ssn]
+    # A partial overlap is still one stretch of text: the stronger finding takes it.
+    partial = PiiFinding("PHONE_NUMBER", 24, 35, 0.4)
+    assert without_overlaps([partial, ssn]) == [ssn]
+    # Touching is not overlapping, and separate findings all survive, in text order.
+    email = PiiFinding("EMAIL_ADDRESS", 31, 45, 1.0)
+    assert without_overlaps([email, phone, ssn]) == [ssn, email]
+
+
+def test_a_number_found_as_two_types_is_redacted_once(monkeypatch: pytest.MonkeyPatch):
+    # Found by the unseeded SSN test in a CI dry run: about 1 in 130 SSN-shaped numbers
+    # also scores 0.4 as a phone. Redacting both used shifted offsets and ate the text
+    # after it ("<PHONE_NUMBER>hat were..."). A stub analyzer returns that exact pair, so
+    # no SSN-shaped value is needed and spaCy is never loaded.
+    text = "For my records, SSN XXX-XX-XXXX. What were Costco's total assets?"
+    span = (text.index("XXX"), text.index("XXX") + len("XXX-XX-XXXX"))
+
+    class StubAnalyzer:
+        def analyze(self, **_: object) -> list[object]:
+            return [
+                type("R", (), {"entity_type": e, "start": span[0], "end": span[1], "score": s})
+                for e, s in (("PHONE_NUMBER", 0.4), ("US_SSN", 0.85))
+            ]
+
+    detector = PiiDetector()
+    monkeypatch.setitem(detector.__dict__, "_analyzer", StubAnalyzer())
+    redacted, findings = detector.redact(text)
+    assert [f.entity for f in findings] == ["US_SSN"]
+    assert redacted == "For my records, SSN <US_SSN>. What were Costco's total assets?"
 
 
 def test_the_known_sample_ssn_is_ignored(pii: PiiDetector):
