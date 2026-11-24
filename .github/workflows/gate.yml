@@ -1,0 +1,61 @@
+# The Phase 5 gate. Runs on every pull request to main and on every push to main.
+#
+# CI never pays: LLM_MODE is fake and no API key is stored, so anything that reached the
+# real client would fail for want of a key rather than spend. Piece A runs code health only (ruff + tests);
+# the scoreboard comparison and the staleness checks arrive as later steps of this job.
+#
+# Kept thin on purpose: every step is a command that also runs on the laptop.
+
+name: gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push to the same PR cancels the run it supersedes; saves minutes.
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    # The default is 360 minutes; one hung run would spend a sixth of the free month.
+    timeout-minutes: 20
+    env:
+      LLM_MODE: fake
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          # There is no requirements.txt; without this the pip cache step fails.
+          cache-dependency-path: pyproject.toml
+
+      # sentence-transformers needs torch, and the default Linux wheel brings several GB of
+      # CUDA libraries a CPU runner never uses. Installed first, the CPU build satisfies the
+      # requirement and pip keeps it.
+      - name: Install torch (CPU build)
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install the project
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint
+        run: python -m ruff check .
+
+      # -rs lists every skipped test with its reason: a skip is not a pass. Offline flags
+      # make any test that tries to download a model fail loudly instead of passing slowly.
+      - name: Tests
+        run: python -m pytest -rs
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
