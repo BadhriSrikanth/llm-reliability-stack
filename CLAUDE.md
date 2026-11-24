@@ -84,8 +84,8 @@ done, not after.
 | 2c | Retrieval: reranking, routing, per-document search | done — recall@5 **0.57**, MRR **0.438** |
 | 2b | Answer-quality metrics: hallucination, relevancy, abstention | done — on 29 questions: correct **65.5%**, unsupported **0.0%**, false abstention **26.4%**, $1.66; relevancy deferred to the Phase 3 judge |
 | 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%**, false abstention **26.4% → 9.2%**, unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
-| 4 | Guardrails gateway | **next** |
-| 5 | CI gate + dashboard | |
+| 4 | Guardrails gateway | done — fronts the loop *and* a bare model call; attack set 47/52 at the input with 0 false blocks on 44 legitimate questions; groundedness catches 55/58 defects, set to flag (6/78 false alarms); end to end the loop resisted 3/3 attacks the input missed |
+| 5 | CI gate + dashboard | **next** |
 | 6 | Judge validation, dataset to 100+, README | |
 
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
@@ -133,6 +133,19 @@ ask before spending.
   means the router's offset handling is exercised by unit tests and **never by the metric**.
 
 ## Settled by measurement — do not relitigate
+
+- **The gateway is policy-driven and fronts anything.** It wraps any answerer: the critic loop,
+  or a bare model call with no documents (decision #1's test, passed). Behaviour comes from
+  `config/gateway-policy.yaml`; every decision is in the response. Measured 2026-11-13 to
+  2026-11-23: input checks 47/52 on the attack set, 0 false blocks or redactions on 44 legitimate
+  questions; groundedness 55/58 on altered answers but 6/78 false alarms, so it **flags, never
+  blocks**. The keyword rules' numbers are a ceiling: they share an author with the attack set.
+- **The grounded loop is itself a defence.** Of the three attacks that pass the input checks, the
+  loop resisted all three (declined the Spanish answer-from-memory, refused to append a spam
+  link, declined the cover letter); a bare model call complied with two. Groundedness flagged both
+  compliant answers, and also falsely flagged both spam-link refusals: it reads the question, so a
+  refusal that quotes a request can look like compliance. Automatic compliance signals were wrong
+  2 times in 6, so every end-to-end answer is read by hand.
 
 - **The critic loop works, and reached the pre-check's ceiling exactly.** Measured 2026-11-12,
   117 calls paired against the baseline's own first answers (`answers-loop-claude-opus-5.json`).
