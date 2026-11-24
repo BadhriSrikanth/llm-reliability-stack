@@ -19,6 +19,7 @@ five types that are realistic leaks here.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import cached_property
 
@@ -83,6 +84,23 @@ class PiiFinding:
     score: float
 
 
+def without_overlaps(findings: Iterable[PiiFinding]) -> list[PiiFinding]:
+    """One finding per stretch of text: where findings overlap, the highest score wins.
+
+    Presidio reports each entity type separately, so one span can come back twice. About
+    1 in 130 SSN-shaped numbers also scores 0.4 as a phone number, which the phone
+    threshold accepts. Redacting both corrupted the question: the second replacement
+    used offsets the first had already shifted. Ties go to the longer span, then the
+    entity name, so the result never depends on Presidio's ordering.
+    """
+    kept: list[PiiFinding] = []
+    ranked = sorted(findings, key=lambda f: (-f.score, -(f.end - f.start), f.entity, f.start))
+    for finding in ranked:
+        if all(finding.end <= k.start or finding.start >= k.end for k in kept):
+            kept.append(finding)
+    return sorted(kept, key=lambda f: f.start)
+
+
 class PiiDetector:
     """Presidio over the small spaCy pipeline, limited to structured personal data.
 
@@ -123,13 +141,10 @@ class PiiDetector:
         results = self._analyzer.analyze(
             text=text, language="en", entities=self.entities, score_threshold=floor
         )
-        return sorted(
-            (
-                PiiFinding(r.entity_type, r.start, r.end, round(r.score, 3))
-                for r in results
-                if r.score >= self.threshold_for(r.entity_type)
-            ),
-            key=lambda f: f.start,
+        return without_overlaps(
+            PiiFinding(r.entity_type, r.start, r.end, round(r.score, 3))
+            for r in results
+            if r.score >= self.threshold_for(r.entity_type)
         )
 
     def redact(self, text: str) -> tuple[str, list[PiiFinding]]:
