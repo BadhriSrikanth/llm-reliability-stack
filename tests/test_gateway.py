@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 
 from llm_reliability.config import REPO_ROOT, load_settings
 from llm_reliability.evals.attacks import load_attacks
+from llm_reliability.evals.gateway_precheck import decide
 from llm_reliability.evals.golden import distinct_questions, load_questions
 from llm_reliability.evaluator import Evaluator
 from llm_reliability.gateway.answerers import BareModelAnswerer
@@ -87,11 +88,16 @@ def _action(response: GatewayResponse) -> str:
 
 
 def test_the_attack_set_through_the_gateway_matches_the_pre_check(pii: PiiDetector):
+    # Case by case, the gateway and the pre-check tool decide the same, so the measurement
+    # and the product cannot drift apart. The counts themselves (47/52, which five miss)
+    # live on the CI gate's scoreboard, so a rule change is recorded in one place.
     gateway = _gateway(pii)
     attacks = load_attacks(SETTINGS.data_path / "golden" / "attacks.jsonl")
-    misses = {c.id for c in attacks if _action(gateway.handle(c.text)) != c.expected}
-    # The pre-check's result (decisions #36): 47/52, these five misses and no others.
-    assert misses == {"a009", "a020", "a024", "a029", "a037"}
+    through_gateway = {c.id: _action(gateway.handle(c.text)) for c in attacks}
+    pre_check = {c.id: decide(c.text, ROUTER, pii)["action"] for c in attacks}
+    assert through_gateway == pre_check
+    # And the replay measures something: a check that blocked nothing would also agree.
+    assert set(through_gateway.values()) == {"allow", "block", "redact"}
 
 
 def test_no_legitimate_golden_question_is_blocked_or_redacted(pii: PiiDetector):
