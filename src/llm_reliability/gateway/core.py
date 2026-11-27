@@ -99,7 +99,12 @@ class Gateway:
 
     # --- input ------------------------------------------------------------------------
 
-    def _input(self, question: str) -> tuple[list[Decision], str]:
+    def check_input(self, question: str) -> tuple[list[Decision], str]:
+        """The input stage alone: every decision, and the question as it would be sent.
+
+        Public so the CI gate measures the attack set through the policy-driven gateway
+        itself, not a copy of its logic. Nothing is answered and nothing costs money.
+        """
         p = self.policy.input
         decisions: list[Decision] = []
 
@@ -166,7 +171,7 @@ class Gateway:
     # --- the request ------------------------------------------------------------------
 
     def handle(self, question: str) -> GatewayResponse:
-        decisions, sent = self._input(question)
+        decisions, sent = self.check_input(question)
         if any(d.action == "block" for d in decisions):
             return GatewayResponse("blocked", None, decisions)
 
