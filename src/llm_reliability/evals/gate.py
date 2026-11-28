@@ -26,6 +26,10 @@ What is measured, all through the code that runs in production:
 * **The model-free output checks** over the 117 answers the Phase 3 loop returned.
 * **The baseline and the loop, re-graded** from their saved answers and hand-reads, and
   whether each results file's saved summary still matches its re-grade.
+* **Whether each paid result still describes the code** (`staleness.py`): "current", or
+  which inputs to the model changed since it ran. CI can't re-run a paid eval, so a stale
+  one fails until it is re-run, or recorded as known with `--update --reason "..."` -
+  which keeps the reason and date in the scoreboard and shows it on every run.
 """
 
 from __future__ import annotations
@@ -58,6 +62,7 @@ class Metric:
     name: str
     value: Any
     better: Better = None
+    advice: str = ""  # what to do when it differs, if more specific than the verdict's
 
 
 @dataclass(frozen=True)
@@ -66,6 +71,7 @@ class Row:
     was: Any
     now: Any
     verdict: Verdict
+    advice: str = ""
 
 
 # --- measuring -----------------------------------------------------------------------
@@ -269,7 +275,17 @@ def measure(settings: Settings) -> list[Metric]:
     attacks = load_attacks(golden / "attacks.jsonl")
     questions = distinct_questions(load_questions(golden / "questions.jsonl"))
 
-    graded = regrade(settings)
+    try:
+        graded = regrade(settings)
+    except FileNotFoundError as err:
+        # Most likely the configured model changed and no result exists for it yet.
+        missing = Path(str(err.filename)).name
+        return [
+            *policy_metrics(policy),
+            *input_metrics(gateway, attacks, questions),
+            Metric("results_files", f"missing: {missing}"),
+            *staleness_metrics(settings),
+        ]
     loop_answers = [
         {
             "question_id": r["question_id"],
@@ -293,12 +309,51 @@ def measure(settings: Settings) -> list[Metric]:
             "loop.saved_summary_current",
             graded["loop"] == graded["loop_saved"] and comparison == graded["paired_saved"],
         ),
+        *staleness_metrics(settings),
     ]
 
 
 class _NeverAnswers:
     def answer(self, question: str) -> Any:
         raise AssertionError("the gate measures the input stage only; nothing is answered")
+
+
+CURRENT = "current"
+
+
+def staleness_metrics(settings: Settings) -> list[Metric]:
+    """One row per paid result: "current", or which fingerprint parts changed. CI can't
+    re-run these, so a stale one fails until it is re-run or acknowledged with a reason."""
+    from llm_reliability.evals.staleness import PAID, changed_parts
+
+    metrics = []
+    for result in PAID:
+        path = result.path(settings)
+        if not path.exists():
+            value, cost = f"missing: {path.name}", None
+        else:
+            try:
+                changed = changed_parts(result, settings)
+            except FileNotFoundError as err:
+                # An input the result built on is gone, e.g. renamed by a config change.
+                changed = [f"missing input {Path(str(err.filename)).name}"]
+            value = (
+                "no fingerprint"
+                if changed is None
+                else CURRENT
+                if not changed
+                else "stale: " + ", ".join(changed)
+            )
+            cost = result.cost(json.loads(path.read_text(encoding="utf-8")))
+        last = f" (last cost ${cost:.2f})" if cost is not None else ""
+        advice = (
+            f"re-run `{result.rerun}`{last}, or record it as known: "
+            '`--update --reason "why it is fine for now"`'
+        )
+        metrics.append(
+            Metric(f"stale.{result.name}", value, advice="" if value == CURRENT else advice)
+        )
+    return metrics
 
 
 # --- comparing -----------------------------------------------------------------------
@@ -341,7 +396,7 @@ def compare(metrics: list[Metric], scoreboard: dict[str, Any]) -> list[Row]:
     rows = []
     for m in metrics:
         was = scoreboard.get(m.name, MISSING)
-        rows.append(Row(m.name, was, m.value, judge(m, was)))
+        rows.append(Row(m.name, was, m.value, judge(m, was), m.advice))
     measured = {m.name for m in metrics}
     rows += [
         Row(name, value, MISSING, "gone")
@@ -353,6 +408,20 @@ def compare(metrics: list[Metric], scoreboard: dict[str, Any]) -> list[Row]:
 
 def failed(rows: list[Row]) -> list[Row]:
     return [r for r in rows if r.verdict != "same"]
+
+
+def is_stale_row(name: str, value: Any) -> bool:
+    return name.startswith("stale.") and value is not MISSING and value != CURRENT
+
+
+def acknowledged_rows(rows: list[Row], acknowledged: dict[str, Any]) -> list[tuple[Row, dict]]:
+    """Paid results the scoreboard records as stale on purpose, with the recorded reason.
+    They pass, because the scoreboard matches; they are always shown, never hidden."""
+    return [
+        (r, acknowledged.get(r.name, {}))
+        for r in rows
+        if r.verdict == "same" and is_stale_row(r.name, r.now)
+    ]
 
 
 # --- reporting -----------------------------------------------------------------------
@@ -388,8 +457,13 @@ def diff(was: Any, now: Any) -> str:
     return ""
 
 
-def markdown(rows: list[Row]) -> str:
+def advice_for(row: Row) -> str:
+    return row.advice or ADVICE[row.verdict]
+
+
+def markdown(rows: list[Row], acknowledged: dict[str, Any] | None = None) -> str:
     bad = failed(rows)
+    known = acknowledged_rows(rows, acknowledged or {})
     head = (
         f"### Gate: all {len(rows)} numbers match the scoreboard"
         if not bad
@@ -401,8 +475,14 @@ def markdown(rows: list[Row]) -> str:
         for r in bad:
             change = diff(r.was, r.now)
             now = show(r.now) + (f" ({change})" if change else "")
-            advice = f"**{r.verdict}**: {ADVICE[r.verdict]}"
+            advice = f"**{r.verdict}**: {advice_for(r)}"
             lines.append(f"| `{r.name}` | {show(r.was)} | {now} | {advice} |")
+        lines.append("")
+    if known:
+        lines += ["**Known stale, recorded with a reason:**", ""]
+        for r, why in known:
+            note = f"{why.get('reason', 'no reason recorded')} ({why.get('date', '?')})"
+            lines.append(f"- `{r.name}`: {show(r.now)} - {note}")
         lines.append("")
     lines += ["<details><summary>Every number</summary>", "", "| number | value |", "|---|---|"]
     lines += [f"| `{r.name}` | {show(r.now if r.now is not MISSING else r.was)} |" for r in rows]
@@ -410,7 +490,7 @@ def markdown(rows: list[Row]) -> str:
     return "\n".join(lines)
 
 
-def text(rows: list[Row]) -> str:
+def text(rows: list[Row], acknowledged: dict[str, Any] | None = None) -> str:
     width = max(len(r.name) for r in rows)
     lines = []
     for r in rows:
@@ -419,9 +499,14 @@ def text(rows: list[Row]) -> str:
         if r.verdict != "same":
             change = diff(r.was, r.now)
             line += f"   [{r.verdict}: was {show(r.was)}{'; ' + change if change else ''}]"
+            if r.advice:
+                line += f"\n{'':>{width + 5}}{r.advice}"
         lines.append(line)
     bad = failed(rows)
     lines.append("")
+    for r, why in acknowledged_rows(rows, acknowledged or {}):
+        reason = why.get("reason", "no reason recorded")
+        lines.append(f"known stale: {r.name} - {reason} ({why.get('date', '?')})")
     lines.append(
         f"gate: all {len(rows)} numbers match the scoreboard"
         if not bad
@@ -437,21 +522,62 @@ def scoreboard_path(settings: Settings) -> Path:
     return settings.data_path / "evals" / "scoreboard.json"
 
 
+def _read(path: Path) -> dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
 def read_scoreboard(path: Path) -> dict[str, Any]:
-    if not path.exists():
-        return {}
-    return dict(json.loads(path.read_text(encoding="utf-8"))["numbers"])
+    return dict(_read(path).get("numbers", {}))
 
 
-def write_scoreboard(path: Path, metrics: list[Metric]) -> None:
-    body = {"about": SCOREBOARD_ABOUT, "numbers": {m.name: m.value for m in metrics}}
+def read_acknowledged(path: Path) -> dict[str, Any]:
+    return dict(_read(path).get("acknowledged_stale", {}))
+
+
+def write_scoreboard(
+    path: Path, metrics: list[Metric], acknowledged: dict[str, Any] | None = None
+) -> None:
+    body: dict[str, Any] = {
+        "about": SCOREBOARD_ABOUT,
+        "numbers": {m.name: m.value for m in metrics},
+    }
+    if acknowledged:
+        body["acknowledged_stale"] = acknowledged
     # Sorted and newline-terminated, so the file only changes when a number does.
     path.write_text(json.dumps(body, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def acknowledge(
+    rows: list[Row], previous: dict[str, Any], reason: str | None, today: str
+) -> dict[str, Any]:
+    """The acknowledgements to record with an update. A paid result newly stale (or stale
+    in a new way) needs a reason; one already recorded keeps its own; a current one drops
+    out. Raises if a reason is needed and none was given."""
+    kept: dict[str, Any] = {}
+    needs: list[str] = []
+    for r in rows:
+        if not is_stale_row(r.name, r.now):
+            continue
+        if r.verdict == "same" and r.name in previous:
+            kept[r.name] = previous[r.name]
+        elif reason:
+            kept[r.name] = {"reason": reason, "date": today, "value": r.now}
+        else:
+            needs.append(r.name)
+    if needs:
+        raise ValueError(
+            f"{', '.join(needs)} would be recorded as stale. Re-run it, or say why it is fine "
+            'for now: --update --reason "..."'
+        )
+    return kept
+
+
 def main(argv: list[str] | None = None) -> int:
+    from datetime import date
+
     parser = argparse.ArgumentParser(description="Compare the free numbers with the scoreboard.")
     parser.add_argument("--update", action="store_true", help="write today's numbers")
+    parser.add_argument("--reason", default=None, help="with --update: why a stale result is OK")
     parser.add_argument("--summary", type=Path, default=None, help="append a Markdown table")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
@@ -459,20 +585,25 @@ def main(argv: list[str] | None = None) -> int:
     settings = load_settings()
     path = scoreboard_path(settings)
     metrics = measure(settings)
+    rows = compare(metrics, read_scoreboard(path))
+    previous = read_acknowledged(path)
 
     if args.update:
-        rows = compare(metrics, read_scoreboard(path))
-        write_scoreboard(path, metrics)
-        changed = failed(rows)
-        print(text(rows))
-        print(f"\nwrote {path} ({len(changed)} numbers changed)")
+        try:
+            known = acknowledge(rows, previous, args.reason, str(date.today()))
+        except ValueError as err:
+            print(text(rows, previous))
+            print(f"\nnot written: {err}")
+            return 2
+        write_scoreboard(path, metrics, known)
+        print(text(compare(metrics, {m.name: m.value for m in metrics}), known))
+        print(f"\nwrote {path} ({len(failed(rows))} numbers changed)")
         return 0
 
-    rows = compare(metrics, read_scoreboard(path))
-    print(text(rows))
+    print(text(rows, previous))
     if args.summary is not None:
         with args.summary.open("a", encoding="utf-8") as f:
-            f.write(markdown(rows))
+            f.write(markdown(rows, previous))
     return 1 if failed(rows) else 0
 
 
