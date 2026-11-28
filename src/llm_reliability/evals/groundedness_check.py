@@ -300,20 +300,18 @@ def main(argv: list[str] | None = None) -> int:
     summary = summarize(judged)
     print("\n" + "=" * 70)
     print(json.dumps(summary, indent=2))
+    from llm_reliability.evals.staleness import record_fingerprint
+
     out = evals / f"groundedness-check-{settings.critic_model}{'-pilot' if args.limit else ''}.json"
-    out.write_text(
-        json.dumps(
-            {
-                "date": str(date.today()),
-                "critic_model": settings.critic_model,
-                "summary": summary,
-                "judged": [asdict(j) | {"label": j.label} for j in judged],
-            },
-            indent=2,
-            default=str,
-        ),
-        encoding="utf-8",
-    )
+    body: dict[str, Any] = {
+        "date": str(date.today()),
+        "critic_model": settings.critic_model,
+        "summary": summary,
+        "judged": [asdict(j) | {"label": j.label} for j in judged],
+    }
+    # What the judge saw, for the CI gate's staleness check (evals/staleness.py).
+    body["fingerprint"] = record_fingerprint("groundedness-check", settings, body)
+    out.write_text(json.dumps(body, indent=2, default=str), encoding="utf-8")
     print(f"\nwrote {out}")
     return 1 if summary["invalid"] else 0
 

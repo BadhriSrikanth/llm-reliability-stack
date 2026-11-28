@@ -424,28 +424,35 @@ def main(argv: list[str] | None = None) -> int:
     if not args.quiet:
         print(format_review(grades, [r.final for r in collection.records]))
 
-    out.write_text(
-        json.dumps(
-            {
-                "model": model,
-                "critic_model": settings.critic_model,
-                "date": str(date.today()),
-                "baseline": answers_path(settings.data_path, model).name,
-                "overrides_files": [overrides_path(settings.data_path, model).name]
-                + ([loop_override_file.name] if loop_overrides else []),
-                "aborted": collection.aborted,
-                "paths": dict(paths),
-                "cost": cost,
-                "summary": summary,
-                "before": before_summary,
-                "paired": comparison,
-                "grades": [asdict(g) for g in grades],
-                "records": [asdict(r) for r in collection.records],
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
+    from llm_reliability.evals.staleness import carried, record_fingerprint
+
+    body: dict[str, Any] = {
+        "model": model,
+        "critic_model": settings.critic_model,
+        # A re-grade is not a run: the date stays the run's.
+        "date": saved["date"] if args.regrade else str(date.today()),
+        "baseline": answers_path(settings.data_path, model).name,
+        "overrides_files": [overrides_path(settings.data_path, model).name]
+        + ([loop_override_file.name] if loop_overrides else []),
+        "aborted": collection.aborted,
+        "paths": dict(paths),
+        "cost": cost,
+        "summary": summary,
+        "before": before_summary,
+        "paired": comparison,
+        "grades": [asdict(g) for g in grades],
+        "records": [asdict(r) for r in collection.records],
+    }
+    # What the models saw, for the CI gate's staleness check (evals/staleness.py). A
+    # re-grade called no model, so it keeps the fingerprint of the run it re-grades.
+    recorded = (
+        carried([saved.get("fingerprint")])
+        if args.regrade
+        else record_fingerprint("answers-loop", settings, body)
     )
+    if recorded is not None:
+        body["fingerprint"] = recorded
+    out.write_text(json.dumps(body, indent=2), encoding="utf-8")
     print(f"\nwrote {out}")
     return 1 if summary["invalid"] or collection.aborted else 0
 

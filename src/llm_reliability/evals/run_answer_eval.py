@@ -366,32 +366,36 @@ def main(argv: list[str] | None = None) -> int:
     if not args.quiet:
         print(format_review(grades, collection.answers))
 
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(
-        json.dumps(
-            {
-                "model": model,
-                "date": str(date.today()),
-                "runs": args.runs,
-                "k": args.k,
-                "max_tokens": args.max_tokens,
-                "stack": stack.as_dict(),
-                "system_prompt": SYSTEM_PROMPT,
-                "tolerance": {"exact": EXACT_TOLERANCE, "rough": ROUGH_TOLERANCE},
-                "contamination_file": contamination_file.name,
-                "overrides_file": override_file.name if overrides else None,
-                "excluded_ids": sorted(excluded),
-                "question_ids": [q.id for q in questions],
-                "aborted": collection.aborted,
-                "cost": cost,
-                "summary": summary,
-                "grades": [asdict(g) for g in grades],
-                "answers": [asdict(a) for a in collection.answers],
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
+    from llm_reliability.evals.staleness import record_fingerprint
+
+    body: dict[str, Any] = {
+        "model": model,
+        "date": str(date.today()),
+        "runs": args.runs,
+        "k": args.k,
+        "max_tokens": args.max_tokens,
+        "stack": stack.as_dict(),
+        "system_prompt": SYSTEM_PROMPT,
+        "tolerance": {"exact": EXACT_TOLERANCE, "rough": ROUGH_TOLERANCE},
+        "contamination_file": contamination_file.name,
+        "overrides_file": override_file.name if overrides else None,
+        "excluded_ids": sorted(excluded),
+        "question_ids": [q.id for q in questions],
+        "aborted": collection.aborted,
+        "cost": cost,
+        "summary": summary,
+        "grades": [asdict(g) for g in grades],
+        "answers": [asdict(a) for a in collection.answers],
+    }
+    # What the model saw, for the CI gate's staleness check (evals/staleness.py).
+    body["fingerprint"] = record_fingerprint(
+        "answers-baseline",
+        settings,
+        body,
+        used={"answer.model": model, "answer.max_tokens": args.max_tokens, "retrieval.k": args.k},
     )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(body, indent=2), encoding="utf-8")
     print(f"\nwrote {out}")
     return 1 if summary["invalid"] or collection.aborted else 0
 

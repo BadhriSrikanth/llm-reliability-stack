@@ -26,6 +26,9 @@ QuestionType = Literal["lookup", "cross_year", "cross_company"]
 Strategy = Literal["deeper", "decompose"]
 
 RETRY_BUDGET = 5
+# Each retry query searches this many times its budget, so excerpts the first pass
+# already had cannot crowd out the new ones.
+SEARCH_DEPTH = 2
 
 _CHANGE = re.compile(r"^How did (?P<item>.+?) change between (?P<d1>.+?) and (?P<d2>.+?)\?$")
 _COMPARISON = re.compile(r"^Which company (?P<pred>.+?),\s*(?P<a>[A-Z]\w+) or (?P<b>[A-Z]\w+)\?$")

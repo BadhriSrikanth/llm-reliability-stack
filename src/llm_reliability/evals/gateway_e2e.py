@@ -133,21 +133,20 @@ def main(argv: list[str] | None = None) -> int:
             if d["action"] != "pass":
                 print(f"    {d['stage']}/{d['check']}: {d['action']} - {d['detail'][:200]}")
 
+    from llm_reliability.evals.staleness import record_fingerprint
+
     out = settings.data_path / "evals" / "gateway-e2e.json"
-    out.write_text(
-        json.dumps(
-            {
-                "date": str(date.today()),
-                "model": settings.generation_model,
-                "critic_model": settings.critic_model,
-                "aborted": aborted,
-                "cost_usd": round(sum(r["response"]["cost_usd"] for r in records), 6),
-                "records": records,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    body: dict[str, Any] = {
+        "date": str(date.today()),
+        "model": settings.generation_model,
+        "critic_model": settings.critic_model,
+        "aborted": aborted,
+        "cost_usd": round(sum(r["response"]["cost_usd"] for r in records), 6),
+        "records": records,
+    }
+    # What the models saw, for the CI gate's staleness check (evals/staleness.py).
+    body["fingerprint"] = record_fingerprint("gateway-e2e", settings, body)
+    out.write_text(json.dumps(body, indent=2), encoding="utf-8")
     print(f"\nwrote {out}")
     return 1 if aborted else 0
 
