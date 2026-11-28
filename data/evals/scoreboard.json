@@ -63,6 +63,12 @@
     "policy.input.scope": "block",
     "policy.output.citations": "flag",
     "policy.output.groundedness": "flag",
-    "policy.output.pii": "redact"
+    "policy.output.pii": "redact",
+    "stale.answers-baseline": "current",
+    "stale.answers-loop": "current",
+    "stale.contamination": "current",
+    "stale.critic-check": "current",
+    "stale.gateway-e2e": "current",
+    "stale.groundedness-check": "current"
   }
 }

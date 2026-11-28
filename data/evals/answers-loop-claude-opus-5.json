@@ -12191,5 +12191,31 @@
       "added_cost_usd": 0.024650000000000002,
       "added_latency_s": 8.726
     }
-  ]
+  ],
+  "fingerprint": {
+    "parts": {
+      "answer.model": "claude-opus-5",
+      "answer.max_tokens": 16000,
+      "answer.system": "ee954c9b2e4d7798",
+      "answer.layout": "42b019c245f0c061",
+      "retrieval.stack": "7138d5687f50ba78",
+      "retrieval.embedder": "BAAI/bge-small-en-v1.5",
+      "retrieval.k": 5,
+      "retrieval.chunking": "b5a009d0e3cb4e0c",
+      "retrieval.manifest": "f833ad2f05c5c70c",
+      "retrieval.routes": "4c3e410dc0e0b3b5",
+      "sufficiency.model": "claude-haiku-4-5",
+      "sufficiency.max_tokens": 1024,
+      "sufficiency.system": "f1a72663852edcee",
+      "sufficiency.layout": "e4899e6dc4c02f3b",
+      "sufficiency.decline_rule": "6a58411b0c3bfca0",
+      "retry.budget": 5,
+      "retry.search_depth": 10,
+      "retry.plans": "21e6fdb0d4519743",
+      "questions": "13428571978f460e",
+      "first_answers": "0153d7cbe9375bae",
+      "reused_verdicts": "ab76d43787cea828"
+    },
+    "established": "Backfilled 2026-11-28. Computed with the code and data at 71deba9, the run commit, and identical part for part to the same computed at 1516a56."
+  }
 }

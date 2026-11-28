@@ -37,7 +37,7 @@ from langgraph.graph import END, START, StateGraph
 from ..evaluator import Evaluator, Policy, Verdict
 from .pipeline import Answer, BaselineRAG
 from .retrieval import DEFAULT_K
-from .retry import RETRY_BUDGET, RetryPlan, plan_retry, retry_excerpts
+from .retry import RETRY_BUDGET, SEARCH_DEPTH, RetryPlan, plan_retry, retry_excerpts
 from .store import SearchResult
 
 Path = Literal["sufficient", "undecided", "retried", "retry_found_nothing"]
@@ -106,7 +106,8 @@ class CriticLoop:
         plan = plan_retry(question)
         started = time.perf_counter()
         lists = [
-            self._rag.retriever.search(query, k=self._budget * 2).results for query in plan.queries
+            self._rag.retriever.search(query, k=self._budget * SEARCH_DEPTH).results
+            for query in plan.queries
         ]
         seen = {r.chunk.chunk_id for r in first.sources}
         new = retry_excerpts(lists, seen, self._budget)

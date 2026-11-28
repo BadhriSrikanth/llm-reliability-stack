@@ -3044,5 +3044,14 @@
       "cost_usd": 0.02221,
       "stop_reason": "end_turn"
     }
-  ]
+  ],
+  "fingerprint": {
+    "parts": {
+      "answer.model": "claude-opus-5",
+      "answer.max_tokens": 16000,
+      "answer.system": "ace718c11432aad1",
+      "questions": "e23df98cdc1114a1"
+    },
+    "established": "Backfilled 2026-11-28. Computed with the code and data at 656c77f, the commit that merged its two runs (2026-09-14 and 09-26), and identical part for part to the same computed at 1516a56."
+  }
 }

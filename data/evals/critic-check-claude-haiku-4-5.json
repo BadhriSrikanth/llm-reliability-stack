@@ -1301,5 +1301,17 @@
       },
       "label": "caught"
     }
-  ]
+  ],
+  "fingerprint": {
+    "parts": {
+      "sufficiency.model": "claude-haiku-4-5",
+      "sufficiency.max_tokens": 1024,
+      "sufficiency.system": "f1a72663852edcee",
+      "sufficiency.layout": "e4899e6dc4c02f3b",
+      "sufficiency.decline_rule": "6a58411b0c3bfca0",
+      "questions": "7cab346e303ce6e7",
+      "judged_answers": "ec7f311c3ed3521d"
+    },
+    "established": "Backfilled 2026-11-28. Computed with the code and data at 30bbeca, the commit that recorded the check, and identical part for part to the same computed at 1516a56."
+  }
 }

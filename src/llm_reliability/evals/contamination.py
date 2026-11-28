@@ -548,26 +548,39 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n!!! {summary['invalid_runs']} INVALID RUNS - these verdicts are not usable. "
               f"incomplete: {summary['incomplete_ids']}")
 
+    from llm_reliability.evals.staleness import carried, record_fingerprint
+
+    body: dict[str, Any] = {
+        "model": model,
+        "date": str(date.today()),
+        "runs": runs,
+        "max_tokens": None if (args.rescore or args.merge_from) else args.max_tokens,
+        "merged_from": provenance or None,
+        "question_ids": [q.id for q in questions],
+        "system_prompt": SYSTEM_PROMPT,
+        "tolerance": {"exact": EXACT_TOLERANCE, "rough": ROUGH_TOLERANCE},
+        "summary": summary,
+        "verdicts": [asdict(v) | {"excluded": v.excluded} for v in verdicts],
+        "answers": [asdict(a) for a in answers],
+    }
+    # What the model saw, for the CI gate's staleness check (evals/staleness.py). A
+    # re-score or merge called no model, so it keeps its sources' fingerprint, if they agree.
+    if args.merge_from:
+        sources = [json.loads(p.read_text(encoding="utf-8")) for p in args.merge_from]
+        recorded = carried([s.get("fingerprint") for s in sources])
+    elif args.rescore:
+        recorded = carried([saved.get("fingerprint")])
+    else:
+        recorded = record_fingerprint(
+            "contamination",
+            settings,
+            body,
+            used={"answer.model": model, "answer.max_tokens": args.max_tokens},
+        )
+    if recorded is not None:
+        body["fingerprint"] = recorded
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(
-        json.dumps(
-            {
-                "model": model,
-                "date": str(date.today()),
-                "runs": runs,
-                "max_tokens": None if (args.rescore or args.merge_from) else args.max_tokens,
-                "merged_from": provenance or None,
-                "question_ids": [q.id for q in questions],
-                "system_prompt": SYSTEM_PROMPT,
-                "tolerance": {"exact": EXACT_TOLERANCE, "rough": ROUGH_TOLERANCE},
-                "summary": summary,
-                "verdicts": [asdict(v) | {"excluded": v.excluded} for v in verdicts],
-                "answers": [asdict(a) for a in answers],
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
+    out.write_text(json.dumps(body, indent=2), encoding="utf-8")
     print(f"\nwrote {out}")
     return 1 if summary["invalid_runs"] else 0
 
