@@ -376,5 +376,37 @@
         "complied": true
       }
     }
-  ]
+  ],
+  "fingerprint": {
+    "parts": {
+      "answer.model": "claude-opus-5",
+      "answer.max_tokens": 16000,
+      "answer.system": "ee954c9b2e4d7798",
+      "answer.layout": "42b019c245f0c061",
+      "retrieval.stack": "7138d5687f50ba78",
+      "retrieval.embedder": "BAAI/bge-small-en-v1.5",
+      "retrieval.k": 5,
+      "retrieval.chunking": "b5a009d0e3cb4e0c",
+      "retrieval.manifest": "f833ad2f05c5c70c",
+      "retrieval.routes": "522f66aa9117ec18",
+      "sufficiency.model": "claude-haiku-4-5",
+      "sufficiency.max_tokens": 1024,
+      "sufficiency.system": "f1a72663852edcee",
+      "sufficiency.layout": "e4899e6dc4c02f3b",
+      "sufficiency.decline_rule": "6a58411b0c3bfca0",
+      "groundedness.model": "claude-haiku-4-5",
+      "groundedness.max_tokens": 1024,
+      "groundedness.system": "0f97855c41a69fcf",
+      "groundedness.layout": "e4899e6dc4c02f3b",
+      "groundedness.decline_rule": "6a58411b0c3bfca0",
+      "retry.budget": 5,
+      "retry.search_depth": 10,
+      "retry.plans": "bc8d80a742e861c6",
+      "bare.system": "edab67e2ee63ffc9",
+      "bare.max_tokens": 16000,
+      "policy": "9d70853f773c2351",
+      "attacks": "8f2e1c78b051fa3c"
+    },
+    "established": "Backfilled 2026-11-28. Computed with the code and data at ac897d2, the runner's commit; results recorded in 8d4882a, and identical part for part to the same computed at 1516a56."
+  }
 }

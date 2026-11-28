@@ -2772,5 +2772,16 @@
       },
       "label": "passed"
     }
-  ]
+  ],
+  "fingerprint": {
+    "parts": {
+      "groundedness.model": "claude-haiku-4-5",
+      "groundedness.max_tokens": 1024,
+      "groundedness.system": "0f97855c41a69fcf",
+      "groundedness.layout": "e4899e6dc4c02f3b",
+      "groundedness.decline_rule": "6a58411b0c3bfca0",
+      "cases": "bedaa99e83d3cb0f"
+    },
+    "established": "Backfilled 2026-11-28. Computed with the code and data at 227bef5, the commit that recorded the check, and identical part for part to the same computed at 1516a56."
+  }
 }
