@@ -217,8 +217,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Corpus: raw filings and extracted text are reproducible via `python -m llm_reliability.rag.fetch`.
-# The manifest is committed so the exact filing set stays pinned.
+# Corpus: the raw filings are reproducible via `python -m llm_reliability.rag.fetch`, and the
+# index via `python -m llm_reliability.rag.ingest`. The extracted text (data/corpus/text/) is
+# committed since Phase 5 (decisions.md #40): CI re-measures retrieval on every PR and needs the
+# exact text every number was measured on. The manifest pins its hashes.
 data/raw/
-data/corpus/text/
 data/chroma/
