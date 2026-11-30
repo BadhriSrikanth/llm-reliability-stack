@@ -121,6 +121,39 @@ def test_the_summary_is_appended_for_ci(monkeypatch, tmp_path):
     assert summary.read_text(encoding="utf-8").startswith("earlier step\n### Gate:")
 
 
+def test_retrieval_rows_are_exact_counts_with_named_misses():
+    from llm_reliability.evals.retrieval_metrics import QuestionResult, score, score_by_category
+
+    results = [
+        QuestionResult("q1", "lookup", (1,)),
+        QuestionResult("q2", "lookup", (None,)),
+        QuestionResult("q3", "cross_year", (2, 7)),
+        QuestionResult("q4", "cross_year", (None, 3)),
+    ]
+    run = type(
+        "Run",
+        (),
+        {
+            "overall": score(results, gate.RETRIEVAL_KS),
+            "per_category": score_by_category(results, gate.RETRIEVAL_KS),
+            "results": results,
+            "routing": [{"unreachable_groups": []}] * 3 + [{"unreachable_groups": ["b"]}],
+        },
+    )()
+    rows = {m.name: m.value for m in gate.retrieval_rows(run)}
+    assert rows["retrieval.any@1"] == "1/4"
+    assert rows["retrieval.any@5"] == "3/4"
+    assert rows["retrieval.all@5"] == "1/4"  # q3's second figure only arrives at rank 7
+    assert rows["retrieval.any@5.cross_year"] == "2/2"
+    assert rows["retrieval.routing_exact"] == "3/4"
+    assert rows["retrieval.no_evidence_at_5"] == ["q2"]
+
+
+def test_a_float_like_mrr_has_a_direction():
+    assert judge(Metric("retrieval.mrr", 0.4376, "higher"), 0.4378) == "worse"
+    assert judge(Metric("retrieval.mrr", 0.44, "higher"), 0.4376) == "better"
+
+
 def test_absent_values_are_shown_plainly():
     assert gate.show(MISSING) == "(absent)"
     assert gate.show([]) == "none"

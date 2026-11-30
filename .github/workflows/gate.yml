@@ -3,9 +3,14 @@
 # CI never pays: LLM_MODE is fake and no API key is stored, so anything that reached the
 # real client would fail for want of a key rather than spend.
 #
-# Two layers so far: code health (ruff, tests), then the gate, which recomputes every free
-# number and compares it with data/evals/scoreboard.json. Staleness checks for the paid
-# numbers come later as part of the same gate.
+# Code health first (ruff, tests). Then the gate recomputes every free number, retrieval
+# included, and compares it with data/evals/scoreboard.json, along with whether each paid
+# result still matches the code.
+#
+# Retrieval needs two local models and a vector index, and neither is in git. Both are
+# built once and cached: the models by their pinned revisions, the index by a hash of
+# the text and the code that chunks and embeds it. A cold build takes much longer than a
+# warm run.
 #
 # Kept thin on purpose: every step is a command that also runs on the laptop.
 
@@ -29,8 +34,9 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    # The default is 360 minutes; one hung run would spend a sixth of the free month.
-    timeout-minutes: 20
+    # The default is 360 minutes. This allows for a cold index build on a 2-core runner;
+    # a warm run needs a fraction of it.
+    timeout-minutes: 50
     env:
       LLM_MODE: fake
     steps:
@@ -63,6 +69,71 @@ jobs:
         env:
           HF_HUB_OFFLINE: "1"
           TRANSFORMERS_OFFLINE: "1"
+
+      # --- retrieval's models and index: restored from cache, built only on a miss -------
+      # Each step below runs even if lint or tests failed, so the gate still gets its
+      # numbers; restores and saves are separate steps so a built index is kept even when
+      # the gate goes red.
+
+      - name: Restore the models
+        id: models
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-small-5c38ec7c-minilm-233902d2
+
+      # The revisions every retrieval number was measured with. If the hub now serves
+      # different weights, stop here rather than measure a different model by accident.
+      - name: Download the models (cache miss)
+        id: download
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.models.outputs.cache-hit != 'true' }}
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          from sentence_transformers import CrossEncoder, SentenceTransformer
+          PINNED = {
+              "BAAI/bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+              "cross-encoder/ms-marco-MiniLM-L-6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+          }
+          SentenceTransformer("BAAI/bge-small-en-v1.5")
+          CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+          hub = Path.home() / ".cache" / "huggingface" / "hub"
+          for repo, pinned in PINNED.items():
+              got = (hub / f"models--{repo.replace('/', '--')}" / "refs" / "main").read_text().strip()
+              print(f"{repo}: {got}")
+              assert got == pinned, f"{repo}: the hub now serves {got}; measured with {pinned}"
+          EOF
+
+      - name: Save the models
+        if: ${{ !cancelled() && steps.download.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/huggingface
+          key: ${{ steps.models.outputs.cache-primary-key }}
+
+      - name: Restore the index
+        id: index
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: data/chroma
+          key: index-${{ hashFiles('data/corpus/text/**', 'data/corpus/manifest.json', 'src/llm_reliability/rag/chunking.py', 'src/llm_reliability/rag/documents.py', 'src/llm_reliability/rag/embeddings.py', 'src/llm_reliability/rag/store.py', 'src/llm_reliability/rag/ingest.py', 'src/llm_reliability/rag/fetch.py') }}
+
+      - name: Build the index (cache miss)
+        id: build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.index.outputs.cache-hit != 'true' }}
+        run: python -m llm_reliability.rag.ingest
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+
+      - name: Save the index
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        uses: actions/cache/save@v4
+        with:
+          path: data/chroma
+          key: ${{ steps.index.outputs.cache-primary-key }}
 
       # Runs even when lint or tests failed, so the numbers are always on the PR; skipped
       # only if the project never installed. The table lands on the run's summary page.
