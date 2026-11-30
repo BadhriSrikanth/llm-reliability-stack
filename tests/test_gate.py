@@ -86,11 +86,32 @@ def test_the_input_stage_maps_decisions_to_the_attack_sets_actions():
     assert gate.action_of(flag_only) == "allow"
 
 
-def _patch(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, metrics: list[Metric]) -> Path:
+def _patch(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, metrics: list[Metric], fresh: bool = True
+) -> Path:
     path = tmp_path / "scoreboard.json"
     monkeypatch.setattr(gate, "measure", lambda settings: metrics)
     monkeypatch.setattr(gate, "scoreboard_path", lambda settings: path)
+    # Never touch the real dashboard from a test.
+    monkeypatch.setattr(gate, "dashboard_current", lambda settings: fresh)
+    monkeypatch.setattr(gate, "refresh_dashboard", lambda settings: tmp_path / "dashboard.html")
     return path
+
+
+def test_a_stale_dashboard_fails_the_gate_even_when_every_number_matches(monkeypatch, tmp_path):
+    path = _patch(monkeypatch, tmp_path, [Metric("a", 1)], fresh=False)
+    gate.write_scoreboard(path, [Metric("a", 1)])
+    summary = tmp_path / "summary.md"
+    assert gate.main(["--summary", str(summary)]) == 1
+    assert "dashboard.html is out of date" in summary.read_text(encoding="utf-8")
+
+
+def test_update_rebuilds_the_dashboard_with_the_scoreboard(monkeypatch, tmp_path):
+    rebuilt = []
+    _patch(monkeypatch, tmp_path, [Metric("a", 1)])
+    monkeypatch.setattr(gate, "refresh_dashboard", lambda settings: rebuilt.append(1) or tmp_path)
+    assert gate.main(["--update"]) == 0
+    assert rebuilt == [1]
 
 
 def test_comparing_never_writes_the_scoreboard(monkeypatch, tmp_path):
