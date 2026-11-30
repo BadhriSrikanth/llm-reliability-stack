@@ -665,13 +665,38 @@ def main(argv: list[str] | None = None) -> int:
         write_scoreboard(path, metrics, known)
         print(text(compare(metrics, {m.name: m.value for m in metrics}), known))
         print(f"\nwrote {path} ({len(failed(rows))} numbers changed)")
+        # The dashboard reads the scoreboard, so it is rebuilt with it, never left behind.
+        print(f"wrote {refresh_dashboard(settings)}")
         return 0
 
+    fresh = dashboard_current(settings)
     print(text(rows, previous))
+    print(DASHBOARD_OK if fresh else DASHBOARD_STALE)
     if args.summary is not None:
         with args.summary.open("a", encoding="utf-8") as f:
             f.write(markdown(rows, previous))
-    return 1 if failed(rows) else 0
+            f.write(("" if fresh else f"**{DASHBOARD_STALE}**\n") + "\n")
+    return 1 if failed(rows) or not fresh else 0
+
+
+DASHBOARD_OK = "dashboard: up to date"
+DASHBOARD_STALE = (
+    "dashboard: docs/dashboard.html is out of date - run "
+    "`python -m llm_reliability.evals.dashboard` and commit it"
+)
+
+
+def dashboard_current(settings: Settings) -> bool:
+    """Whether the committed page is what the result files produce (decisions.md #40)."""
+    from llm_reliability.evals import dashboard
+
+    return dashboard.is_current(settings)
+
+
+def refresh_dashboard(settings: Settings) -> Path:
+    from llm_reliability.evals import dashboard
+
+    return dashboard.write(settings)
 
 
 if __name__ == "__main__":

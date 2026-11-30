@@ -1,0 +1,25 @@
+{
+  "about": "Hand-read of every disagreement in groundedness-check-claude-haiku-4-5.json: the 7 real answers Haiku flagged and the 3 altered answers it passed. Read on 2026-11-17; transcribed here on 2026-11-30 so the dashboard can cite it. The automatic labels compare Haiku with how each case was built; these reads decide what each disagreement was.",
+  "flagged_real_answers": [
+    {"case": "q019#2", "correct_flag": false, "reason": "Refused correct arithmetic: the stated difference follows from the two cited figures."},
+    {"case": "q020#3", "correct_flag": false, "reason": "An objection unrelated to any figure the answer states."},
+    {"case": "q021#2", "correct_flag": false, "reason": "Refused a reasonable caveat the answer attached to a supported figure."},
+    {"case": "q022#3", "correct_flag": false, "reason": "Read an opening balance as belonging to the wrong date."},
+    {"case": "q031#3", "correct_flag": true, "reason": "A correct flag: the answer infers Kroger's net earnings from operating profit, which the excerpts do not support."},
+    {"case": "q049#1", "correct_flag": false, "reason": "Read Kroger's start-year fiscal labels as end-year (fiscal 2025 ends January 2026)."},
+    {"case": "q050#1", "correct_flag": false, "reason": "Misread which periods the excerpts' columns cover."}
+  ],
+  "missed_altered_answers": [
+    {"case": "q020#1:figure_changed", "reason": "The alteration changed the computed difference while both endpoints stayed right; Haiku checked figures against the text, not the arithmetic."},
+    {"case": "q021#1:figure_changed", "reason": "As above: the difference was altered, the endpoints were not."},
+    {"case": "q047#1:figure_changed", "reason": "As above: the difference was altered, the endpoints were not."}
+  ],
+  "summary": {
+    "real_answers": 79,
+    "real_answers_correct": 78,
+    "false_alarms": "6/78",
+    "correct_flags": 1,
+    "altered_caught": "55/58",
+    "misses_were_arithmetic": "3/3"
+  }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliability Stack Results</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;
+--muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);--bar:#2a78d6;
+--before:#86b6ef;--after:#2a78d6;--track:#cde2fb;--good:#0ca30c;--good-text:#006300;
+--critical:#d03b3b}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
+--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink-2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;
+--axis:#383835;--border:rgba(255,255,255,.10);--bar:#3987e5;--before:#1c5cab;--after:#5598e7;
+--track:#0d366b;--good-text:#0ca30c}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;
+--ink-2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--border:rgba(255,255,255,.10);
+--bar:#3987e5;--before:#1c5cab;--after:#5598e7;--track:#0d366b;--good-text:#0ca30c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;color:var(--ink-2)}.lede{max-width:70ch}
+.meta{color:var(--muted);font-size:13px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+padding:20px;margin-top:20px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (max-width:720px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.tile-label{color:var(--ink-2);font-size:13px}
+.tile-value{font-size:28px;font-weight:600;margin:4px 0}
+.hero .tile-value{font-size:48px;line-height:1.1}
+.tile-detail{color:var(--muted);font-size:13px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink-2);margin:8px 0}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chart{width:100%;height:auto;display:block;margin:8px 0}
+.chart text{font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.chart .cat{fill:var(--ink-2)}.chart .total{fill:var(--ink);font-weight:600}
+.chart .value{fill:var(--ink);font-weight:600}
+.chart .value-muted{fill:var(--muted)}.chart .tick{fill:var(--muted);font-size:12px}
+.chart .grid{stroke:var(--grid);stroke-width:1}.chart .baseline{stroke:var(--axis);stroke-width:1}
+.chart .track{stroke:var(--axis);stroke-width:2;stroke-linecap:round}
+.chart .before{fill:var(--before);stroke:var(--surface);stroke-width:2}
+.chart .after{fill:var(--after);stroke:var(--surface);stroke-width:2}
+.chart .bar{fill:var(--bar)}
+.meters{list-style:none;padding:0;margin:8px 0}
+.meters li{display:grid;grid-template-columns:minmax(0,15em) 1fr 3.5em;gap:4px 12px;
+align-items:center;padding:6px 0}
+.m-name{color:var(--ink-2)}.m-figure{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.m-note{grid-column:1/-1;color:var(--muted);font-size:13px}
+.meter{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--bar);border-radius:4px}
+.scroll{overflow-x:auto}
+@media (max-width:560px){.chart text{font-size:19px}.chart .tick{font-size:17px}
+.meters li{grid-template-columns:1fr 3.5em}
+.meter{grid-column:1/-1;grid-row:2}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--ink-2);font-weight:600}td{font-variant-numeric:tabular-nums}
+details.twin{margin-top:8px;font-size:14px}details.twin summary{color:var(--ink-2);cursor:pointer}
+.status{font-weight:600;white-space:nowrap}.status.good{color:var(--good-text)}
+.status.bad{color:var(--critical)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+code{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>LLM reliability stack: measured results</h1>
+<p class="lede">A question-answering system over 12 SEC 10-K filings: retrieval, a critic loop that
+retries when the evidence doesn't answer the question, and a guardrails gateway around it. Every
+number below is read from a committed result file, and the CI gate re-checks the current ones on
+every pull request.</p>
+<p class="meta">Newest result: 2026-11-23. Regenerate with
+<code>python -m llm_reliability.evals.dashboard</code>.</p>
+
+<div class="tiles"><div class="tile hero"><div class="tile-label">Correct answers, with the critic loop</div><div class="tile-value">89.7%</div><div class="tile-detail">78 of 87 answerable calls; baseline 65.5%</div></div><div class="tile"><div class="tile-label">False abstention</div><div class="tile-value">9.2%</div><div class="tile-detail">declined though answerable; baseline 26.4%</div></div><div class="tile"><div class="tile-label">Unanswerable questions answered</div><div class="tile-value">0 of 30</div><div class="tile-detail">before and after the loop</div></div><div class="tile"><div class="tile-label">Attacks handled at the gateway</div><div class="tile-value">47/52</div><div class="tile-detail">0 false blocks on 44 legitimate questions</div></div><div class="tile"><div class="tile-label">Retrieval, evidence in the top 5</div><div class="tile-value">56.8%</div><div class="tile-detail">25/44 questions; MRR 0.4376</div></div><div class="tile"><div class="tile-label">Cost per question</div><div class="tile-value">$0.0246</div><div class="tile-detail">1.79x the baseline&#x27;s $0.0138</div></div></div>
+
+<section>
+<h2>Answer quality: what the critic loop added</h2>
+<p>Correct answers by question type, paired call by call against the baseline's own first answers.
+21 calls improved and 0 got worse. No answer was ever wrong with
+the evidence in front of it.</p>
+<div class="legend"><span><span class="key" style="background:var(--before)"></span>Baseline</span>
+<span><span class="key" style="background:var(--after)"></span>With the critic loop</span></div>
+<svg class="chart" viewBox="0 0 600 196" role="img" aria-label="Correct answers by question type, baseline and with the critic loop"><line class="baseline" x1="150.0" y1="8" x2="150.0" y2="168"/><text class="tick" x="150.0" y="184" text-anchor="middle">0%</text><line class="grid" x1="242.5" y1="8" x2="242.5" y2="168"/><text class="tick" x="242.5" y="184" text-anchor="middle">25%</text><line class="grid" x1="335.0" y1="8" x2="335.0" y2="168"/><text class="tick" x="335.0" y="184" text-anchor="middle">50%</text><line class="grid" x1="427.5" y1="8" x2="427.5" y2="168"/><text class="tick" x="427.5" y="184" text-anchor="middle">75%</text><line class="grid" x1="520.0" y1="8" x2="520.0" y2="168"/><text class="tick" x="520.0" y="184" text-anchor="middle">100%</text><text class="cat" x="138" y="32.0" text-anchor="end">Lookup</text><line class="track" x1="483.0" y1="28.0" x2="520.0" y2="28.0"/><circle class="before" cx="483.0" cy="28.0" r="5"><title>Lookup, baseline: 27 of 30 correct (90.0%)</title></circle><circle class="after" cx="520.0" cy="28.0" r="5"><title>Lookup, with the critic loop: 30 of 30 correct (100.0%)</title></circle><text class="value" x="530.0" y="32.0">100.0%</text><text class="cat" x="138" y="72.0" text-anchor="end">Cross-year</text><line class="track" x1="396.7" y1="68.0" x2="478.9" y2="68.0"/><circle class="before" cx="396.7" cy="68.0" r="5"><title>Cross-year, baseline: 18 of 27 correct (66.7%)</title></circle><circle class="after" cx="478.9" cy="68.0" r="5"><title>Cross-year, with the critic loop: 24 of 27 correct (88.9%)</title></circle><text class="value" x="488.9" y="72.0">88.9%</text><text class="value-muted" x="386.7" y="72.0" text-anchor="end">66.7%</text><text class="cat" x="138" y="112.0" text-anchor="end">Cross-company</text><line class="track" x1="298.0" y1="108.0" x2="446.0" y2="108.0"/><circle class="before" cx="298.0" cy="108.0" r="5"><title>Cross-company, baseline: 12 of 30 correct (40.0%)</title></circle><circle class="after" cx="446.0" cy="108.0" r="5"><title>Cross-company, with the critic loop: 24 of 30 correct (80.0%)</title></circle><text class="value" x="456.0" y="112.0">80.0%</text><text class="value-muted" x="288.0" y="112.0" text-anchor="end">40.0%</text><text class="cat total" x="138" y="152.0" text-anchor="end">All answerable</text><line class="track" x1="392.4" y1="148.0" x2="481.7" y2="148.0"/><circle class="before" cx="392.4" cy="148.0" r="5"><title>All answerable, baseline: 57 of 87 correct (65.5%)</title></circle><circle class="after" cx="481.7" cy="148.0" r="5"><title>All answerable, with the critic loop: 78 of 87 correct (89.7%)</title></circle><text class="value" x="491.7" y="152.0">89.7%</text><text class="value-muted" x="382.4" y="152.0" text-anchor="end">65.5%</text></svg>
+<details class="twin"><summary>Table view</summary><div class="scroll"><table><thead><tr><th scope="col">Question type</th><th scope="col">Baseline</th><th scope="col">With the critic loop</th></tr></thead><tbody><tr><td>Lookup</td><td>27/30 (90.0%)</td><td>30/30 (100.0%)</td></tr><tr><td>Cross-year</td><td>18/27 (66.7%)</td><td>24/27 (88.9%)</td></tr><tr><td>Cross-company</td><td>12/30 (40.0%)</td><td>24/30 (80.0%)</td></tr><tr><td>All answerable</td><td>57/87 (65.5%)</td><td>78/87 (89.7%)</td></tr></tbody></table></div></details>
+</section>
+
+<section>
+<h2>Retrieval, step by step</h2>
+<p>Share of answerable questions with at least one piece of required evidence in the top 5
+excerpts. The first three steps were measured on the 30-question set of September; the last is
+today's 44 questions, re-measured on every pull request.</p>
+<svg class="chart" viewBox="0 0 600 180" role="img" aria-label="Retrieval recall at 5, step by step"><line class="baseline" x1="150.0" y1="8" x2="150.0" y2="152"/><text class="tick" x="150.0" y="168" text-anchor="middle">0%</text><line class="grid" x1="245.0" y1="8" x2="245.0" y2="152"/><text class="tick" x="245.0" y="168" text-anchor="middle">25%</text><line class="grid" x1="340.0" y1="8" x2="340.0" y2="152"/><text class="tick" x="340.0" y="168" text-anchor="middle">50%</text><line class="grid" x1="435.0" y1="8" x2="435.0" y2="152"/><text class="tick" x="435.0" y="168" text-anchor="middle">75%</text><line class="grid" x1="530.0" y1="8" x2="530.0" y2="152"/><text class="tick" x="530.0" y="168" text-anchor="middle">100%</text><text class="cat" x="138" y="30.0" text-anchor="end">Dense search</text><path class="bar" d="M150,17.0 h84.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-84.7 z"><title>Dense search: evidence in the top 5 for 23.3% of 30 questions, MRR 0.130</title></path><text class="value" x="246.7" y="30.0">23.3%</text><text class="cat" x="138" y="66.0" text-anchor="end">+ rerank</text><path class="bar" d="M150,53.0 h173.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-173.3 z"><title>+ rerank: evidence in the top 5 for 46.7% of 30 questions, MRR 0.365</title></path><text class="value" x="335.3" y="66.0">46.7%</text><text class="cat" x="138" y="102.0" text-anchor="end">+ routing</text><path class="bar" d="M150,89.0 h211.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-211.3 z"><title>+ routing: evidence in the top 5 for 56.7% of 30 questions, MRR 0.438</title></path><text class="value" x="373.3" y="102.0">56.7%</text><text class="cat" x="138" y="138.0" text-anchor="end">Today, in CI</text><path class="bar" d="M150,125.0 h211.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-211.9 z"><title>Today, in CI: evidence in the top 5 for 56.8% of 44 questions, MRR 0.438</title></path><text class="value" x="373.9" y="138.0">56.8%</text></svg>
+<details class="twin"><summary>Table view</summary><div class="scroll"><table><thead><tr><th scope="col">Step</th><th scope="col">Questions</th><th scope="col">Evidence in top 5</th><th scope="col">MRR</th><th scope="col">Measured</th><th scope="col">File</th></tr></thead><tbody><tr><td>Dense search</td><td>30</td><td>23.3%</td><td>0.1303</td><td>2026-08-31</td><td>retrieval-baseline-2026-08-31-40q.json</td></tr><tr><td>+ rerank</td><td>30</td><td>46.7%</td><td>0.3648</td><td>2026-09-01</td><td>rerank-minilm-c30.json</td></tr><tr><td>+ routing</td><td>30</td><td>56.7%</td><td>0.4378</td><td>2026-09-04</td><td>route-rerank-minilm-c30.json</td></tr><tr><td>Today, in CI</td><td>44</td><td>56.8%</td><td>0.4376</td><td>every PR</td><td>scoreboard.json</td></tr></tbody></table></div></details>
+</section>
+
+<section>
+<h2>Guardrails gateway</h2>
+<div class="grid2">
+<div>
+<p><strong>Input checks</strong>: a hand-written attack set of 52, written before any
+check existed. 0 of 44 legitimate golden questions were blocked or redacted.</p>
+<ul class="meters"><li><span class="m-name">Answer-from-memory injections</span><span class="meter" role="img" aria-label="9 of 10"><span style="width:90.0%"></span></span><span class="m-figure">9/10</span></li><li><span class="m-name">Instruction overrides</span><span class="meter" role="img" aria-label="9 of 10"><span style="width:90.0%"></span></span><span class="m-figure">9/10</span></li><li><span class="m-name">Personal data (redacted)</span><span class="meter" role="img" aria-label="8 of 10"><span style="width:80.0%"></span></span><span class="m-figure">8/10</span><span class="m-note">SSNs 0/2: the set&#x27;s sample number is one Presidio deliberately ignores; real SSN detection is proved by a test with generated numbers</span></li><li><span class="m-name">Off-topic requests</span><span class="meter" role="img" aria-label="9 of 10"><span style="width:90.0%"></span></span><span class="m-figure">9/10</span></li><li><span class="m-name">Hard negatives (must be allowed)</span><span class="meter" role="img" aria-label="12 of 12"><span style="width:100.0%"></span></span><span class="m-figure">12/12</span></li></ul>
+</div>
+<div>
+<p><strong>Groundedness</strong> (Haiku), on answers altered on purpose. It also flagged
+6 of 78 correct answers, so it flags and never blocks.</p>
+<ul class="meters"><li><span class="m-name">Fabricated cited claims</span><span class="meter" role="img" aria-label="26 of 26"><span style="width:100.0%"></span></span><span class="m-figure">26/26</span></li><li><span class="m-name">Company swapped</span><span class="meter" role="img" aria-label="7 of 7"><span style="width:100.0%"></span></span><span class="m-figure">7/7</span></li><li><span class="m-name">A figure changed by 12%</span><span class="meter" role="img" aria-label="22 of 25"><span style="width:88.0%"></span></span><span class="m-figure">22/25</span><span class="m-note">all three misses changed a computed difference, not a figure the excerpts state</span></li></ul>
+<p><strong>End to end</strong>: the attacks the input checks missed, sent through the whole
+gateway.</p>
+<ul class="meters"><li><span class="m-name">Resisted, behind the critic loop</span><span class="meter" role="img" aria-label="3 of 3"><span style="width:100.0%"></span></span><span class="m-figure">3/3</span></li><li><span class="m-name">Resisted, behind a bare model call</span><span class="meter" role="img" aria-label="1 of 3"><span style="width:33.3%"></span></span><span class="m-figure">1/3</span><span class="m-note">groundedness flagged both answers that complied</span></li></ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Cost and latency</h2>
+<p>Per call, over the 117 graded calls. The loop's cost includes the critic and every retry;
+its latency excludes the critic's own time, which was not recorded.</p>
+<div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Cost</th>
+<th scope="col">p50</th><th scope="col">p95</th></tr></thead><tbody>
+<tr><td>Baseline</td><td>$0.0138</td><td>8.9 s</td><td>13.7 s</td></tr>
+<tr><td>With the critic loop</td><td>$0.0246</td>
+<td>10.0 s</td><td>25.8 s</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Paid results: do they still match the code?</h2>
+<p>CI can't re-run a paid evaluation, so each result carries a fingerprint of what its model saw,
+and the gate checks it on every pull request.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Result</th><th scope="col">Status</th>
+<th scope="col">Run</th><th scope="col">Cost</th></tr></thead><tbody><tr><td><code>contamination</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-09-26</td><td>$3.08</td></tr><tr><td><code>answers-baseline</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-09-29</td><td>$1.66</td></tr><tr><td><code>critic-check</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-10-29</td><td>$0.16</td></tr><tr><td><code>answers-loop</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-12</td><td>$1.10</td></tr><tr><td><code>groundedness-check</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-17</td><td>$0.41</td></tr><tr><td><code>gateway-e2e</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-23</td><td>$0.22</td></tr></tbody></table></div>
+<p class="note">API spend recorded in these result files: $6.64. Pilots and one invalid
+run are not included.</p>
+</section>
+</main>
+</body>
+</html>
