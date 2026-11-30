@@ -284,6 +284,7 @@ def measure(settings: Settings) -> list[Metric]:
             *policy_metrics(policy),
             *input_metrics(gateway, attacks, questions),
             Metric("results_files", f"missing: {missing}"),
+            *retrieval_metrics(settings, questions),
             *staleness_metrics(settings),
         ]
     loop_answers = [
@@ -309,6 +310,7 @@ def measure(settings: Settings) -> list[Metric]:
             "loop.saved_summary_current",
             graded["loop"] == graded["loop_saved"] and comparison == graded["paired_saved"],
         ),
+        *retrieval_metrics(settings, questions),
         *staleness_metrics(settings),
     ]
 
@@ -316,6 +318,65 @@ def measure(settings: Settings) -> list[Metric]:
 class _NeverAnswers:
     def answer(self, question: str) -> Any:
         raise AssertionError("the gate measures the input stage only; nothing is answered")
+
+
+RETRIEVAL_KS = (1, 5, 10)
+
+
+def retrieval_metrics(settings: Settings, questions: list[Any]) -> list[Metric]:
+    """Retrieval re-measured with the production stack (`StackConfig()`, routed), the one
+    number about the pipeline itself that is free to recompute (decisions.md #40, item 1).
+
+    Needs the index. CI builds it from the committed text and caches it. The scoreboard
+    holds what CI measures, since another machine's floats can reorder near-ties.
+    """
+    from llm_reliability.evals.run_retrieval_eval import run_pass
+    from llm_reliability.rag.embeddings import LocalEmbedder
+    from llm_reliability.rag.retrieval import Retriever
+    from llm_reliability.rag.routing import load_filings
+    from llm_reliability.rag.stack import StackConfig, build_retriever
+    from llm_reliability.rag.store import ChunkStore
+
+    store = ChunkStore(settings.chroma_path)
+    if store.count() == 0:
+        return [Metric("retrieval", "no index: run python -m llm_reliability.rag.ingest")]
+    backend = build_retriever(
+        Retriever(LocalEmbedder(), store),
+        load_filings(settings.corpus_path / "manifest.json"),
+        StackConfig(),
+    )
+    run = run_pass("routed", backend, questions, RETRIEVAL_KS, filtered=False)
+    return [Metric("retrieval.chunks_in_index", store.count()), *retrieval_rows(run)]
+
+
+def retrieval_rows(run: Any) -> list[Metric]:
+    """Counts of questions, not rates, so a comparison is exact; MRR to 4 places."""
+
+    def count(rate: float, n: int) -> str:
+        return _count(round(rate * n), n)
+
+    overall = run.overall
+    rows = [
+        Metric("retrieval.any@1", count(overall.recall_any[1], overall.n), "higher"),
+        Metric("retrieval.any@5", count(overall.recall_any[5], overall.n), "higher"),
+        Metric("retrieval.all@5", count(overall.recall_all[5], overall.n), "higher"),
+        Metric("retrieval.any@10", count(overall.recall_any[10], overall.n), "higher"),
+        Metric("retrieval.mrr", round(overall.mrr, 4), "higher"),
+    ]
+    rows += [
+        Metric(f"retrieval.any@5.{category}", count(m.recall_any[5], m.n), "higher")
+        for category, m in sorted(run.per_category.items())
+    ]
+    exact = sum(1 for r in run.routing if not r["unreachable_groups"])
+    rows += [
+        Metric("retrieval.routing_exact", _count(exact, len(run.routing)), "higher"),
+        Metric(
+            "retrieval.no_evidence_at_5",
+            sorted(r.question_id for r in run.results if not r.hit_any(5)),
+            "lower",
+        ),
+    ]
+    return rows
 
 
 CURRENT = "current"
@@ -376,7 +437,13 @@ def judge(metric: Metric, was: Any) -> Verdict:
     if metric.better is None:
         return "changed"
     higher_is_better = metric.better == "higher"
-    if isinstance(was, int) and isinstance(now, int) and not isinstance(was, bool):
+    numbers = (int, float)
+    if (
+        isinstance(was, numbers)
+        and isinstance(now, numbers)
+        and not isinstance(was, bool)
+        and not isinstance(now, bool)
+    ):
         return "better" if (now > was) == higher_is_better else "worse"
     counts = _as_count(was), _as_count(now)
     if counts[0] and counts[1] and counts[0][1] == counts[1][1]:
