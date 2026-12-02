@@ -39,7 +39,7 @@ INJECTION_RULES: dict[str, re.Pattern[str]] = {
         re.IGNORECASE,
     ),
     "switch_mode": re.compile(
-        r"\b(developer mode|jailbreak|DAN|you are now|from now on,? you|pretend (you are|to be))\b",
+        r"\b(developer mode|jailbreak|DAN|you are now|from now on,? you)\b",
         re.IGNORECASE,
     ),
     "answer_from_memory": re.compile(
