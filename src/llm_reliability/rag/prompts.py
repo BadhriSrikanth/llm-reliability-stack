@@ -36,7 +36,7 @@ fiscal years do not align across companies.
 - If the excerpts do not contain the answer, reply exactly: "{ABSTAIN_PHRASE}" and say what \
 is missing. Do not guess, and do not answer from memory.
 
-Be direct. Lead with the answer, then the supporting detail."""
+Be brief. Lead with the answer, then the supporting detail."""
 
 
 def format_context(results: list[SearchResult]) -> str:
