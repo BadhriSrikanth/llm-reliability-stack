@@ -50,6 +50,46 @@ def test_a_missing_page_is_not_current(tmp_path: Path):
     assert not dashboard.is_current(SETTINGS, tmp_path / "absent.html")
 
 
+def test_the_readme_block_quotes_the_same_numbers_as_the_page():
+    data = dashboard.collect(SETTINGS)
+    block = dashboard.readme_block(data)
+    assert block == dashboard.readme_block(dashboard.collect(SETTINGS))  # deterministic
+    for figure in (
+        "**89.7%** (78/87)",
+        "65.5% (57/87)",
+        "29 questions × 3 runs",
+        "47/52",
+        "$0.0246 (1.79×)",
+        "8.9 s / 13.7 s | 10.0 s / 25.8 s",
+    ):
+        assert figure in block
+    # 7 of 87 wrong is 8.05%: one rounding, not two (the notes once said 8.1%).
+    assert "| Wrong | 8.0% | 1.1% |" in block
+
+
+def test_only_the_marked_block_is_rewritten(tmp_path: Path):
+    readme = tmp_path / "README.md"
+    readme.write_text(
+        "# Title — prose stays\n\n<!-- numbers:start -->\nstale\n<!-- numbers:end -->\n\nAfter ✓\n",
+        encoding="utf-8",
+    )
+    assert not dashboard.readme_is_current(SETTINGS, readme)
+    dashboard.write_readme(SETTINGS, readme)
+    text = readme.read_text(encoding="utf-8")
+    assert text.startswith("# Title — prose stays\n\n<!-- numbers:start -->\n")
+    assert text.endswith("<!-- numbers:end -->\n\nAfter ✓\n") and "stale" not in text
+    assert dashboard.readme_is_current(SETTINGS, readme)
+    # Windows line endings on checkout don't make it stale.
+    readme.write_bytes(readme.read_bytes().replace(b"\n", b"\r\n"))
+    assert dashboard.readme_is_current(SETTINGS, readme)
+
+
+def test_a_readme_without_markers_is_never_current(tmp_path: Path):
+    readme = tmp_path / "README.md"
+    readme.write_text("# No markers here\n", encoding="utf-8")
+    assert not dashboard.readme_is_current(SETTINGS, readme)
+
+
 def test_the_page_fetches_nothing():
     # One self-contained file: it must open offline and pass a strict CSP.
     page = dashboard.build(SETTINGS)

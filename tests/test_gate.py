@@ -103,7 +103,7 @@ def test_a_stale_dashboard_fails_the_gate_even_when_every_number_matches(monkeyp
     gate.write_scoreboard(path, [Metric("a", 1)])
     summary = tmp_path / "summary.md"
     assert gate.main(["--summary", str(summary)]) == 1
-    assert "dashboard.html is out of date" in summary.read_text(encoding="utf-8")
+    assert "the README's numbers are out of date" in summary.read_text(encoding="utf-8")
 
 
 def test_update_rebuilds_the_dashboard_with_the_scoreboard(monkeypatch, tmp_path):
