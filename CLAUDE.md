@@ -10,7 +10,7 @@ One system in three layers, not three projects:
 request → [gateway: input guardrails] → [RAG: retrieve → generate → critic → retry/abstain]
                                               → [gateway: output guardrails] → response
                                                         ↑
-                              [evals: golden set replayed through the whole stack on every PR]
+                              [evals + CI gate: every free number re-measured on every PR]
 ```
 
 The critic in the RAG loop, the groundedness check in the gateway, and the
@@ -50,8 +50,15 @@ done, not after.
 
 ## Workflow
 
-- `main` is protected. Work on a branch, merge via PR — the Phase 5 CI gate exists
-  to block merges, so there has to be a merge to block.
+- Work on a branch, merge via PR, never commit to `main`. Create the branch before the first
+  edit: after a merge the working copy sits on `main`.
+- **Red means don't merge, by rule.** The repo is private on GitHub Free, which does not
+  enforce required checks, so the merge button still works on a red PR. Once the repo is
+  public, make the `gate` check required.
+- **Run the gate before calling a change ready:** `python -m llm_reliability.evals.gate`.
+  It takes about 4 minutes, needs the local index and makes no API calls. If a number moved
+  on purpose, `--update` rewrites `data/evals/scoreboard.json` and `docs/dashboard.html`;
+  commit both in the same PR. Recording a stale paid result also needs `--reason "..."`.
 - Branch names: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
 - Never commit `.env`, API keys, or anything from `D:\project-notes`.
 - **Commit locally, never push.** Stage and commit as work completes, then stop and
@@ -85,8 +92,8 @@ done, not after.
 | 2b | Answer-quality metrics: hallucination, relevancy, abstention | done — on 29 questions: correct **65.5%**, unsupported **0.0%**, false abstention **26.4%**, $1.66; relevancy deferred to the Phase 3 judge |
 | 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%**, false abstention **26.4% → 9.2%**, unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
 | 4 | Guardrails gateway | done — fronts the loop *and* a bare model call; attack set 47/52 at the input with 0 false blocks on 44 legitimate questions; groundedness catches 55/58 defects, set to flag (6/78 false alarms); end to end the loop resisted 3/3 attacks the input missed |
-| 5 | CI gate + dashboard | **next** |
-| 6 | Judge validation, dataset to 100+, README | |
+| 5 | CI gate + dashboard | done — PRs #21–#26: 71 numbers compared exactly on every PR, retrieval included; six paid results fingerprinted for staleness; `docs/dashboard.html` built from the result files. Two demonstration PRs the gate stopped with every test green (#27 a regression, #28 stale results), never merged. About 8 minutes a run, no API calls |
+| 6 | Judge validation, dataset to 100+, README | **next** |
 
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
 delta, and that only exists if the baseline was measured before the critic existed.
@@ -134,6 +141,15 @@ ask before spending.
 
 ## Settled by measurement — do not relitigate
 
+- **The gate compares exactly, with no tolerance.** Nothing it recomputes calls a model, so
+  there is no run-to-run noise to allow for. All 71 numbers come out the same on the laptop
+  and on a Linux runner that built its own index. An improvement fails too: the scoreboard
+  must equal the code, or a later slide back to the old number would pass unnoticed.
+- **Tests and the gate catch different things.** In #27, narrowing one injection rule left
+  every test green while the attack set fell from 47/52 to 46/52. In #28, one word of the
+  answer prompt made three paid results stale, which no test can see. Whether a paid result
+  is current is the gate's job: a test that assumes it breaks on every deliberate prompt
+  change (fixed in #26).
 - **The gateway is policy-driven and fronts anything.** It wraps any answerer: the critic loop,
   or a bare model call with no documents (decision #1's test, passed). Behaviour comes from
   `config/gateway-policy.yaml`; every decision is in the response. Measured 2026-11-13 to
