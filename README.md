@@ -1,42 +1,12 @@
 # LLM Reliability Stack
 
-A retrieval-augmented generation system that **critiques its own answers and retries**,
-wrapped in a policy-driven guardrails gateway, with an evaluation harness that blocks a
-merge when hallucination regresses.
+A question-answering system over twelve SEC 10-K filings (Walmart, Target, Kroger and Costco,
+three years each). It checks whether its evidence actually answers the question and, when it
+doesn't, retrieves differently and tries again. A policy-driven gateway sits in front of it. A CI gate
+re-measures every number that's free to measure on every pull request.
 
-> **Status: Phase 0 of 6.** Scaffold only — no retrieval, no critic, no numbers yet.
-> The metrics table below is deliberately empty; it gets filled from real eval runs,
-> not estimates.
-
-## The idea
-
-These look like three projects. They are three layers of one system, and they share a
-single component:
-
-```
-request ──▶ gateway: input guardrails
-                 │
-                 ▼
-         RAG: retrieve ──▶ generate ──▶ critic ──┐
-                 ▲                               │
-                 └──── reformulate & retry ◀─────┤
-                                                 │ grounded?
-                       abstain ◀─────────────────┘
-                 │
-                 ▼
-         gateway: output guardrails ──▶ response
-
-         evals: golden set replayed through the whole stack on every pull request
-```
-
-The critic inside the loop, the groundedness check in the gateway, and the faithfulness
-metric in the eval harness are **the same evaluator running in three modes**:
-
-| Mode | Where | What it does with the verdict |
-|---|---|---|
-| Corrective | RAG loop | Re-retrieve with a reformulated query, or abstain |
-| Blocking | Gateway | Refuse, redact, or regenerate before the user sees it |
-| Offline scoring | Eval CI | Increment hallucination rate, fail the check |
+Every figure below is read from a committed result file in [`data/evals`](data/evals). Each one can be
+traced to the run that produced it, and the CI gate fails if this README drifts from them.
 
 ## Results
 
@@ -67,65 +37,151 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 | CI gate | 71 numbers compared exactly on every PR; 6 of 6 paid results current |
 <!-- numbers:end -->
 
-Two numbers this project treats as non-optional, because they are what make the rest
-mean anything:
+All of it is on one page in [`docs/dashboard.html`](docs/dashboard.html): a self-contained file, built
+from the same data, that opens offline.
 
-- **Judge validation** — precision and recall of the LLM judge against hand-labelled
-  verdicts. An unvalidated judge makes every metric above decorative.
-- **Contamination rate** — how many candidate questions the model can answer with
-  retrieval switched *off*. Those questions cannot measure grounding and are excluded.
+## How it works
 
-## Stack
-
-| Layer | Choice |
-|---|---|
-| Orchestration | LangGraph — the retry loop is a graph edge, not a chain |
-| Generation | `claude-opus-5` |
-| Critic / judge | `claude-haiku-4-5` — 5× cheaper, and the loop makes 5–7 calls per question |
-| Embeddings | `sentence-transformers`, local — free, offline, no second API key |
-| Vector store | ChromaDB, file-backed |
-| API | FastAPI |
-| PII | Presidio |
-| CI | GitHub Actions, gated on regression vs. `main` |
-
-## Getting started
-
-```bash
-py -3.12 -m venv .venv
-.venv\Scripts\activate
-pip install -e ".[dev]"
-pytest
+```mermaid
+flowchart TD
+    Q(["Question"]) --> IN["Gateway: input checks<br/>injection rules · topic scope · personal data redacted"]
+    IN -->|blocked| REF(["Refused, with every reason"])
+    IN --> RET["Retrieve<br/>route to the right filings, search each, rerank, merge"]
+    RET --> ANS["Answer with Claude Opus<br/>cite the excerpts, or decline"]
+    ANS --> CRIT{"Critic, Claude Haiku:<br/>does the evidence answer<br/>the question as asked?"}
+    CRIT -->|no| RETRY["Retrieve again<br/>one search per date for cross-year questions,<br/>deeper for everything else"]
+    RETRY --> ANS2["Answer again with both sets of excerpts"]
+    CRIT -->|yes, or undecided| OUT
+    ANS2 --> OUT["Gateway: output checks<br/>citations · groundedness, flagged · personal data"]
+    OUT --> RESP(["Answer, plus every decision the gateway made"])
 ```
 
-The tests pass with **no API key and no network** — `LLM_MODE` defaults to `fake`, so a
-fresh checkout runs offline and costs nothing. To use the real API, copy `.env.example`
-to `.env` and add a key.
+**One evaluator, several jobs.** The critic in the loop and the groundedness check in the gateway are
+the same function, `evaluate(claim, evidence, policy)`. Each policy asks a different question:
 
-### Model access
+| Policy | Asks | Used by |
+|---|---|---|
+| Sufficiency | does this evidence hold exactly what was asked, or did the answer substitute something nearby? | the critic loop |
+| Groundedness | is every statement in the answer supported by the excerpts? | the gateway's output check |
 
-Everything goes through one interface with three implementations:
+An answer that declines is judged by a free rule; only the others cost a model call.
+
+**The gateway fronts anything.** It wraps any answerer: the critic loop, or a bare model call with no
+documents at all. Its behaviour comes from one reviewed file,
+[`config/gateway-policy.yaml`](config/gateway-policy.yaml), where each check is set to block, flag,
+redact or off.
+
+## Why the plan changed
+
+The project started as a critic that catches hallucinations. The baseline found nothing for it to
+catch: **no answer was wrong with the evidence in front of it.** Every failure was evidence that never
+arrived. The model either declined, or used a nearby figure and said so ("customer receivables, not
+total receivables").
+
+So the critic asks a different question: *does this evidence answer the question as asked?* When it
+doesn't, the loop retrieves again, choosing how by the shape of the question. Before building it, a
+free pre-check measured which retry strategy could recover the missing evidence for each of the 33
+failed calls. Choosing by question type reached 21. The loop then turned exactly those 21 into correct
+answers and made none worse.
+([`retry-precheck.json`](data/evals/retry-precheck.json),
+[`answers-loop-claude-opus-5.json`](data/evals/answers-loop-claude-opus-5.json))
+
+## Why the numbers can be believed
+
+- **Questions the model already knew were removed first.** Every question was asked with no
+  documents, three times. The 15 it could answer from memory were excluded. Every question that
+  remains needs at least one figure from past the model's knowledge (years ending January 2026), so
+  no answer can come entirely from memory.
+  ([`contamination-claude-opus-5.json`](data/evals/contamination-claude-opus-5.json))
+- **The loop is measured paired.** It starts from the baseline's own first answers, so run-to-run
+  noise can't pose as improvement. Every flip is listed, in both directions.
+- **Grading is by figures, and heuristics only flag.** Answers are matched to the filing's figures
+  within 0.5%. Anything a rule might misjudge goes to a person, and each hand-read is saved with its
+  reason (`data/evals/*overrides*.json`, `*hand-read*.json`).
+- **The model checks were tested before they were trusted,** on answers altered on purpose: changed
+  figures, fabricated citations, swapped companies.
+- **CI re-measures on every pull request,** with no API key and at no cost. Seventy-one numbers are
+  compared exactly with [`data/evals/scoreboard.json`](data/evals/scoreboard.json), and a difference
+  in either direction fails. Results that needed a paid model call are not re-run. Instead each one
+  carries a fingerprint of everything the model was sent, and the gate fails when the code no longer
+  matches. Two pull requests show it working: one weakens an injection rule, the other changes one word
+  of a prompt. Every test passed in both, and the gate caught both.
+
+## Limits
+
+- **The golden set is small.** 29 usable questions, so one question moves a category by about ten
+  points.
+- **The attack set and the injection rules share an author.** That makes 47/52 a ceiling; an attack set
+  written by someone else would be the honest test.
+- **Groundedness can't block.** It wrongly flags 6 of 78 correct answers, and its 3 misses were all
+  arithmetic: it checks figures against the text, not the sums.
+- **181 of 5,040 chunks start partway through a table row,** separating a figure from its label. It's
+  left unfixed on purpose: re-chunking changes retrieval and would invalidate every number above. It's
+  the likeliest cause of some of the remaining failures.
+- **The judge hasn't yet been compared with human labels on real answers.** That's in progress.
+- **The gate can't see the model itself change behind the same model id.** Only a paid re-run can.
+
+## Run it
+
+Python 3.12. Everything below runs with **no API key and no network** except where it says otherwise.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate             # Linux and macOS: source .venv/bin/activate
+pip install -e ".[dev]"
+pytest                             # offline; LLM_MODE defaults to fake
+```
+
+On Linux, install the CPU build of PyTorch first, or pip fetches several GB of GPU libraries:
+`pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+
+Retrieval and the gate need the vector index, which is built from the committed filing text. It takes
+about ten minutes on a laptop CPU, and downloads two small local models the first time:
+
+```bash
+python -m llm_reliability.rag.ingest          # build the index
+python -m llm_reliability.evals.gate          # re-measure every free number, about 4 minutes
+python -m llm_reliability.evals.dashboard     # rebuild docs/dashboard.html and the numbers above
+```
+
+**Asking questions** calls the real model. Copy `.env.example` to `.env`, add an Anthropic API key, and
+set `LLM_MODE=real`. Then:
+
+```bash
+python -m llm_reliability.rag.ask "What were Target's total assets at January 31, 2026?"   # baseline pipeline
+python -m llm_reliability.gateway.app          # the full stack behind the gateway: POST /ask on port 8000
+```
+
+Model access goes through one interface:
 
 | `LLM_MODE` | Behaviour |
 |---|---|
-| `fake` | Deterministic canned responses. No network, no cost. Default. |
+| `fake` | Deterministic canned responses. No network, no cost. The default. |
 | `cassette` | Replays recorded responses; records on a miss when a key is present. |
 | `real` | Calls the API every time. |
 
-Cassettes are keyed on a hash of the request, so changing a prompt misses and records
-fresh rather than silently replaying a stale answer. The same mechanism keeps CI from
-paying for a full eval run on every push.
+## What's where
 
-## Roadmap
-
-| Phase | Content |
+| Path | What |
 |---|---|
-| 0 | Scaffold: config, provider interface, fake client, cassettes ✅ |
-| 1 | Baseline RAG — deliberately linear, no critic |
-| 2 | Golden dataset + eval harness → **baseline numbers** |
-| 3 | LangGraph self-healing loop → measure the delta |
-| 4 | Guardrails gateway with a YAML policy engine |
-| 5 | CI gate + metrics dashboard |
-| 6 | Judge validation, dataset to 100+, write-up |
+| `src/llm_reliability/rag` | chunking, embeddings, routing, reranking, the pipeline, the critic loop |
+| `src/llm_reliability/evaluator` | the shared `evaluate(claim, evidence, policy)` |
+| `src/llm_reliability/gateway` | input and output checks, the policy loader, the HTTP layer |
+| `src/llm_reliability/evals` | graders, runners, the CI gate, staleness fingerprints, the dashboard |
+| `data/golden` | the golden questions with labelled evidence, and the attack set |
+| `data/evals` | every result file and hand-read, and the scoreboard |
+| `data/corpus` | the filing manifest and extracted text |
+| `config/gateway-policy.yaml` | what each gateway check does |
 
-Phase 2 precedes Phase 3 on purpose. The headline claim is a before/after delta, and it
-only exists if the baseline was measured before the critic was built.
+## Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| Generation | `claude-opus-5` | capability where the answer is written |
+| Critic and judge | `claude-haiku-4-5` | the repeated calls are short classifications |
+| Orchestration | LangGraph | the retry branches by question type |
+| Embeddings | `BAAI/bge-small-en-v1.5`, local | free and offline; CI never pays to embed |
+| Reranker | `cross-encoder/ms-marco-MiniLM-L-6-v2`, local | reads the question and the chunk together |
+| Vector store | ChromaDB, file-backed | no server to run |
+| Gateway | plain Python, FastAPI as a thin layer, Presidio for personal data | testable with no server |
+| CI | GitHub Actions | runs on every pull request, no API key |
