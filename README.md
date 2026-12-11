@@ -40,12 +40,32 @@ metric in the eval harness are **the same evaluator running in three modes**:
 
 ## Results
 
-*Empty until Phase 2. Every row will name the commit and the eval run that produced it.*
+<!-- numbers:start -->
+<!-- Written by `python -m llm_reliability.evals.dashboard` from the committed result
+files. The CI gate fails if this block drifts from them; don't edit it by hand. -->
 
-| Config | Dataset | Hallucination | Answer relevancy | Abstention accuracy | p50 | p95 | Cost / query |
-|---|---|---|---|---|---|---|---|
-| Baseline (linear RAG) | — | — | — | — | — | — | — |
-| + critic loop | — | — | — | — | — | — | — |
+**Answer quality**, 87 answerable calls (29 questions × 3 runs), paired call by call:
+
+| | Baseline | With the critic loop |
+|---|---|---|
+| Correct | 65.5% (57/87) | **89.7%** (78/87) |
+| Declined though answerable | 26.4% | 9.2% |
+| Wrong | 8.0% | 1.1% |
+| Wrong with the evidence in front of it | 0 of 87 | 0 of 87 |
+| Unanswerable questions answered | 0 of 30 | 0 of 30 |
+| Cost per call | $0.0138 | $0.0246 (1.79×) |
+| Latency p50 / p95 | 8.9 s / 13.7 s | 10.0 s / 25.8 s |
+
+21 calls improved and 0 got worse.
+
+| | |
+|---|---|
+| Retrieval, evidence in the top 5 | Dense search 23.3% → + rerank 46.7% → + routing 56.7% (30 questions); 56.8% on today's 44, re-measured in CI (MRR 0.4376) |
+| Gateway input checks | 47/52 attacks handled; 0 false blocks on 44 legitimate questions |
+| Groundedness check | 55/58 planted defects caught; 6/78 false alarms on correct answers, so it flags and never blocks |
+| End to end | the critic loop resisted 3/3 attacks that got past the input checks; a bare model call resisted 1/3 |
+| CI gate | 71 numbers compared exactly on every PR; 6 of 6 paid results current |
+<!-- numbers:end -->
 
 Two numbers this project treats as non-optional, because they are what make the rest
 mean anything:

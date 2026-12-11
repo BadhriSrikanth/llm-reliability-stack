@@ -162,6 +162,9 @@ def collect(settings: Settings) -> dict[str, Any]:
             a_all["counts"]["abstained"],
             a_all["valid"],
         ),
+        "runs": baseline["runs"],
+        "wrong": (b_all["counts"].get("wrong", 0), a_all["counts"].get("wrong", 0), a_all["valid"]),
+        "unsupported": (b_all["unsupported"], a_all["unsupported"], a_all["valid"]),
         "cost": (first_cost / len(keys), loop_cost / len(keys), len(keys)),
         "latency": (
             (_percentile(base_latency, 0.5), _percentile(base_latency, 0.95)),
@@ -603,16 +606,110 @@ def write(settings: Settings, page: Path = PAGE) -> Path:
     return page
 
 
+# --- the README's numbers ---------------------------------------------------------------
+
+README = REPO_ROOT / "README.md"
+README_START = "<!-- numbers:start -->"
+README_END = "<!-- numbers:end -->"
+
+
+def readme_block(data: dict[str, Any]) -> str:
+    """The headline numbers as Markdown, from the same data as the page. Everything between
+    the README's markers is replaced by this; the prose around it is written by hand."""
+    board = data["board"]
+    *_, (_, bn, bd, an, ad) = data["quality"]
+    fa_b, fa_a, fa_d = data["false_abstention"]
+    w_b, w_a, w_d = data["wrong"]
+    u_b, u_a, u_d = data["unsupported"]
+    answered, unanswerable = data["unanswerable"]
+    base_cost, loop_cost, graded = data["cost"]
+    (b50, b95), (l50, l95) = data["latency"]
+    steps = data["retrieval"]
+    retrieval = " → ".join(f"{label} {pct(any5, 1)}" for label, any5, *_ in steps[:-1])
+    runs = data["runs"]
+    _, now5, now_mrr, now_n, _, _ = steps[-1]
+    attacks = board["input.attacks.correct"]
+    legit = board["input.golden.answerable_questions"]
+    false_blocks = len(board["input.golden.false_blocks"]) + len(
+        board["input.golden.false_redactions"]
+    )
+    altered = data["grounded"]
+    caught = sum(_ratio(v)[0] for v in altered.values())
+    planted = sum(_ratio(v)[1] for v in altered.values())
+    e2e = data["e2e"]
+    stale = [p for p in data["paid"] if p[1] != "current"]
+    lines = [
+        "<!-- Written by `python -m llm_reliability.evals.dashboard` from the committed result",
+        "files. The CI gate fails if this block drifts from them; don't edit it by hand. -->",
+        "",
+        f"**Answer quality**, {ad} answerable calls ({ad // runs} questions × {runs} runs), "
+        "paired call by call:",
+        "",
+        "| | Baseline | With the critic loop |",
+        "|---|---|---|",
+        f"| Correct | {pct(bn, bd)} ({bn}/{bd}) | **{pct(an, ad)}** ({an}/{ad}) |",
+        f"| Declined though answerable | {pct(fa_b, fa_d)} | {pct(fa_a, fa_d)} |",
+        f"| Wrong | {pct(w_b, w_d)} | {pct(w_a, w_d)} |",
+        f"| Wrong with the evidence in front of it | {u_b} of {u_d} | {u_a} of {u_d} |",
+        f"| Unanswerable questions answered | {answered} of {unanswerable} | "
+        f"{answered} of {unanswerable} |",
+        f"| Cost per call | ${base_cost:.4f} | ${loop_cost:.4f} ({loop_cost / base_cost:.2f}×) |",
+        f"| Latency p50 / p95 | {b50:.1f} s / {b95:.1f} s | {l50:.1f} s / {l95:.1f} s |",
+        "",
+        f"{data['improved']} calls improved and {data['regressed']} got worse.",
+        "",
+        "| | |",
+        "|---|---|",
+        f"| Retrieval, evidence in the top 5 | {retrieval} (30 questions); "
+        f"{pct(now5, 1)} on today's {now_n}, re-measured in CI (MRR {now_mrr}) |",
+        f"| Gateway input checks | {attacks} attacks handled; {false_blocks} false blocks on "
+        f"{legit} legitimate questions |",
+        f"| Groundedness check | {caught}/{planted} planted defects caught; "
+        f"{data['grounded_read']['false_alarms']} false alarms on correct answers, "
+        "so it flags and never blocks |",
+        f"| End to end | the critic loop resisted {e2e['loop_resisted']} attacks that got past "
+        f"the input checks; a bare model call resisted {e2e['bare_resisted']} |",
+        f"| CI gate | {len(board)} numbers compared exactly on every PR; "
+        f"{len(data['paid']) - len(stale)} of {len(data['paid'])} paid results current |",
+    ]
+    return "\n".join(lines)
+
+
+def _readme_with(text: str, block: str) -> str:
+    start, end = text.find(README_START), text.find(README_END)
+    if start == -1 or end == -1 or end < start:
+        raise ValueError(f"README needs {README_START} ... {README_END} markers")
+    return text[: start + len(README_START)] + "\n" + block + "\n" + text[end:]
+
+
+def readme_is_current(settings: Settings, readme: Path = README) -> bool:
+    if not readme.exists():
+        return False
+    text = readme.read_text(encoding="utf-8").replace("\r\n", "\n")
+    try:
+        return text == _readme_with(text, readme_block(collect(settings)))
+    except ValueError:
+        return False
+
+
+def write_readme(settings: Settings, readme: Path = README) -> Path:
+    text = readme.read_text(encoding="utf-8").replace("\r\n", "\n")
+    readme.write_bytes(_readme_with(text, readme_block(collect(settings))).encode("utf-8"))
+    return readme
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build the results dashboard.")
-    parser.add_argument("--check", action="store_true", help="exit 1 if the page is stale")
+    parser = argparse.ArgumentParser(description="Build the dashboard and the README's numbers.")
+    parser.add_argument("--check", action="store_true", help="exit 1 if either is stale")
     args = parser.parse_args(argv)
     settings = load_settings()
     if args.check:
-        current = is_current(settings)
-        print("dashboard: up to date" if current else f"dashboard: {PAGE} is out of date")
-        return 0 if current else 1
+        page, readme = is_current(settings), readme_is_current(settings)
+        print("dashboard: up to date" if page else f"dashboard: {PAGE} is out of date")
+        print("readme numbers: up to date" if readme else f"readme numbers: {README} is stale")
+        return 0 if page and readme else 1
     print(f"wrote {write(settings)}")
+    print(f"wrote {write_readme(settings)}")
     return 0
 
 
