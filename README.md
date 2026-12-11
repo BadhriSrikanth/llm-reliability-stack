@@ -185,3 +185,7 @@ Model access goes through one interface:
 | Vector store | ChromaDB, file-backed | no server to run |
 | Gateway | plain Python, FastAPI as a thin layer, Presidio for personal data | testable with no server |
 | CI | GitHub Actions | runs on every pull request, no API key |
+
+## License
+
+[MIT](LICENSE). The filing text in `data/corpus/text` is extracted from public SEC filings.
