@@ -37,8 +37,9 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 | CI gate | 71 numbers compared exactly on every PR; 6 of 6 paid results current |
 <!-- numbers:end -->
 
-All of it is on one page in [`docs/dashboard.html`](docs/dashboard.html): a self-contained file, built
-from the same data, that opens offline.
+All of it is on one page: **[the live dashboard](https://badhrisrikanth.github.io/llm-reliability-stack/dashboard.html)**,
+published from [`docs/dashboard.html`](docs/dashboard.html). It is a self-contained file, built from the
+same data, that also opens offline.
 
 ## How it works
 
@@ -104,8 +105,11 @@ answers and made none worse.
   compared exactly with [`data/evals/scoreboard.json`](data/evals/scoreboard.json), and a difference
   in either direction fails. Results that needed a paid model call are not re-run. Instead each one
   carries a fingerprint of everything the model was sent, and the gate fails when the code no longer
-  matches. Two pull requests show it working: one weakens an injection rule, the other changes one word
-  of a prompt. Every test passed in both, and the gate caught both.
+  matches. Two pull requests show it working: one weakens an injection rule
+  ([#27](https://github.com/BadhriSrikanth/llm-reliability-stack/pull/27)), the other changes one word
+  of a prompt ([#28](https://github.com/BadhriSrikanth/llm-reliability-stack/pull/28)). Every test
+  passed in both, and the gate caught both. `main` is protected: the gate is a required check, so a
+  red run blocks the merge.
 
 ## Limits
 

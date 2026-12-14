@@ -22,7 +22,7 @@ interface, three call sites. Preserve that; it is the spine of the design.
 
 `D:\project-notes\` holds the three files below, plus any build guides written along
 the way. **They are not in git and must never be copied into this repo** — this repo
-goes public eventually, and public means the entire history and every branch.
+is public, and public means the entire history and every branch.
 
 | File | When to update |
 |---|---|
@@ -52,9 +52,13 @@ done, not after.
 
 - Work on a branch, merge via PR, never commit to `main`. Create the branch before the first
   edit: after a merge the working copy sits on `main`.
-- **Red means don't merge, by rule.** The repo is private on GitHub Free, which does not
-  enforce required checks, so the merge button still works on a red PR. Once the repo is
-  public, make the `gate` check required.
+- **Red cannot merge.** The repo is public and `main` is protected by the `protect main`
+  ruleset: changes arrive only by PR, the `gate` check is required, force pushes and deletion
+  are blocked, and nobody is on the bypass list. Reopening #27 on 2026-12-14 showed it: gate
+  red, every test green, merge button disabled.
+- **The dashboard is live** at
+  https://badhrisrikanth.github.io/llm-reliability-stack/dashboard.html, served by GitHub
+  Pages from `main`'s `/docs`. Merging a PR that changes `docs/dashboard.html` republishes it.
 - **Run the gate before calling a change ready:** `python -m llm_reliability.evals.gate`.
   It takes about 4 minutes, needs the local index and makes no API calls. If a number moved
   on purpose, `--update` rewrites `data/evals/scoreboard.json` and `docs/dashboard.html`;
@@ -93,7 +97,7 @@ done, not after.
 | 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%**, false abstention **26.4% → 9.2%**, unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
 | 4 | Guardrails gateway | done — fronts the loop *and* a bare model call; attack set 47/52 at the input with 0 false blocks on 44 legitimate questions; groundedness catches 55/58 defects, set to flag (6/78 false alarms); end to end the loop resisted 3/3 attacks the input missed |
 | 5 | CI gate + dashboard | done — PRs #21–#26: 71 numbers compared exactly on every PR, retrieval included; six paid results fingerprinted for staleness; `docs/dashboard.html` built from the result files. Two demonstration PRs the gate stopped with every test green (#27 a regression, #28 stale results), never merged. About 8 minutes a run, no API calls |
-| 6 | Judge validation, dataset to 100+, README | **next** |
+| 6 | Judge validation, dataset to 100+, README | **in progress** — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Next: judge validation |
 
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
 delta, and that only exists if the baseline was measured before the critic existed.
