@@ -223,3 +223,6 @@ __marimo__/
 # exact text every number was measured on. The manifest pins its hashes.
 data/raw/
 data/chroma/
+
+# The judge-validation labelling page: generated, reproducible, never committed.
+data/evals/judge-sheet.html
