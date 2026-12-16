@@ -98,7 +98,7 @@ answers and made none worse.
 - **The loop is measured paired.** It starts from the baseline's own first answers, so run-to-run
   noise can't pose as improvement. Every flip is listed, in both directions.
 - **Grading is by figures, and heuristics only flag.** Answers are matched to the filing's figures
-  within 0.5%. Anything a rule might misjudge goes to a person, and each hand-read is saved with its
+  within 0.5%. Anything a rule might misjudge is read by hand, and each reading is saved with its
   reason (`data/evals/*overrides*.json`, `*hand-read*.json`).
 - **The model checks were tested before they were trusted,** on answers altered on purpose: changed
   figures, fabricated citations, swapped companies.
