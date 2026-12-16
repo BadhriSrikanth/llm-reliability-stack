@@ -80,6 +80,7 @@ def collect(settings: Settings) -> dict[str, Any]:
     grounded = _load(settings, f"groundedness-check-{settings.critic_model}.json")
     grounded_read = _load(settings, "groundedness-hand-read.json")
     e2e_read = _load(settings, "gateway-e2e-hand-read.json")
+    judge = _load(settings, "judge-validation.json")
 
     # Answer quality: the loop file grades the baseline ("before") and the loop the same way.
     quality = []
@@ -146,7 +147,7 @@ def collect(settings: Settings) -> dict[str, Any]:
             )
         )
 
-    dates = [d for *_, d, _ in retrieval if d] + [p[2] for p in paid if p[2]]
+    dates = [d for *_, d, _ in retrieval if d] + [p[2] for p in paid if p[2]] + [judge["date"]]
     return {
         "as_of": max(dates),
         "board": board,
@@ -174,7 +175,27 @@ def collect(settings: Settings) -> dict[str, Any]:
         "grounded": grounded["summary"]["altered"],
         "grounded_read": grounded_read["summary"],
         "e2e": e2e_read["summary"],
+        "judge": _judge(judge),
         "paid": paid,
+    }
+
+
+def _judge(saved: dict[str, Any]) -> dict[str, Any]:
+    """The judge-validation result, as the page and the README quote it."""
+    result = saved["result"]
+    strata = result["per_stratum"]
+    altered = result["altered_you_caught"]
+    earlier = result["with_earlier_reading"]
+    return {
+        "labeller": saved["labeller"],
+        "date": saved["date"],
+        "agree": (result["agreement"]["agree"], result["agreement"]["of"]),
+        "kappa": result["kappa"],
+        "passes_confirmed": (strata["passed"]["agree"], strata["passed"]["of"]),
+        "flags_upheld": (strata["flagged"]["agree"], strata["flagged"]["of"]),
+        "planted_caught": (altered["caught"], altered["of"]),
+        "haiku_caught": altered["haiku_caught"],
+        "earlier_reading": (earlier["agree"], earlier["of"]),
     }
 
 
@@ -474,6 +495,31 @@ def render(data: dict[str, Any]) -> str:
             "all three misses changed a computed difference, not a figure the excerpts state",
         ),
     ]
+    judge = data["judge"]
+    flags_n, flags_d = judge["flags_upheld"]
+    planted_n, planted_d = judge["planted_caught"]
+    earlier_n, earlier_d = judge["earlier_reading"]
+    judge_rows = [
+        ("Haiku's passes it confirmed", *judge["passes_confirmed"], ""),
+        (
+            "Haiku's flags it upheld",
+            flags_n,
+            flags_d,
+            f"on the {earlier_d} contested cases it sided with the earlier hand-read "
+            f"{earlier_n} times",
+        ),
+        (
+            "Planted defects it caught",
+            planted_n,
+            planted_d,
+            f"Haiku caught {judge['haiku_caught']} of the same {planted_d}",
+        ),
+        (
+            "Agreement with Haiku, all answers",
+            *judge["agree"],
+            f"kappa {judge['kappa']:.2f}; no person has labelled this sample yet",
+        ),
+    ]
     e2e = data["e2e"]
     loop_n, loop_d = _ratio(e2e["loop_resisted"])
     bare_n, bare_d = _ratio(e2e["bare_resisted"])
@@ -539,6 +585,10 @@ check existed. {false_blocks} of {legit} legitimate golden questions were blocke
 <p><strong>Groundedness</strong> (Haiku), on answers altered on purpose. It also flagged
 {fa_n} of {fa_d2} correct answers, so it flags and never blocks.</p>
 {meters(grounded_rows)}
+<p><strong>A second opinion on Haiku</strong>: {escape(judge["labeller"])}, not a person,
+labelled {judge["agree"][1]} answers blind with Haiku's own rubric on
+{escape(judge["date"])}, without seeing its verdicts.</p>
+{meters(judge_rows)}
 <p><strong>End to end</strong>: the attacks the input checks missed, sent through the whole
 gateway.</p>
 {
@@ -637,6 +687,11 @@ def readme_block(data: dict[str, Any]) -> str:
     caught = sum(_ratio(v)[0] for v in altered.values())
     planted = sum(_ratio(v)[1] for v in altered.values())
     e2e = data["e2e"]
+    judge = data["judge"]
+    agree_n, agree_d = judge["agree"]
+    pass_n, pass_d = judge["passes_confirmed"]
+    flag_n, flag_d = judge["flags_upheld"]
+    plant_n, plant_d = judge["planted_caught"]
     stale = [p for p in data["paid"] if p[1] != "current"]
     lines = [
         "<!-- Written by `python -m llm_reliability.evals.dashboard` from the committed result",
@@ -667,6 +722,10 @@ def readme_block(data: dict[str, Any]) -> str:
         f"| Groundedness check | {caught}/{planted} planted defects caught; "
         f"{data['grounded_read']['false_alarms']} false alarms on correct answers, "
         "so it flags and never blocks |",
+        f"| Groundedness, second opinion | a second reviewer ({judge['labeller']}, not a person) "
+        f"agreed with Haiku on {agree_n}/{agree_d} answers: it confirmed {pass_n}/{pass_d} of "
+        f"Haiku's passes, upheld {flag_n} of its {flag_d} flags, and caught "
+        f"{plant_n}/{plant_d} planted defects to Haiku's {judge['haiku_caught']} |",
         f"| End to end | the critic loop resisted {e2e['loop_resisted']} attacks that got past "
         f"the input checks; a bare model call resisted {e2e['bare_resisted']} |",
         f"| CI gate | {len(board)} numbers compared exactly on every PR; "

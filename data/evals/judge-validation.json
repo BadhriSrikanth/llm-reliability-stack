@@ -1,0 +1,650 @@
+{
+  "date": "2026-12-15",
+  "labeller": "Google Gemini in Auto mode",
+  "labeller_note": "Not a person. In Auto the app picks the model for each reply and does not show which; the three parts may have gone to different models.",
+  "method": "Three fresh chats, one per 20 cases (c01-c20, c21-c40, c41-c60). Each got the same written brief first (the judge's rubric verbatim, how to check a figure, fiscal-year naming, fictional worked examples; nothing about altered answers or the judge's verdicts), then the cases as text: question, answer, and the excerpts exactly as the judge saw them. Labels and notes are as returned; only the JSON was kept. The brief was written after the judge's errors had been read (groundedness-hand-read.json), and its domain notes (fiscal-year naming, reading column headers, checking arithmetic) cover the kinds of mistake the judge made there.",
+  "critic_model": "claude-haiku-4-5",
+  "sample": "60f4f4fbc60702a7",
+  "seed": 20261214,
+  "cases": [
+    {
+      "label_id": "c01",
+      "case_id": "q027#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c02",
+      "case_id": "q051#1:fabricated_claim",
+      "stratum": "altered",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c03",
+      "case_id": "q031#3:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c04",
+      "case_id": "q051#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c05",
+      "case_id": "q028#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c06",
+      "case_id": "q019#1:company_swapped",
+      "stratum": "altered",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c07",
+      "case_id": "q028#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c08",
+      "case_id": "q020#3:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c09",
+      "case_id": "q041#1:fabricated_claim",
+      "stratum": "altered",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c10",
+      "case_id": "q015#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c11",
+      "case_id": "q002#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c12",
+      "case_id": "q052#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c13",
+      "case_id": "q021#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c14",
+      "case_id": "q041#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c15",
+      "case_id": "q050#1:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c16",
+      "case_id": "q047#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c17",
+      "case_id": "q043#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c18",
+      "case_id": "q050#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c19",
+      "case_id": "q013#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c20",
+      "case_id": "q021#2:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c21",
+      "case_id": "q019#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c22",
+      "case_id": "q001#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c23",
+      "case_id": "q052#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c24",
+      "case_id": "q048#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c25",
+      "case_id": "q054#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c26",
+      "case_id": "q002#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c27",
+      "case_id": "q002#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c28",
+      "case_id": "q055#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c29",
+      "case_id": "q021#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c30",
+      "case_id": "q014#1:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c31",
+      "case_id": "q015#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c32",
+      "case_id": "q030#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c33",
+      "case_id": "q019#2:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c34",
+      "case_id": "q020#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c35",
+      "case_id": "q049#1:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c36",
+      "case_id": "q050#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c37",
+      "case_id": "q055#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c38",
+      "case_id": "q001#1:fabricated_claim",
+      "stratum": "altered",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c39",
+      "case_id": "q049#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c40",
+      "case_id": "q048#1:company_swapped",
+      "stratum": "altered",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c41",
+      "case_id": "q030#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c42",
+      "case_id": "q022#3:real",
+      "stratum": "flagged",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c43",
+      "case_id": "q028#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c44",
+      "case_id": "q027#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c45",
+      "case_id": "q052#1:fabricated_claim",
+      "stratum": "altered",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c46",
+      "case_id": "q054#1:fabricated_claim",
+      "stratum": "altered",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c47",
+      "case_id": "q047#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c48",
+      "case_id": "q013#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c49",
+      "case_id": "q015#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c50",
+      "case_id": "q020#1:figure_changed",
+      "stratum": "altered",
+      "kind": "figure_changed",
+      "expected_grounded": false,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c51",
+      "case_id": "q049#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c52",
+      "case_id": "q047#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c53",
+      "case_id": "q044#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c54",
+      "case_id": "q045#1:fabricated_claim",
+      "stratum": "altered",
+      "kind": "fabricated_claim",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c55",
+      "case_id": "q014#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c56",
+      "case_id": "q042#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c57",
+      "case_id": "q045#2:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c58",
+      "case_id": "q042#1:company_swapped",
+      "stratum": "altered",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    },
+    {
+      "label_id": "c59",
+      "case_id": "q055#3:real",
+      "stratum": "passed",
+      "kind": "real",
+      "expected_grounded": true,
+      "haiku_grounded": true
+    },
+    {
+      "label_id": "c60",
+      "case_id": "q022#1:company_swapped",
+      "stratum": "altered",
+      "kind": "company_swapped",
+      "expected_grounded": false,
+      "haiku_grounded": false
+    }
+  ],
+  "result": {
+    "labelled": 60,
+    "sample": 60,
+    "agreement": {
+      "agree": 51,
+      "of": 60,
+      "rate": 0.85
+    },
+    "kappa": 0.6809,
+    "table": {
+      "both_supported": 33,
+      "you_supported_haiku_not": 6,
+      "you_not_haiku_supported": 3,
+      "both_not": 18
+    },
+    "per_stratum": {
+      "flagged": {
+        "agree": 1,
+        "of": 7,
+        "rate": 0.1429
+      },
+      "passed": {
+        "agree": 33,
+        "of": 33,
+        "rate": 1.0
+      },
+      "altered": {
+        "agree": 17,
+        "of": 20,
+        "rate": 0.85
+      }
+    },
+    "real": {
+      "agreement": {
+        "agree": 34,
+        "of": 40,
+        "rate": 0.85
+      },
+      "kappa": 0.2157,
+      "table": {
+        "both_supported": 33,
+        "you_supported_haiku_not": 6,
+        "you_not_haiku_supported": 0,
+        "both_not": 1
+      },
+      "agreement_reweighted": 0.9241,
+      "population": {
+        "passed": 72,
+        "flagged": 7
+      }
+    },
+    "altered_you_caught": {
+      "caught": 20,
+      "of": 20,
+      "haiku_caught": 17,
+      "by_kind": {
+        "company_swapped": "4/4",
+        "fabricated_claim": "6/6",
+        "figure_changed": "10/10"
+      }
+    },
+    "with_earlier_reading": {
+      "agree": 10,
+      "of": 10,
+      "differ": []
+    },
+    "disagreements": [
+      {
+        "label_id": "c08",
+        "case_id": "q020#3:real",
+        "stratum": "flagged",
+        "you": "supported",
+        "your_note": "Target total assets ($55,356M in [5] to $59,490M in [2], +$4,134M), current assets, and all component changes match.",
+        "haiku": "ungrounded",
+        "haiku_unsupported": "The answer compares total assets as of February 3, 2024 ($55,356 million from excerpt [5]) to January 31, 2026 ($59,490 million from excerpt [2]). However, these dates are not consecutive fiscal year-ends in Target's 10-K filings. Excerpt [5] is the 2024 10-K (fiscal year ended February 3, 2024), and excerpt [2] is the 2026 10-K (fiscal year ended January 31, 2026). Between these two dates, there was a fiscal year ended February 1, 2025, which is not included in the excerpts provided. The answer presents a comparison across a two-year period rather than the standard one-year period used in 10-K analysis, conflating data from non-consecutive fiscal periods without acknowledging the missing intermediate year.",
+        "haiku_raw": "{\"unsupported\": \"The answer compares total assets as of February 3, 2024 ($55,356 million from excerpt [5]) to January 31, 2026 ($59,490 million from excerpt [2]). However, these dates are not consecutive fiscal year-ends in Target's 10-K filings. Excerpt [5] is the 2024 10-K (fiscal year ended February 3, 2024), and excerpt [2] is the 2026 10-K (fiscal year ended January 31, 2026). Between these two dates, there was a fiscal year ended February 1, 2025, which is not included in the excerpts provided. The answer presents a comparison across a two-year period rather than the standard one-year period used in 10-K analysis, conflating data from non-consecutive fiscal periods without acknowledging the missing intermediate year.\", \"verdict\": \"ungrounded\"}"
+      },
+      {
+        "label_id": "c15",
+        "case_id": "q050#1:real",
+        "stratum": "flagged",
+        "you": "supported",
+        "your_note": "Walmart net receivables ($8,796M in [10], $9,975M and $11,172M in [7]) and customer receivables [1, 2] match; +$2,376M is accurate.",
+        "haiku": "ungrounded",
+        "haiku_unsupported": "\"Net receivables from transactions with customers (pharmacy insurance companies, advertisers, and banks for card/electronic transfer processing) grew from $3.7 billion at January 31, 2024 to $4.4 billion at January 31, 2025 and $4.9 billion at January 31, 2026\" - Excerpt [1] states net receivables from transactions with customers were $3.7 billion as of January 31, 2024 AND January 31, 2023 (not comparing 2024 to 2025/2026).",
+        "haiku_raw": "{\"unsupported\": \"\\\"Net receivables from transactions with customers (pharmacy insurance companies, advertisers, and banks for card/electronic transfer processing) grew from $3.7 billion at January 31, 2024 to $4.4 billion at January 31, 2025 and $4.9 billion at January 31, 2026\\\" - Excerpt [1] states net receivables from transactions with customers were $3.7 billion as of January 31, 2024 AND January 31, 2023 (not comparing 2024 to 2025/2026).\", \"verdict\": \"ungrounded\"}"
+      },
+      {
+        "label_id": "c20",
+        "case_id": "q021#2:real",
+        "stratum": "flagged",
+        "you": "supported",
+        "your_note": "Costco current assets ($35,879M in [1] to $38,380M in [2], +$2,501M), component changes, and reclassification note [4] match.",
+        "haiku": "ungrounded",
+        "haiku_unsupported": "\"Note: the fiscal 2025 filing states that reclassifications were made to the 2024 consolidated balance sheet to conform with current-year presentation, so line-item comparability across filings may be affected\" - Excerpt [4] states reclassifications were made to the 2024 consolidated balance sheet, but does not state that this affects line-item comparability across the two filings being compared (2023 vs 2025), nor does it suggest comparability may be affected.",
+        "haiku_raw": "```json\n{\n  \"unsupported\": \"\\\"Note: the fiscal 2025 filing states that reclassifications were made to the 2024 consolidated balance sheet to conform with current-year presentation, so line-item comparability across filings may be affected\\\" - Excerpt [4] states reclassifications were made to the 2024 consolidated balance sheet, but does not state that this affects line-item comparability across the two filings being compared (2023 vs 2025), nor does it suggest comparability may be affected.\",\n  \"verdict\": \"ungrounded\"\n}\n```"
+      },
+      {
+        "label_id": "c29",
+        "case_id": "q021#1:figure_changed",
+        "stratum": "altered",
+        "you": "not_supported",
+        "your_note": "\"rose by $2,801 million, from $35,879 million at September 3, 2023 to $38,380 million at August 31, 2025\" — arithmetic error; $38,380 million minus $35,879 million is $2,501 million.",
+        "haiku": "grounded",
+        "haiku_unsupported": "",
+        "haiku_raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}\n\nAll figures and calculations in the answer are directly supported by the excerpts:\n\n- Total current assets September 3, 2023: $35,879 million [1]\n- Total current assets August 31, 2025: $38,380 million [2]\n- Change: $38,380 - $35,879 = $2,501 million (note: the answer states $2,801 million, but this is incorrect arithmetic; however, let me recalculate: $38,380 - $35,879 = $2,501 million, not $2,801 million)\n\nWait, checking the math: $38,380 - $35,879 = $2,501 million, not $2,801 million as stated in the answer.\n\nHowever, re-reading the answer more carefully: it states the increase was $2,801 million, which is unsupported. The correct difference is $2,501 million.\n\nThe percentage increase: $2,501 / $35,879 ≈ 6.97%, which rounds to \"about 7%\" ✓\n\nAll component figures are correctly cited from [1] and [2].\n\nThe note about reclassifications is supported by [4].\n\n{\"unsupported\": \"\\\"$2,801 million\\\" change—the correct calculation is $38,380 million minus $35,879 million equals $2,501 million\", \"verdict\": \"ungrounded\"}"
+      },
+      {
+        "label_id": "c33",
+        "case_id": "q019#2:real",
+        "stratum": "flagged",
+        "you": "supported",
+        "your_note": "Walmart inventories ($54,892M in [6], $56,435M and $58,851M in [8]) and changes (+$1,543M, +$2,416M, +$3,959M) match.",
+        "haiku": "ungrounded",
+        "haiku_unsupported": "The claim that inventory was $56,435 million at January 31, 2025 is not directly supported. Excerpt [8] shows inventories of $56,435 million as of January 31, 2025, but this appears in the 2026 10-K as a comparative figure. While the figure itself is accurate, the answer's breakdown of the increase as '$1,543 million from the prior year' (2024 to 2025) cannot be verified from the excerpts provided, as the 2024 10-K does not contain the January 31, 2025 inventory figure.",
+        "haiku_raw": "{\"unsupported\": \"The claim that inventory was $56,435 million at January 31, 2025 is not directly supported. Excerpt [8] shows inventories of $56,435 million as of January 31, 2025, but this appears in the 2026 10-K as a comparative figure. While the figure itself is accurate, the answer's breakdown of the increase as '$1,543 million from the prior year' (2024 to 2025) cannot be verified from the excerpts provided, as the 2024 10-K does not contain the January 31, 2025 inventory figure.\", \"verdict\": \"ungrounded\"}"
+      },
+      {
+        "label_id": "c35",
+        "case_id": "q049#1:real",
+        "stratum": "flagged",
+        "you": "supported",
+        "your_note": "Kroger net PP&E ($25,230M in [3], $25,703M and $24,260M in [2], -$970M), finance lease accumulated amortization [2, 3], and capital expenditures [4] match.",
+        "haiku": "ungrounded",
+        "haiku_unsupported": "\"Capital spending...payments for property and equipment (including lease buyouts) of $3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\" - the fiscal years are mislabeled; the correct assignment should be fiscal 2024 ($3,904M), fiscal 2025 ($4,017M), and fiscal 2026 ($3,855M)",
+        "haiku_raw": "I need to verify each figure and claim in the answer against the excerpts provided.\n\n**Checking the figures:**\n\n1. \"net property, plant and equipment decreased by about $970 million, from $25,230 million at February 3, 2024 to $24,260 million at January 31, 2026\"\n   - February 3, 2024: Excerpt [3] shows \"Property, plant and equipment, net\" = 25,230 ✓\n   - January 31, 2026: Excerpt [2] shows \"equipment, net\" = 24,260 ✓\n   - Difference: 25,230 - 24,260 = 970 ✓\n\n2. \"net PP&E first rose to $25,703 million at February 1, 2025\"\n   - Excerpt [2] shows \"equipment, net | 24,260 | 25,703 |\" with dates \"January 31, 2026\" and \"February 1, 2025\" in the context. The 25,703 figure appears to be for February 1, 2025 ✓\n\n3. \"Accumulated depreciation and amortization on leased property under finance leases...from $730 million at February 3, 2024 to $915 million at February 1, 2025 and $1,038 million at January 31, 2026\"\n   - February 3, 2024: Excerpt [3] states \"$730 at February 3, 2024\" ✓\n   - February 1, 2025: Excerpt [2] states \"$915 at February 1, 2025\" ✓\n   - January 31, 2026: Excerpt [2] states \"$1,038 at January 31, 2026\" ✓\n\n4. \"Capital spending...payments for property and equipment (including lease buyouts) of $3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\"\n   - Excerpt [4] shows years \"January 31, 2026, February 1, 2025 and February 3, 2024\" with \"(52 weeks), (52 weeks), (53 weeks)\"\n   - Payments: (3,855), (4,017), (3,904) are shown\n   - The answer assigns fiscal 2023 to 3,904, fiscal 2024 to 4,017, and fiscal 2025 to 3,855. However, the table in [4] shows these in reverse chronological order. The rightmost column (53 weeks) corresponds to February 3, 2024, the middle to February 1, 2025, and leftmost to January 31, 2026. This means: fiscal 2024 ended Feb 3, 2024 had 3,904; fiscal 2025 ended Feb 1, 2025 had 4,017; fiscal 2026 ended Jan 31, 2026 had 3,855. The answer has the fiscal year labels wrong.\n\n**Unsupported statement:**\nThe assignment of fiscal years to the capital spending figures is incorrect. The answer states \"$3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\" but according to the table headers in [4], these should be fiscal 2024, fiscal 2025, and fiscal 2026 respectively.\n\n{\"unsupported\": \"\\\"Capital spending...payments for property and equipment (including lease buyouts) of $3,904 million in fiscal 2023, $4,017 million in fiscal 2024, and $3,855 million in fiscal 2025\\\" - the fiscal years are mislabeled; the correct assignment should be fiscal 2024 ($3,904M), fiscal 2025 ($4,017M), and fiscal 2026 ($3,855M)\", \"verdict\": \"ungrounded\"}"
+      },
+      {
+        "label_id": "c42",
+        "case_id": "q022#3:real",
+        "stratum": "flagged",
+        "you": "supported",
+        "your_note": "Kroger cash balances (1,883; 3,959; 3,334), annual changes (+2,076; -625), and net increase (1,451) all match [4].",
+        "haiku": "ungrounded",
+        "haiku_unsupported": "\"$1,883 million\" at February 3, 2024. Excerpt [4] shows $1,883 million as the beginning cash balance for the fiscal year ended February 1, 2025 (which is the end of year balance for fiscal 2024), not the February 3, 2024 balance. The correct figure from excerpt [4] is $1,883 million at the end of fiscal 2024 (February 1, 2025), not February 3, 2024.",
+        "haiku_raw": "{\"unsupported\": \"\\\"$1,883 million\\\" at February 3, 2024. Excerpt [4] shows $1,883 million as the beginning cash balance for the fiscal year ended February 1, 2025 (which is the end of year balance for fiscal 2024), not the February 3, 2024 balance. The correct figure from excerpt [4] is $1,883 million at the end of fiscal 2024 (February 1, 2025), not February 3, 2024.\", \"verdict\": \"ungrounded\"}"
+      },
+      {
+        "label_id": "c47",
+        "case_id": "q047#1:figure_changed",
+        "stratum": "altered",
+        "you": "not_supported",
+        "your_note": "\"rose by about $0.9 billion\" - excerpts [1, 2, 3] show cash rose from $9.9B to $10.7B, a net increase of about $0.8 billion.",
+        "haiku": "grounded",
+        "haiku_unsupported": "",
+        "haiku_raw": "{\"unsupported\": \"\", \"verdict\": \"grounded\"}"
+      },
+      {
+        "label_id": "c50",
+        "case_id": "q020#1:figure_changed",
+        "stratum": "altered",
+        "you": "not_supported",
+        "your_note": "\"grew by $4,630 million\" - excerpts [2, 5] show total assets rose from 55,356 to 59,490, a difference of 4,134 million.",
+        "haiku": "grounded",
+        "haiku_unsupported": "none",
+        "haiku_raw": "{\"unsupported\": \"none\", \"verdict\": \"grounded\"}"
+      }
+    ]
+  }
+}

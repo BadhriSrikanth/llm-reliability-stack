@@ -32,6 +32,19 @@ def test_the_headline_numbers_come_from_the_result_files():
         assert figure in page
 
 
+def test_the_second_opinion_comes_from_the_judge_validation_file():
+    judge = dashboard.collect(SETTINGS)["judge"]
+    assert judge["agree"] == (51, 60)
+    assert judge["passes_confirmed"] == (33, 33)
+    assert judge["flags_upheld"] == (1, 7)
+    assert (judge["planted_caught"], judge["haiku_caught"]) == ((20, 20), 17)
+    assert judge["earlier_reading"] == (10, 10)
+    page = dashboard.render(dashboard.collect(SETTINGS))
+    assert "A second opinion on Haiku" in page and "not a person" in page
+    block = dashboard.readme_block(dashboard.collect(SETTINGS))
+    assert "agreed with Haiku on 51/60 answers" in block and "not a person" in block
+
+
 def test_a_number_change_makes_the_committed_page_stale(tmp_path: Path, monkeypatch):
     page = tmp_path / "dashboard.html"
     dashboard.write(SETTINGS, page)

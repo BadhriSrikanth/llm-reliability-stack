@@ -160,8 +160,10 @@ def test_score_by_stratum_with_reweighting():
     assert result["altered_you_caught"] == {
         "caught": 2,
         "of": 2,
+        "haiku_caught": 1,
         "by_kind": {"figure_changed": "2/2"},
     }
+    assert result["with_earlier_reading"] == {"agree": 0, "of": 0, "differ": []}  # none given
     assert result["table"] == {
         "both_supported": 2,
         "you_supported_haiku_not": 1,
@@ -184,3 +186,41 @@ def test_the_committed_sample_is_pinned():
     sample = jv.draw_sample(cases, haiku)
     assert Counter(s.stratum for s in sample) == {"flagged": 7, "passed": 33, "altered": 20}
     assert jv.sample_digest(sample) == "60f4f4fbc60702a7"
+
+
+def test_labels_are_compared_with_the_earlier_reading_where_it_exists():
+    sample = [_sampled("c1", "flagged", False), _sampled("c2", "flagged", False)]
+    sample.append(_sampled("c3", "passed", True))
+    labels = {
+        "c1": {"label": jv.SUPPORTED},
+        "c2": {"label": jv.SUPPORTED},
+        "c3": {"label": jv.SUPPORTED},
+    }
+    reference = {"c1-case": True, "c2-case": False}  # c3 was never read
+    result = jv.score(sample, labels, {"flagged": 2, "passed": 1}, reference)
+    assert result["with_earlier_reading"] == {"agree": 1, "of": 2, "differ": ["c2-case"]}
+
+
+def test_the_hand_read_becomes_a_reference():
+    hand_read = {
+        "flagged_real_answers": [
+            {"case": "q031#3", "correct_flag": True},
+            {"case": "q019#2", "correct_flag": False},
+        ],
+        "missed_altered_answers": [{"case": "q020#1:figure_changed"}],
+    }
+    assert jv.hand_read_reference(hand_read) == {
+        "q031#3:real": False,  # a correct flag: not supported
+        "q019#2:real": True,  # a false alarm: supported
+        "q020#1:figure_changed": False,
+    }
+
+
+def test_the_committed_result_follows_from_the_committed_labels():
+    """judge-validation.json is written by --score --write. If the labels, the inputs or
+    the scoring change without it being rewritten, the dashboard would quote stale figures."""
+    from llm_reliability.config import load_settings
+
+    committed = json.loads((EVALS / jv.RESULT).read_text("utf-8"))
+    assert jv.scored(load_settings()) == committed
+    assert committed["labeller"] and committed["date"]
