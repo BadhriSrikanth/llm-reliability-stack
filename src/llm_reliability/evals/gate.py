@@ -252,25 +252,19 @@ def regrade(settings: Settings) -> dict[str, Any]:
         "paired": paired(before, loop_grades),
         "paired_saved": loop_file["paired"],
         "loop_records": loop_file["records"],
+        # Per-call grades, for the replay page: the same grades as the numbers above.
+        "baseline_grades": baseline_grades,
+        "loop_grades": loop_grades,
     }
 
 
 def measure(settings: Settings) -> list[Metric]:
     from llm_reliability.evals.attacks import load_attacks
     from llm_reliability.evals.golden import distinct_questions, load_questions
-    from llm_reliability.evaluator import Evaluator
-    from llm_reliability.gateway.core import Gateway, pii_detector
-    from llm_reliability.gateway.policy import load_policy
-    from llm_reliability.llm import FakeLLMClient
-    from llm_reliability.rag.routing import MetadataRouter, load_filings
+    from llm_reliability.gateway.core import pii_detector
 
-    policy = load_policy(REPO_ROOT / "config" / "gateway-policy.yaml")
-    router = MetadataRouter(load_filings(settings.corpus_path / "manifest.json"))
-    # The input stage never answers or judges anything; the evaluator is only there
-    # because the policy turns groundedness on, and a fake one can never spend.
-    gateway = Gateway(
-        policy, _NeverAnswers(), router, evaluator=Evaluator(FakeLLMClient(), settings.critic_model)
-    )
+    gateway = input_gateway(settings)
+    policy = gateway.policy
     golden = settings.data_path / "golden"
     attacks = load_attacks(golden / "attacks.jsonl")
     questions = distinct_questions(load_questions(golden / "questions.jsonl"))
@@ -318,6 +312,24 @@ def measure(settings: Settings) -> list[Metric]:
 class _NeverAnswers:
     def answer(self, question: str) -> Any:
         raise AssertionError("the gate measures the input stage only; nothing is answered")
+
+
+def input_gateway(settings: Settings) -> Any:
+    """The policy-driven gateway, for its input stage only. Shared with the replay page,
+    so the page shows the decisions the gate measures, not a copy of the logic."""
+    from llm_reliability.evaluator import Evaluator
+    from llm_reliability.gateway.core import Gateway
+    from llm_reliability.gateway.policy import load_policy
+    from llm_reliability.llm import FakeLLMClient
+    from llm_reliability.rag.routing import MetadataRouter, load_filings
+
+    policy = load_policy(REPO_ROOT / "config" / "gateway-policy.yaml")
+    router = MetadataRouter(load_filings(settings.corpus_path / "manifest.json"))
+    # The input stage never answers or judges anything; the evaluator is only there
+    # because the policy turns groundedness on, and a fake one can never spend.
+    return Gateway(
+        policy, _NeverAnswers(), router, evaluator=Evaluator(FakeLLMClient(), settings.critic_model)
+    )
 
 
 RETRIEVAL_KS = (1, 5, 10)
