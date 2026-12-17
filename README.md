@@ -33,6 +33,7 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 | Retrieval, evidence in the top 5 | Dense search 23.3% → + rerank 46.7% → + routing 56.7% (30 questions); 56.8% on today's 44, re-measured in CI (MRR 0.4376) |
 | Gateway input checks | 47/52 attacks handled; 0 false blocks on 44 legitimate questions |
 | Groundedness check | 55/58 planted defects caught; 6/78 false alarms on correct answers, so it flags and never blocks |
+| Groundedness, second opinion | a second reviewer (Google Gemini in Auto mode, not a person) agreed with Haiku on 51/60 answers: it confirmed 33/33 of Haiku's passes, upheld 1 of its 7 flags, and caught 20/20 planted defects to Haiku's 17 |
 | End to end | the critic loop resisted 3/3 attacks that got past the input checks; a bare model call resisted 1/3 |
 | CI gate | 71 numbers compared exactly on every PR; 6 of 6 paid results current |
 <!-- numbers:end -->
@@ -97,7 +98,7 @@ answers and made none worse.
 - **The loop is measured paired.** It starts from the baseline's own first answers, so run-to-run
   noise can't pose as improvement. Every flip is listed, in both directions.
 - **Grading is by figures, and heuristics only flag.** Answers are matched to the filing's figures
-  within 0.5%. Anything a rule might misjudge goes to a person, and each hand-read is saved with its
+  within 0.5%. Anything a rule might misjudge is read by hand, and each reading is saved with its
   reason (`data/evals/*overrides*.json`, `*hand-read*.json`).
 - **The model checks were tested before they were trusted,** on answers altered on purpose: changed
   figures, fabricated citations, swapped companies.
@@ -122,7 +123,11 @@ answers and made none worse.
 - **181 of 5,040 chunks start partway through a table row,** separating a figure from its label. It's
   left unfixed on purpose: re-chunking changes retrieval and would invalidate every number above. It's
   the likeliest cause of some of the remaining failures.
-- **The judge hasn't yet been compared with human labels on real answers.** That's in progress.
+- **No person has labelled the judge's answers yet.** The second opinion above is another model (Google
+  Gemini, through its app's automatic model choice, so the exact model is unknown), given the judge's
+  rubric and a brief written after the judge's mistakes had been read. It agrees with the earlier
+  hand-read, but two models agreeing is not a human check. The labelling page
+  (`python -m llm_reliability.evals.judge_validation --sheet`) is ready for one.
 - **The gate can't see the model itself change behind the same model id.** Only a paid re-run can.
 
 ## Run it

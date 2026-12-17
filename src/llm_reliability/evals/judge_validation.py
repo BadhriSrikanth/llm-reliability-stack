@@ -1,4 +1,4 @@
-"""Does the groundedness judge agree with a person on real answers?
+"""Does the groundedness judge agree with an independent reviewer on real answers?
 
     python -m llm_reliability.evals.judge_validation --sheet   # write the labelling page
     python -m llm_reliability.evals.judge_validation --score   # compare your labels with Haiku's
@@ -34,7 +34,6 @@ import random
 import sys
 from collections import Counter
 from dataclasses import asdict, dataclass
-from datetime import date
 from typing import Any
 
 from llm_reliability.evals.groundedness_check import Case
@@ -46,6 +45,7 @@ N_PASSED = 33
 # it is recognisable, and the rest test memory rather than reading.
 ALTERED_QUOTA = {"company_swapped": 4, "figure_changed": 10, "fabricated_claim": 6}
 SUPPORTED, NOT_SUPPORTED = "supported", "not_supported"
+LABELS, RESULT = "judge-labels.json", "judge-validation.json"
 STRATA = ("flagged", "passed", "altered")
 
 # The rubric Haiku was given (evaluator/prompts.py GROUNDEDNESS_SYSTEM), in plain words, so
@@ -204,11 +204,14 @@ def score(
     sample: list[Sampled],
     labels: dict[str, dict[str, str]],
     population: dict[str, int],
+    reference: dict[str, bool] | None = None,
 ) -> dict[str, Any]:
     """Compare the labels with Haiku, per stratum and overall.
 
     `labels` maps label id to {"label": supported|not_supported, "note": ...}.
-    `population` is how many real answers each real stratum stands for, for reweighting."""
+    `population` is how many real answers each real stratum stands for, for reweighting.
+    `reference` maps case id to an earlier reading (True = supported), for the cases it
+    covers; the labels are compared with it too."""
     rows = []
     for s in sample:
         entry = labels.get(s.label_id)
@@ -238,6 +241,8 @@ def score(
         )
 
     altered = [(s, you) for s, you, _ in rows if s.stratum == "altered"]
+    reference = reference or {}
+    covered = [(s, you) for s, you, _ in rows if s.case_id in reference]
     return {
         "labelled": len(rows),
         "sample": len(sample),
@@ -255,11 +260,17 @@ def score(
         "altered_you_caught": {
             "caught": sum(not you for _, you in altered),
             "of": len(altered),
+            "haiku_caught": sum(not s.haiku_grounded for s, _ in altered),
             "by_kind": {
                 kind: f"{sum(not you for s, you in altered if s.kind == kind)}/"
                 f"{sum(s.kind == kind for s, _ in altered)}"
                 for kind in sorted({s.kind for s, _ in altered})
             },
+        },
+        "with_earlier_reading": {
+            "agree": sum(you == reference[s.case_id] for s, you in covered),
+            "of": len(covered),
+            "differ": sorted(s.case_id for s, you in covered if you != reference[s.case_id]),
         },
         "disagreements": [
             {
@@ -276,6 +287,68 @@ def score(
     }
 
 
+def hand_read_reference(hand_read: dict[str, Any]) -> dict[str, bool]:
+    """What the November hand-read decided for each case where Haiku and the construction
+    disagree: case id -> supported. A flag it called correct means not supported; a false
+    alarm means supported; every missed alteration is not supported."""
+    flagged = hand_read["flagged_real_answers"]
+    reference = {f"{r['case']}:real": not r["correct_flag"] for r in flagged}
+    reference |= {r["case"]: False for r in hand_read["missed_altered_answers"]}
+    return reference
+
+
+def _inputs(settings) -> tuple[dict[str, Case], dict[str, dict[str, Any]], list[Sampled]]:
+    evals = settings.data_path / "evals"
+    cases = {
+        c["id"]: Case(**c)
+        for c in json.loads((evals / "groundedness-cases.json").read_text("utf-8"))["cases"]
+    }
+    check = json.loads(
+        (evals / f"groundedness-check-{settings.critic_model}.json").read_text("utf-8")
+    )
+    verdicts = {j["case_id"]: j["verdict"] for j in check["judged"]}
+    haiku = {i: v["grounded"] is not False for i, v in verdicts.items()}
+    return cases, verdicts, draw_sample(list(cases.values()), haiku)
+
+
+def scored(settings) -> dict[str, Any]:
+    """The committed labels scored against Haiku: everything `judge-validation.json` holds.
+    Deterministic, so a test can check the committed result still follows from the labels."""
+    evals = settings.data_path / "evals"
+    cases, verdicts, sample = _inputs(settings)
+    digest = sample_digest(sample)
+    labels_path = evals / LABELS
+    labelled = json.loads(labels_path.read_text("utf-8"))
+    if labelled.get("sample") != digest:
+        raise SystemExit(
+            f"{labels_path} labels sample {labelled.get('sample')}, but the inputs now give "
+            f"{digest}: the cases, the verdicts or the seed changed since labelling"
+        )
+    labels = {entry["id"]: entry for entry in labelled["labels"]}
+    population = Counter(
+        "passed" if verdicts[i]["grounded"] is not False else "flagged"
+        for i, c in cases.items()
+        if c.kind == "real"
+    )
+    hand_read = json.loads((evals / "groundedness-hand-read.json").read_text("utf-8"))
+    result = score(sample, labels, dict(population), hand_read_reference(hand_read))
+    for d in result["disagreements"]:
+        verdict = verdicts[d["case_id"]]
+        d["haiku_unsupported"] = verdict.get("unsupported", "")
+        d["haiku_raw"] = verdict.get("raw", "")
+    return {
+        "date": labelled.get("labelled_on", ""),
+        "labeller": labelled.get("labeller", ""),
+        "labeller_note": labelled.get("labeller_note", ""),
+        "method": labelled.get("method", ""),
+        "critic_model": settings.critic_model,
+        "sample": digest,
+        "seed": SEED,
+        "cases": [asdict(s) for s in sample],
+        "result": result,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     from llm_reliability.config import load_settings
 
@@ -289,19 +362,10 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = load_settings()
     evals = settings.data_path / "evals"
-    cases = {
-        c["id"]: Case(**c)
-        for c in json.loads((evals / "groundedness-cases.json").read_text("utf-8"))["cases"]
-    }
-    check = json.loads(
-        (evals / f"groundedness-check-{settings.critic_model}.json").read_text("utf-8")
-    )
-    verdicts = {j["case_id"]: j["verdict"] for j in check["judged"]}
-    haiku = {i: v["grounded"] is not False for i, v in verdicts.items()}
-    sample = draw_sample(list(cases.values()), haiku)
-    digest = sample_digest(sample)
 
     if args.sheet:
+        cases, _, sample = _inputs(settings)
+        digest = sample_digest(sample)
         from llm_reliability.rag.documents import make_chunk_id
         from llm_reliability.rag.store import ChunkStore
 
@@ -320,24 +384,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"strata: {dict(Counter(s.stratum for s in sample))}")
         return 0
 
-    labels_path = evals / "judge-labels.json"
-    labelled = json.loads(labels_path.read_text("utf-8"))
-    if labelled.get("sample") != digest:
-        raise SystemExit(
-            f"{labels_path} labels sample {labelled.get('sample')}, but the inputs now give "
-            f"{digest}: the cases, the verdicts or the seed changed since labelling"
-        )
-    labels = {entry["id"]: entry for entry in labelled["labels"]}
-    population = {
-        "flagged": sum(1 for i, c in cases.items() if c.kind == "real" and not haiku[i]),
-        "passed": sum(1 for i, c in cases.items() if c.kind == "real" and haiku[i]),
-    }
-    result = score(sample, labels, population)
-    for d in result["disagreements"]:
-        verdict = verdicts[d["case_id"]]
-        d["haiku_unsupported"] = verdict.get("unsupported", "")
-        d["haiku_raw"] = verdict.get("raw", "")
-
+    body = scored(settings)
+    result = body["result"]
     shown = {k: v for k, v in result.items() if k != "disagreements"}
     print(json.dumps(shown, indent=2))
     print(f"\n{len(result['disagreements'])} disagreements:")
@@ -348,16 +396,8 @@ def main(argv: list[str] | None = None) -> int:
     if result["labelled"] < result["sample"]:
         print(f"\n!!! only {result['labelled']} of {result['sample']} labelled")
     if args.write:
-        out = evals / "judge-validation.json"
-        body = {
-            "date": str(date.today()),
-            "critic_model": settings.critic_model,
-            "sample": digest,
-            "seed": SEED,
-            "cases": [asdict(s) for s in sample],
-            "result": result,
-        }
-        out.write_text(json.dumps(body, indent=2), encoding="utf-8")
+        out = evals / RESULT
+        out.write_text(json.dumps(body, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"\nwrote {out}")
     return 0
 
