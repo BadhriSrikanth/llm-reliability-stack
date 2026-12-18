@@ -56,13 +56,15 @@ done, not after.
   ruleset: changes arrive only by PR, the `gate` check is required, force pushes and deletion
   are blocked, and nobody is on the bypass list. Reopening #27 on 2026-12-14 showed it: gate
   red, every test green, merge button disabled.
-- **The dashboard is live** at
-  https://badhrisrikanth.github.io/llm-reliability-stack/dashboard.html, served by GitHub
-  Pages from `main`'s `/docs`. Merging a PR that changes `docs/dashboard.html` republishes it.
+- **Two pages are live** at https://badhrisrikanth.github.io/llm-reliability-stack/, served by
+  GitHub Pages from `main`'s `/docs`: `dashboard.html` (the numbers) and `replay.html` (every
+  recorded answer, step by step). Both are generated and gate-checked; merging a change to
+  either republishes it. The landing page, `docs/index.html`, is written by hand, so it
+  carries no numbers.
 - **Run the gate before calling a change ready:** `python -m llm_reliability.evals.gate`.
   It takes about 4 minutes, needs the local index and makes no API calls. If a number moved
-  on purpose, `--update` rewrites `data/evals/scoreboard.json` and `docs/dashboard.html`;
-  commit both in the same PR. Recording a stale paid result also needs `--reason "..."`.
+  on purpose, `--update` rewrites `data/evals/scoreboard.json`, both pages and the README block;
+  commit them in the same PR. Recording a stale paid result also needs `--reason "..."`.
 - Branch names: `feat/…`, `fix/…`, `chore/…`, `docs/…`.
 - Never commit `.env`, API keys, or anything from `D:\project-notes`.
 - **Commit locally, never push.** Stage and commit as work completes, then stop and
@@ -97,7 +99,7 @@ done, not after.
 | 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%**, false abstention **26.4% → 9.2%**, unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
 | 4 | Guardrails gateway | done — fronts the loop *and* a bare model call; attack set 47/52 at the input with 0 false blocks on 44 legitimate questions; groundedness catches 55/58 defects, set to flag (6/78 false alarms); end to end the loop resisted 3/3 attacks the input missed |
 | 5 | CI gate + dashboard | done — PRs #21–#26: 71 numbers compared exactly on every PR, retrieval included; six paid results fingerprinted for staleness; `docs/dashboard.html` built from the result files. Two demonstration PRs the gate stopped with every test green (#27 a regression, #28 stale results), never merged. About 8 minutes a run, no API calls |
-| 6 | Judge validation, dataset to 100+, README | **in progress** — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Judge validation: a second opinion from Google Gemini (Auto mode) on a pinned 60-answer sample: 51/60 agree with Haiku, 33/33 passes confirmed, 1/7 flags upheld, 20/20 planted defects caught to Haiku's 17, 10/10 with the November hand-read. Next: decide D |
+| 6 | Judge validation, dataset to 100+, README | **in progress** — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Judge validation: a second opinion from Google Gemini (Auto mode) on a pinned 60-answer sample: 51/60 agree with Haiku, 33/33 passes confirmed, 1/7 flags upheld, 20/20 planted defects caught to Haiku's 17, 10/10 with the November hand-read. Replay page of all 117 recorded answers (#37). Next: decide D |
 
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
 delta, and that only exists if the baseline was measured before the critic existed.
