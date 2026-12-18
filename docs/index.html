@@ -2,12 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Reliability Stack</title>
-<!-- The site root has nothing of its own; send visitors to the dashboard. -->
-<meta http-equiv="refresh" content="0; url=dashboard.html">
-<link rel="canonical" href="dashboard.html">
+<!-- Written by hand, and deliberately free of numbers: both pages it links to are generated
+from the result files and checked by the CI gate, and this one is not. -->
+<style>
+:root{color-scheme:light dark;--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;
+--border:rgba(11,11,11,.10);--link:#2a78d6}
+@media (prefers-color-scheme:dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;
+--ink-2:#c3c2b7;--border:rgba(255,255,255,.10);--link:#5598e7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 16px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:18px;margin:0 0 4px}
+p{margin:0;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0}
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+padding:20px;text-decoration:none;color:inherit}
+.card:hover,.card:focus-visible{border-color:var(--link)}
+.card h2{color:var(--link)}
+a{color:var(--link)}
+</style>
 </head>
 <body>
-<p>The results dashboard is at <a href="dashboard.html">dashboard.html</a>.</p>
+<main>
+<h1>LLM Reliability Stack</h1>
+<p>A question-answering system over twelve SEC 10-K filings. It checks whether its evidence actually
+answers the question and, when it doesn't, searches again. A guardrails gateway sits in front of it,
+and a CI gate re-checks the results on every pull request.</p>
+<div class="cards">
+<a class="card" href="replay.html"><h2>Replay</h2>
+<p>See it work. Every recorded answer, step by step: what it found, what it missed, the second try,
+and the grade. The failures are there too.</p></a>
+<a class="card" href="dashboard.html"><h2>Dashboard</h2>
+<p>The measured results: answer quality, retrieval, the gateway, cost and latency.</p></a>
+</div>
+<p>Source, method and limits are in the
+<a href="https://github.com/BadhriSrikanth/llm-reliability-stack">README on GitHub</a>.</p>
+</main>
 </body>
 </html>

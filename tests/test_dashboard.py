@@ -22,7 +22,7 @@ def test_the_headline_numbers_come_from_the_result_files():
     *_, (label, bn, bd, an, ad) = data["quality"]
     assert (label, bn, bd, an, ad) == ("All answerable", 57, 87, 78, 87)
     assert data["unanswerable"] == (0, 30)
-    assert (data["improved"], data["regressed"]) == (21, 0)
+    assert (data["improved"], data["regressed"], data["declined_to_wrong"]) == (21, 0, 1)
     base, loop, graded = data["cost"]
     assert (round(base, 4), round(loop, 4), graded) == (0.0138, 0.0246, 117)
     (b50, b95), (l50, l95) = data["latency"]

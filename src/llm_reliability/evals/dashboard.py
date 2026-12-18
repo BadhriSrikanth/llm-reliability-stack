@@ -158,6 +158,9 @@ def collect(settings: Settings) -> dict[str, Any]:
         ),
         "improved": len(loop["paired"]["improved"]),
         "regressed": len(loop["paired"]["regressed"]),
+        # Not a regression by the loop's definition (a decline was not right either), but
+        # a wrong answer is worse than none, so it is never left out of the sentence.
+        "declined_to_wrong": loop["paired"]["flips"].get("abstained -> wrong", 0),
         "false_abstention": (
             b_all["counts"]["abstained"],
             a_all["counts"]["abstained"],
@@ -317,6 +320,15 @@ def meters(rows: list[tuple[str, int, int, str]]) -> str:
             + "</li>"
         )
     return f'<ul class="meters">{"".join(items)}</ul>'
+
+
+def changes(data: dict[str, Any]) -> str:
+    """What the loop changed, the bad with the good. Shared by the page and the README."""
+    n = data["declined_to_wrong"]
+    return (
+        f"{data['improved']} calls improved and {data['regressed']} right answers got worse; "
+        f"{n} that had declined became {'a wrong answer' if n == 1 else 'wrong answers'}."
+    )
 
 
 def status(value: str) -> str:
@@ -550,14 +562,15 @@ number below is read from a committed result file, and the CI gate re-checks the
 every pull request.</p>
 <p class="meta">Newest result: {escape(data["as_of"])}. Regenerate with
 <code>python -m llm_reliability.evals.dashboard</code>.</p>
+<p><a href="replay.html">Replay</a>: every recorded answer behind these numbers, step by step.</p>
 
 <div class="tiles">{tiles}</div>
 
 <section>
 <h2>Answer quality: what the critic loop added</h2>
 <p>Correct answers by question type, paired call by call against the baseline's own first answers.
-{data["improved"]} calls improved and {data["regressed"]} got worse. No answer was ever wrong with
-the evidence in front of it.</p>
+{changes(data)} No answer was ever wrong with the evidence in front of it.
+<a href="replay.html">See each one in the replay</a>.</p>
 <div class="legend"><span><span class="key" style="background:var(--before)"></span>Baseline</span>
 <span><span class="key" style="background:var(--after)"></span>With the critic loop</span></div>
 {dumbbell(quality)}
@@ -711,7 +724,7 @@ def readme_block(data: dict[str, Any]) -> str:
         f"| Cost per call | ${base_cost:.4f} | ${loop_cost:.4f} ({loop_cost / base_cost:.2f}×) |",
         f"| Latency p50 / p95 | {b50:.1f} s / {b95:.1f} s | {l50:.1f} s / {l95:.1f} s |",
         "",
-        f"{data['improved']} calls improved and {data['regressed']} got worse.",
+        changes(data),
         "",
         "| | |",
         "|---|---|",

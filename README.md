@@ -26,7 +26,7 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 | Cost per call | $0.0138 | $0.0246 (1.79×) |
 | Latency p50 / p95 | 8.9 s / 13.7 s | 10.0 s / 25.8 s |
 
-21 calls improved and 0 got worse.
+21 calls improved and 0 right answers got worse; 1 that had declined became a wrong answer.
 
 | | |
 |---|---|
@@ -38,9 +38,14 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 | CI gate | 71 numbers compared exactly on every PR; 6 of 6 paid results current |
 <!-- numbers:end -->
 
-All of it is on one page: **[the live dashboard](https://badhrisrikanth.github.io/llm-reliability-stack/dashboard.html)**,
-published from [`docs/dashboard.html`](docs/dashboard.html). It is a self-contained file, built from the
-same data, that also opens offline.
+**See it work:** [the replay](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html) shows every
+recorded answer step by step, failures included. Start with
+[one the loop fixed](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html#q002-1), then
+[the one it made worse](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html#q031-3).
+
+**The numbers on one page:**
+[the dashboard](https://badhrisrikanth.github.io/llm-reliability-stack/dashboard.html). Both pages are
+self-contained files in [`docs`](docs), built from the same data, that also open offline.
 
 ## How it works
 
@@ -84,7 +89,7 @@ So the critic asks a different question: *does this evidence answer the question
 doesn't, the loop retrieves again, choosing how by the shape of the question. Before building it, a
 free pre-check measured which retry strategy could recover the missing evidence for each of the 33
 failed calls. Choosing by question type reached 21. The loop then turned exactly those 21 into correct
-answers and made none worse.
+answers and broke none that were right. One call that had declined came back with a wrong answer.
 ([`retry-precheck.json`](data/evals/retry-precheck.json),
 [`answers-loop-claude-opus-5.json`](data/evals/answers-loop-claude-opus-5.json))
 
@@ -149,6 +154,7 @@ about ten minutes on a laptop CPU, and downloads two small local models the firs
 python -m llm_reliability.rag.ingest          # build the index
 python -m llm_reliability.evals.gate          # re-measure every free number, about 4 minutes
 python -m llm_reliability.evals.dashboard     # rebuild docs/dashboard.html and the numbers above
+python -m llm_reliability.evals.replay        # rebuild docs/replay.html
 ```
 
 **Asking questions** calls the real model. Copy `.env.example` to `.env`, add an Anthropic API key, and
@@ -174,7 +180,7 @@ Model access goes through one interface:
 | `src/llm_reliability/rag` | chunking, embeddings, routing, reranking, the pipeline, the critic loop |
 | `src/llm_reliability/evaluator` | the shared `evaluate(claim, evidence, policy)` |
 | `src/llm_reliability/gateway` | input and output checks, the policy loader, the HTTP layer |
-| `src/llm_reliability/evals` | graders, runners, the CI gate, staleness fingerprints, the dashboard |
+| `src/llm_reliability/evals` | graders, runners, the CI gate, staleness fingerprints, the dashboard, the replay |
 | `data/golden` | the golden questions with labelled evidence, and the attack set |
 | `data/evals` | every result file and hand-read, and the scoreboard |
 | `data/corpus` | the filing manifest and extracted text |
