@@ -129,7 +129,7 @@ class Grade:
     expected_winner: str | None = None
     claimed_winner: str | None = None
     review: tuple[str, ...] = ()
-    # Set by a hand-read override: what the rules said, and why a person disagreed or,
+    # Set by a hand-read override: what the rules said, and why the hand-read disagreed or,
     # when the outcome is unchanged, why the flagged call was confirmed.
     rule_outcome: Outcome | None = None
     override_reason: str | None = None
@@ -338,7 +338,7 @@ def grade(question: GoldenQuestion, record: AnswerRecord) -> Grade:
 def apply_overrides(grades: list[Grade], overrides: list[dict[str, Any]]) -> list[Grade]:
     """Apply hand-read decisions to graded calls.
 
-    Each entry names a question, the runs it covers, the outcome a person read, and a
+    Each entry names a question, the runs it covers, the outcome the hand-read decided, and a
     reason - a changed outcome is never unexplained. An entry whose outcome matches the
     rules is a *confirmation* and clears the call's review flag. An entry that neither
     changes an outcome nor resolves a flag is stale - usually because a grader fix made

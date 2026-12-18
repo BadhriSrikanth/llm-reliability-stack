@@ -40,9 +40,9 @@ def test_the_second_opinion_comes_from_the_judge_validation_file():
     assert (judge["planted_caught"], judge["haiku_caught"]) == ((20, 20), 17)
     assert judge["earlier_reading"] == (10, 10)
     page = dashboard.render(dashboard.collect(SETTINGS))
-    assert "A second opinion on Haiku" in page and "not a person" in page
+    assert "A second opinion on Haiku" in page and "Google Gemini" in page
     block = dashboard.readme_block(dashboard.collect(SETTINGS))
-    assert "agreed with Haiku on 51/60 answers" in block and "not a person" in block
+    assert "agreed with Haiku on 51/60 answers" in block and "Google Gemini" in block
 
 
 def test_a_number_change_makes_the_committed_page_stale(tmp_path: Path, monkeypatch):
