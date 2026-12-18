@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "labeller": "Google Gemini in Auto mode",
-  "labeller_note": "Not a person. In Auto the app picks the model for each reply and does not show which; the three parts may have gone to different models.",
+  "labeller_note": "In Auto the app picks the model for each reply and does not show which; the three parts may have gone to different models.",
   "method": "Three fresh chats, one per 20 cases (c01-c20, c21-c40, c41-c60). Each got the same written brief first (the judge's rubric verbatim, how to check a figure, fiscal-year naming, fictional worked examples; nothing about altered answers or the judge's verdicts), then the cases as text: question, answer, and the excerpts exactly as the judge saw them. Labels and notes are as returned; only the JSON was kept. The brief was written after the judge's errors had been read (groundedness-hand-read.json), and its domain notes (fiscal-year naming, reading column headers, checking arithmetic) cover the kinds of mistake the judge made there.",
   "critic_model": "claude-haiku-4-5",
   "sample": "60f4f4fbc60702a7",

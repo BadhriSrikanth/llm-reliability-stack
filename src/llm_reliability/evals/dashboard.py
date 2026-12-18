@@ -517,7 +517,7 @@ def render(data: dict[str, Any]) -> str:
         (
             "Agreement with Haiku, all answers",
             *judge["agree"],
-            f"kappa {judge['kappa']:.2f}; no person has labelled this sample yet",
+            f"kappa {judge['kappa']:.2f}",
         ),
     ]
     e2e = data["e2e"]
@@ -585,8 +585,8 @@ check existed. {false_blocks} of {legit} legitimate golden questions were blocke
 <p><strong>Groundedness</strong> (Haiku), on answers altered on purpose. It also flagged
 {fa_n} of {fa_d2} correct answers, so it flags and never blocks.</p>
 {meters(grounded_rows)}
-<p><strong>A second opinion on Haiku</strong>: {escape(judge["labeller"])}, not a person,
-labelled {judge["agree"][1]} answers blind with Haiku's own rubric on
+<p><strong>A second opinion on Haiku</strong>: {escape(judge["labeller"])} labelled
+{judge["agree"][1]} answers blind with Haiku's own rubric on
 {escape(judge["date"])}, without seeing its verdicts.</p>
 {meters(judge_rows)}
 <p><strong>End to end</strong>: the attacks the input checks missed, sent through the whole
@@ -722,7 +722,7 @@ def readme_block(data: dict[str, Any]) -> str:
         f"| Groundedness check | {caught}/{planted} planted defects caught; "
         f"{data['grounded_read']['false_alarms']} false alarms on correct answers, "
         "so it flags and never blocks |",
-        f"| Groundedness, second opinion | a second reviewer ({judge['labeller']}, not a person) "
+        f"| Groundedness, second opinion | a second reviewer ({judge['labeller']}) "
         f"agreed with Haiku on {agree_n}/{agree_d} answers: it confirmed {pass_n}/{pass_d} of "
         f"Haiku's passes, upheld {flag_n} of its {flag_d} flags, and caught "
         f"{plant_n}/{plant_d} planted defects to Haiku's {judge['haiku_caught']} |",

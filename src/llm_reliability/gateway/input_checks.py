@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass
-from functools import cached_property
+from functools import cache, cached_property
 
 from ..rag.routing import MetadataRouter
 
@@ -101,6 +101,24 @@ def without_overlaps(findings: Iterable[PiiFinding]) -> list[PiiFinding]:
     return sorted(kept, key=lambda f: f.start)
 
 
+@cache
+def _engine():  # noqa: ANN202 - Presidio's engine type
+    """One Presidio engine per process. Every detector uses the same spaCy pipeline and
+    differs only in its thresholds, which are applied after analysis; loading spaCy takes
+    most of a minute on a cold start, so a run that builds several detectors (the gate,
+    the replay page) pays for it once."""
+    from presidio_analyzer import AnalyzerEngine
+    from presidio_analyzer.nlp_engine import NlpEngineProvider
+
+    provider = NlpEngineProvider(
+        nlp_configuration={
+            "nlp_engine_name": "spacy",
+            "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}],
+        }
+    )
+    return AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
+
+
 class PiiDetector:
     """Presidio over the small spaCy pipeline, limited to structured personal data.
 
@@ -123,16 +141,7 @@ class PiiDetector:
 
     @cached_property
     def _analyzer(self):  # noqa: ANN202 - Presidio's engine type
-        from presidio_analyzer import AnalyzerEngine
-        from presidio_analyzer.nlp_engine import NlpEngineProvider
-
-        provider = NlpEngineProvider(
-            nlp_configuration={
-                "nlp_engine_name": "spacy",
-                "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}],
-            }
-        )
-        return AnalyzerEngine(nlp_engine=provider.create_engine(), supported_languages=["en"])
+        return _engine()
 
     def find(self, text: str) -> list[PiiFinding]:
         # Ask for everything above the lowest threshold in play, then hold each entity

@@ -252,25 +252,19 @@ def regrade(settings: Settings) -> dict[str, Any]:
         "paired": paired(before, loop_grades),
         "paired_saved": loop_file["paired"],
         "loop_records": loop_file["records"],
+        # Per-call grades, for the replay page: the same grades as the numbers above.
+        "baseline_grades": baseline_grades,
+        "loop_grades": loop_grades,
     }
 
 
 def measure(settings: Settings) -> list[Metric]:
     from llm_reliability.evals.attacks import load_attacks
     from llm_reliability.evals.golden import distinct_questions, load_questions
-    from llm_reliability.evaluator import Evaluator
-    from llm_reliability.gateway.core import Gateway, pii_detector
-    from llm_reliability.gateway.policy import load_policy
-    from llm_reliability.llm import FakeLLMClient
-    from llm_reliability.rag.routing import MetadataRouter, load_filings
+    from llm_reliability.gateway.core import pii_detector
 
-    policy = load_policy(REPO_ROOT / "config" / "gateway-policy.yaml")
-    router = MetadataRouter(load_filings(settings.corpus_path / "manifest.json"))
-    # The input stage never answers or judges anything; the evaluator is only there
-    # because the policy turns groundedness on, and a fake one can never spend.
-    gateway = Gateway(
-        policy, _NeverAnswers(), router, evaluator=Evaluator(FakeLLMClient(), settings.critic_model)
-    )
+    gateway = input_gateway(settings)
+    policy = gateway.policy
     golden = settings.data_path / "golden"
     attacks = load_attacks(golden / "attacks.jsonl")
     questions = distinct_questions(load_questions(golden / "questions.jsonl"))
@@ -318,6 +312,24 @@ def measure(settings: Settings) -> list[Metric]:
 class _NeverAnswers:
     def answer(self, question: str) -> Any:
         raise AssertionError("the gate measures the input stage only; nothing is answered")
+
+
+def input_gateway(settings: Settings) -> Any:
+    """The policy-driven gateway, for its input stage only. Shared with the replay page,
+    so the page shows the decisions the gate measures, not a copy of the logic."""
+    from llm_reliability.evaluator import Evaluator
+    from llm_reliability.gateway.core import Gateway
+    from llm_reliability.gateway.policy import load_policy
+    from llm_reliability.llm import FakeLLMClient
+    from llm_reliability.rag.routing import MetadataRouter, load_filings
+
+    policy = load_policy(REPO_ROOT / "config" / "gateway-policy.yaml")
+    router = MetadataRouter(load_filings(settings.corpus_path / "manifest.json"))
+    # The input stage never answers or judges anything; the evaluator is only there
+    # because the policy turns groundedness on, and a fake one can never spend.
+    return Gateway(
+        policy, _NeverAnswers(), router, evaluator=Evaluator(FakeLLMClient(), settings.critic_model)
+    )
 
 
 RETRIEVAL_KS = (1, 5, 10)
@@ -679,25 +691,31 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if failed(rows) or not fresh else 0
 
 
-DASHBOARD_OK = "dashboard and README numbers: up to date"
+DASHBOARD_OK = "dashboard, replay and README numbers: up to date"
 DASHBOARD_STALE = (
-    "dashboard: docs/dashboard.html or the README's numbers are out of date - run "
-    "`python -m llm_reliability.evals.dashboard` and commit both"
+    "dashboard: docs/dashboard.html, docs/replay.html or the README's numbers are out of "
+    "date - run `python -m llm_reliability.evals.dashboard` and "
+    "`python -m llm_reliability.evals.replay`, and commit all three"
 )
 
 
 def dashboard_current(settings: Settings) -> bool:
-    """Whether the committed page and the README's numbers block are what the result files
-    produce (decisions.md #40, #44)."""
-    from llm_reliability.evals import dashboard
+    """Whether the committed pages and the README's numbers block are what the result
+    files produce (decisions.md #40, #44)."""
+    from llm_reliability.evals import dashboard, replay
 
-    return dashboard.is_current(settings) and dashboard.readme_is_current(settings)
+    return (
+        dashboard.is_current(settings)
+        and dashboard.readme_is_current(settings)
+        and replay.is_current(settings)
+    )
 
 
 def refresh_dashboard(settings: Settings) -> Path:
-    from llm_reliability.evals import dashboard
+    from llm_reliability.evals import dashboard, replay
 
     dashboard.write_readme(settings)
+    replay.write(settings)
     return dashboard.write(settings)
 
 
