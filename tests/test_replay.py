@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from llm_reliability.evals import replay
@@ -63,6 +65,7 @@ def test_the_committed_results_replay_in_full(committed):
         "unanswerable": 30,
     }
     assert c["retried"] == 44
+    assert c["searched_again"] == 62  # the 44, plus 18 searches that found nothing new
     assert c["output_check_flags"] == 0
     assert c["groundedness_recorded"] == 79
     assert c["attacks"] == 52
@@ -71,7 +74,9 @@ def test_the_committed_results_replay_in_full(committed):
 
 def test_an_unretried_answer_is_shown_once(committed):
     for r in committed["records"]:
-        assert (r["retry"] is None) == (r["final"] is None) == (r["path"] != "retried")
+        assert (r["final"] is None) == (r["path"] != "retried")
+        # A retry that found nothing is still shown: the search happened.
+        assert (r["retry"] is None) == (r["path"] == "sufficient")
 
 
 def test_every_excerpt_an_answer_refers_to_is_stored(committed):
@@ -110,3 +115,78 @@ def test_haikus_flags_carry_their_hand_read(committed):
     ]
     assert len(flagged) == 7
     assert all(r["groundedness"]["hand_read"] for r in flagged)
+
+
+# --- the page -----------------------------------------------------------------------------
+
+
+def test_an_answer_is_escaped_with_bold_kept_and_citations_linked():
+    html = replay._text("<script>x</script> **$1 million** [2, 3] and [4]", "q1-1-final")
+    assert "<script>" not in html and "&lt;script&gt;" in html
+    assert "<strong>$1 million</strong>" in html
+    for n in (2, 3, 4):
+        assert f'<a href="#q1-1-final-{n}">{n}</a>' in html
+
+
+def test_an_answer_holding_a_table_keeps_its_layout():
+    assert 'class="answer table"' in replay._text("| a | b |\n| 1 | 2 |")
+    assert 'class="answer"' in replay._text("no table here")
+
+
+@pytest.fixture(scope="module")
+def page(committed):
+    return replay.render(committed)
+
+
+def test_excerpt_text_is_escaped(committed):
+    first = next(iter(committed["chunks"]))
+    hostile = {**committed["chunks"][first], "text": "</div><script>alert(1)</script>"}
+    html = replay.render({**committed, "chunks": {**committed["chunks"], first: hostile}})
+    assert "<script>alert" not in html
+    assert "&lt;/div&gt;&lt;script&gt;alert(1)&lt;/script&gt;" in html
+
+
+def test_every_link_on_the_page_lands_somewhere(page):
+    ids = set(re.findall(r' id="([^"]+)"', page))
+    targets = set(re.findall(r'href="#([^"]+)"', page))
+    assert targets and not targets - ids
+
+
+def test_every_answer_has_its_own_link_and_one_is_open(page):
+    assert len(re.findall(r'<details class="case" id="q\d+-\d"', page)) == 117
+    assert re.findall(r'<details class="case" id="([^"]+)" open>', page) == ["q002-1"]
+
+
+def test_the_page_quotes_the_counts_it_was_built_from(page):
+    for title, n in (
+        ("Fixed by the loop", 21),
+        ("Made worse by the loop", 1),
+        ("Right the first time", 57),
+        ("Still failing", 8),
+        ("Unanswerable, and declined", 30),
+    ):
+        assert f"<h2>{title} ({n})</h2>" in page
+    assert "got 47 right" in page
+
+
+def test_the_page_never_claims_a_person_read_anything(page):
+    """The hand-reads were done during development, not by the repository owner. Only the
+    page's own words are checked: filing text says "Human Capital", and that's fine."""
+    quoted = r'<div class="(?:excerpt|answer[^"]*)">.*?</div>|<td class="atext">.*?</td>'
+    own_words = re.sub(quoted, "", page, flags=re.DOTALL)
+    assert "Human Capital" in page and "Human Capital" not in own_words
+    assert not re.search(r"\b(a person|human)\b", own_words, re.IGNORECASE)
+
+
+def test_the_committed_page_is_what_the_files_produce(page):
+    assert replay.PAGE.read_text(encoding="utf-8").replace("\r\n", "\n") == page
+
+
+def test_a_changed_or_missing_page_is_stale(monkeypatch, tmp_path):
+    monkeypatch.setattr(replay, "build", lambda settings: "<p>page</p>")
+    target = tmp_path / "replay.html"
+    assert not replay.is_current(None, target)
+    replay.write(None, target)
+    assert replay.is_current(None, target)
+    target.write_text("<p>page, edited</p>", encoding="utf-8")
+    assert not replay.is_current(None, target)

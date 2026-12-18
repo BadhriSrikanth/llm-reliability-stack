@@ -691,25 +691,31 @@ def main(argv: list[str] | None = None) -> int:
     return 1 if failed(rows) or not fresh else 0
 
 
-DASHBOARD_OK = "dashboard and README numbers: up to date"
+DASHBOARD_OK = "dashboard, replay and README numbers: up to date"
 DASHBOARD_STALE = (
-    "dashboard: docs/dashboard.html or the README's numbers are out of date - run "
-    "`python -m llm_reliability.evals.dashboard` and commit both"
+    "dashboard: docs/dashboard.html, docs/replay.html or the README's numbers are out of "
+    "date - run `python -m llm_reliability.evals.dashboard` and "
+    "`python -m llm_reliability.evals.replay`, and commit all three"
 )
 
 
 def dashboard_current(settings: Settings) -> bool:
-    """Whether the committed page and the README's numbers block are what the result files
-    produce (decisions.md #40, #44)."""
-    from llm_reliability.evals import dashboard
+    """Whether the committed pages and the README's numbers block are what the result
+    files produce (decisions.md #40, #44)."""
+    from llm_reliability.evals import dashboard, replay
 
-    return dashboard.is_current(settings) and dashboard.readme_is_current(settings)
+    return (
+        dashboard.is_current(settings)
+        and dashboard.readme_is_current(settings)
+        and replay.is_current(settings)
+    )
 
 
 def refresh_dashboard(settings: Settings) -> Path:
-    from llm_reliability.evals import dashboard
+    from llm_reliability.evals import dashboard, replay
 
     dashboard.write_readme(settings)
+    replay.write(settings)
     return dashboard.write(settings)
 
 
