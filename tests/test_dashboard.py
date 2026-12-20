@@ -103,6 +103,12 @@ def test_a_readme_without_markers_is_never_current(tmp_path: Path):
     assert not dashboard.readme_is_current(SETTINGS, readme)
 
 
+def test_the_retrieval_text_counts_the_questions_it_was_measured_on():
+    board = dashboard.collect(SETTINGS)["board"]
+    _, n = board["retrieval.any@5"].split("/")
+    assert f"today's {n} questions" in dashboard.build(SETTINGS)
+
+
 def test_the_page_fetches_nothing():
     # One self-contained file: it must open offline and pass a strict CSP.
     page = dashboard.build(SETTINGS)

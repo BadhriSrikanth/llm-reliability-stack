@@ -123,13 +123,13 @@ def collect(settings: Settings) -> dict[str, Any]:
         retrieval.append(
             (label, overall["recall_any"]["5"], overall["mrr"], overall["n"], data["date"], name)
         )
-    any5, n44 = _ratio(board["retrieval.any@5"])
+    any5, n_now = _ratio(board["retrieval.any@5"])
     retrieval.append(
         (
             "Today, in CI",
-            any5 / n44,
+            any5 / n_now,
             board["retrieval.mrr"],
-            n44,
+            n_now,
             None,
             "scoreboard.json",
         )
@@ -581,7 +581,7 @@ every pull request.</p>
 <h2>Retrieval, step by step</h2>
 <p>Share of answerable questions with at least one piece of required evidence in the top 5
 excerpts. The first three steps were measured on the 30-question set of September; the last is
-today's 44 questions, re-measured on every pull request.</p>
+today's {data["retrieval"][-1][3]} questions, re-measured on every pull request.</p>
 {bars(retrieval_rows)}
 {retrieval_table}
 </section>

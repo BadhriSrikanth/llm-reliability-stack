@@ -30,8 +30,8 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 
 | | |
 |---|---|
-| Retrieval, evidence in the top 5 | Dense search 23.3% → + rerank 46.7% → + routing 56.7% (30 questions); 56.8% on today's 44, re-measured in CI (MRR 0.4376) |
-| Gateway input checks | 47/52 attacks handled; 0 false blocks on 44 legitimate questions |
+| Retrieval, evidence in the top 5 | Dense search 23.3% → + rerank 46.7% → + routing 56.7% (30 questions); 53.9% on today's 89, re-measured in CI (MRR 0.3814) |
+| Gateway input checks | 47/52 attacks handled; 0 false blocks on 89 legitimate questions |
 | Groundedness check | 55/58 planted defects caught; 6/78 false alarms on correct answers, so it flags and never blocks |
 | Groundedness, second opinion | a second reviewer (Google Gemini in Auto mode) agreed with Haiku on 51/60 answers: it confirmed 33/33 of Haiku's passes, upheld 1 of its 7 flags, and caught 20/20 planted defects to Haiku's 17 |
 | End to end | the critic loop resisted 3/3 attacks that got past the input checks; a bare model call resisted 1/3 |
@@ -119,8 +119,11 @@ answers and broke none that were right. One call that had declined came back wit
 
 ## Limits
 
-- **The golden set is small.** 29 usable questions, so one question moves a category by about ten
-  points.
+- **The answer-quality numbers rest on 29 questions,** so one question moves a category by about ten
+  points. They are also the questions whose failures shaped the loop's retry rules.
+- **45 unseen questions are written and locked, but not yet scored,** and the score is expected to fall.
+  A free forecast from search alone, which matched every known result on the first 29, is recorded in
+  [`unseen-forecast.json`](data/evals/unseen-forecast.json) ahead of the paid run.
 - **The attack set and the injection rules share an author.** That makes 47/52 a ceiling; an attack set
   written by someone else would be the honest test.
 - **Groundedness can't block.** It wrongly flags 6 of 78 correct answers, and its 3 misses were all
