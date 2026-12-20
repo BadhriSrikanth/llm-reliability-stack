@@ -52,7 +52,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from llm_reliability.config import load_settings
-from llm_reliability.evals.golden import GoldenQuestion, load_questions
+from llm_reliability.evals.golden import GoldenQuestion, is_unseen, load_questions
 from llm_reliability.evals.matching import (
     EXACT_TOLERANCE,
     ROUGH_TOLERANCE,
@@ -60,7 +60,15 @@ from llm_reliability.evals.matching import (
     match_figure,
     parse_golden_figure,
 )
-from llm_reliability.llm.base import LLMClient, Message
+from llm_reliability.evals.paid import PARTS, Journal, part_path, refuse_overwrite
+from llm_reliability.llm.base import (
+    BATCH_DISCOUNT,
+    BatchLLMClient,
+    BatchRequest,
+    LLMClient,
+    LLMResponse,
+    Message,
+)
 
 # Invites an answer, permits "I don't know", and asks for a format that is easy to
 # match. It deliberately does not say "only answer if certain": that would suppress
@@ -75,6 +83,10 @@ DEFAULT_RUNS = 3
 # A ceiling, not a charge: only tokens actually generated are billed. It has to leave
 # room for the model's hidden thinking as well as the answer - 300 did not.
 DEFAULT_MAX_TOKENS = 16_000
+DEFAULT_MAX_COST = 4.0
+# A batch is paid for once sent, so no running cap can stop one. Sending it in pieces means
+# the cap is checked between them.
+BATCH_CALLS = 45
 
 Verdict = Literal[
     "contaminated",
@@ -296,36 +308,127 @@ def collect_answers(
     model: str,
     runs: int = DEFAULT_RUNS,
     max_tokens: int = DEFAULT_MAX_TOKENS,
+    done: list[RawAnswer] | None = None,
+    journal: Journal | None = None,
+    max_cost: float = DEFAULT_MAX_COST,
 ) -> list[RawAnswer]:
+    """One call per question and run, skipping any answer already in `done`."""
     if runs < 1:
         raise ValueError(f"runs must be positive, got {runs}")
+    have = {(a.question_id, a.run): a for a in done or []}
     answers: list[RawAnswer] = []
+    spent = 0.0
     for question in questions:
         for run in range(1, runs + 1):
+            if (question.id, run) in have:
+                answers.append(have[(question.id, run)])
+                continue
+            if spent > max_cost:
+                raise SystemExit(
+                    f"stopped: ${spent:.2f} passed the ${max_cost:.2f} cap; "
+                    "re-run to continue from what was saved"
+                )
             response = client.complete(
                 [Message(role="user", content=question.question)],
                 model=model,
                 system=SYSTEM_PROMPT,
                 max_tokens=max_tokens,
             )
-            answer = RawAnswer(
-                question_id=question.id,
-                run=run,
-                text=response.text,
-                model=response.model,
-                input_tokens=response.usage.input_tokens,
-                output_tokens=response.usage.output_tokens,
-                cost_usd=response.cost_usd,
-                stop_reason=response.stop_reason,
-            )
+            answer = _raw(question.id, run, response)
+            spent += answer.cost_usd
+            if journal:
+                journal.add({"answer": asdict(answer)})
             answers.append(answer)
-            flag = "" if answer.valid else "   <-- INVALID"
-            print(
-                f"  {question.id} run {run}  {response.stop_reason or '?':<10} "
-                f"out {response.usage.output_tokens:>5}  ${response.cost_usd:.5f}{flag}",
-                flush=True,
-            )
+            _echo(answer)
     return answers
+
+
+def _raw(question_id: str, run: int, response: LLMResponse) -> RawAnswer:
+    return RawAnswer(
+        question_id=question_id,
+        run=run,
+        text=response.text,
+        model=response.model,
+        input_tokens=response.usage.input_tokens,
+        output_tokens=response.usage.output_tokens,
+        cost_usd=response.cost_usd,
+        stop_reason=response.stop_reason,
+    )
+
+
+def _echo(answer: RawAnswer) -> None:
+    flag = "" if answer.valid else "   <-- INVALID"
+    print(
+        f"  {answer.question_id} run {answer.run}  {answer.stop_reason or '?':<10} "
+        f"out {answer.output_tokens:>5}  ${answer.cost_usd:.5f}{flag}",
+        flush=True,
+    )
+
+
+def collect_batched(
+    client: BatchLLMClient,
+    questions: list[GoldenQuestion],
+    model: str,
+    runs: int,
+    max_tokens: int,
+    done: list[RawAnswer],
+    journal: Journal,
+    max_cost: float,
+    expected_per_call: float,
+) -> list[RawAnswer]:
+    """The same calls at half price, through the Batch API.
+
+    The batch id is journalled the moment it exists, so a run that dies while waiting
+    collects the batch it already paid for instead of sending another. The next piece is
+    sent only if what it should cost still fits under the cap, counting what is saved.
+    """
+    if runs < 1:
+        raise ValueError(f"runs must be positive, got {runs}")
+    texts = {q.id: q.question for q in questions}
+    wanted = [(q.id, run) for q in questions for run in range(1, runs + 1)]
+    have = {(a.question_id, a.run): a for a in done}
+    sent = [e["batch"] for e in journal.load() if "batch" in e]
+    spent = sum(a.cost_usd for a in done)
+
+    def gather(batch: dict[str, Any]) -> None:
+        nonlocal spent
+        answers = client.batch_results(batch["id"])
+        for qid, run in batch["calls"]:
+            if (qid, run) in have:
+                continue
+            answer = _raw(qid, run, answers[f"{qid}-{run}"])
+            journal.add({"answer": asdict(answer)})
+            have[(qid, run)] = answer
+            spent += answer.cost_usd
+            _echo(answer)
+
+    for batch in sent:
+        if any(tuple(call) not in have for call in batch["calls"]):
+            print(f"collecting batch {batch['id']}, already sent")
+            gather(batch)
+
+    while todo := [k for k in wanted if k not in have][:BATCH_CALLS]:
+        expected = len(todo) * expected_per_call
+        if spent + expected > max_cost:
+            raise SystemExit(
+                f"stopped before sending: ${spent:.2f} spent, the next {len(todo)} calls should "
+                f"cost about ${expected:.2f}, and the cap is ${max_cost:.2f}"
+            )
+        requests = [
+            BatchRequest(
+                custom_id=f"{qid}-{run}",
+                messages=[Message(role="user", content=texts[qid])],
+                model=model,
+                system=SYSTEM_PROMPT,
+                max_tokens=max_tokens,
+            )
+            for qid, run in todo
+        ]
+        batch = {"id": client.submit_batch(requests), "calls": [list(k) for k in todo]}
+        journal.add({"batch": batch})
+        print(f"sent batch {batch['id']}: {len(todo)} calls, about ${expected:.2f}", flush=True)
+        gather(batch)
+    return [have[k] for k in wanted]
 
 
 def merge_saved(paths: list[Path]) -> tuple[list[RawAnswer], int, list[str]]:
@@ -455,7 +558,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs", type=int, default=DEFAULT_RUNS)
     parser.add_argument("--model", default=None, help="defaults to GENERATION_MODEL")
     parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS)
+    parser.add_argument("--max-cost", type=float, default=DEFAULT_MAX_COST, help="USD cap")
     parser.add_argument("--only", default=None, help="comma-separated question ids (a pilot)")
+    parser.add_argument(
+        "--part",
+        choices=PARTS,
+        default=None,
+        help="measure one part of the set into its own file; with --only, a pilot whose "
+        "answers are kept for the full run",
+    )
+    parser.add_argument("--batch", action="store_true", help="half price, through the Batch API")
+    parser.add_argument(
+        "--repair", action="store_true", help="re-ask only the calls that did not finish"
+    )
     parser.add_argument("--out", type=Path, default=None, help="results path (pilots: elsewhere)")
     parser.add_argument(
         "--rescore",
@@ -478,13 +593,16 @@ def main(argv: list[str] | None = None) -> int:
     model = args.model or settings.generation_model
     all_questions = load_questions(settings.data_path / "golden" / "questions.jsonl")
     questions = all_questions
+    if args.part:
+        questions = [q for q in questions if is_unseen(q.id)]
     if args.only:
         wanted = [q.strip() for q in args.only.split(",") if q.strip()]
         unknown = set(wanted) - {q.id for q in all_questions}
         if unknown:
             raise SystemExit(f"unknown question ids: {sorted(unknown)}")
-        questions = [q for q in all_questions if q.id in wanted]
-    out = args.out or results_path(settings.data_path, model)
+        questions = [q for q in questions if q.id in wanted]
+    out = args.out or part_path(results_path(settings.data_path, model), args.part)
+    journal = Journal(out)
 
     provenance: list[str] = []
     if args.merge_from:
@@ -506,13 +624,37 @@ def main(argv: list[str] | None = None) -> int:
         # everything else, and the cassette layer would collapse repeated runs.
         from llm_reliability.llm.anthropic_client import AnthropicClient
 
-        client = AnthropicClient(settings.require_api_key())
         runs = args.runs
+        done = [RawAnswer(**e["answer"]) for e in journal.load() if "answer" in e]
+        if args.repair:
+            saved = json.loads(out.read_text(encoding="utf-8"))
+            done += [a for a in (RawAnswer(**a) for a in saved["answers"]) if a.valid]
+        else:
+            refuse_overwrite(out)
+        client = AnthropicClient(settings.require_api_key())
         print(
             f"asking {len(questions)} questions x {runs} runs of {model}, no documents, "
-            f"max_tokens {args.max_tokens}\n"
+            f"max_tokens {args.max_tokens}, cap ${args.max_cost:.2f}; "
+            f"{len(done)} answers already saved\n"
         )
-        answers = collect_answers(client, questions, model, runs, args.max_tokens)
+        if args.batch:
+            past = json.loads(results_path(settings.data_path, model).read_text(encoding="utf-8"))
+            per_call = past["summary"]["mean_cost_per_call_usd"] * BATCH_DISCOUNT
+            answers = collect_batched(
+                client,
+                questions,
+                model,
+                runs,
+                args.max_tokens,
+                done,
+                journal,
+                args.max_cost,
+                per_call,
+            )
+        else:
+            answers = collect_answers(
+                client, questions, model, runs, args.max_tokens, done, journal, args.max_cost
+            )
 
     by_q: dict[str, list[RawAnswer]] = {}
     for a in answers:
@@ -522,7 +664,12 @@ def main(argv: list[str] | None = None) -> int:
     override_file = overrides_path(settings.data_path, model)
     overrides: dict[str, dict[str, str]] = {}
     if override_file.exists() and not args.only:
-        overrides = json.loads(override_file.read_text(encoding="utf-8"))
+        asked = {q.id for q in questions}
+        overrides = {
+            qid: entry
+            for qid, entry in json.loads(override_file.read_text(encoding="utf-8")).items()
+            if qid in asked
+        }
     apply_overrides(verdicts, overrides)
 
     summary = _summary(verdicts, answers)
@@ -544,11 +691,18 @@ def main(argv: list[str] | None = None) -> int:
     print(f"projected full run      ${summary['mean_cost_per_call_usd'] * full_calls:.2f} "
           f"for {len(all_questions)} questions x {DEFAULT_RUNS} runs")
     print(f"needs hand check        {[v.id for v in verdicts if v.needs_review]}")
+    if args.part and args.only and not (args.rescore or args.merge_from):
+        print(f"\npilot: answers kept in {journal.path.name} for the full run")
+        return 1 if summary["invalid_runs"] else 0
     if summary["invalid_runs"]:
         print(f"\n!!! {summary['invalid_runs']} INVALID RUNS - these verdicts are not usable. "
               f"incomplete: {summary['incomplete_ids']}")
 
-    from llm_reliability.evals.staleness import carried, record_fingerprint
+    from llm_reliability.evals.staleness import (
+        carried,
+        merged_fingerprint,
+        record_fingerprint,
+    )
 
     body: dict[str, Any] = {
         "model": model,
@@ -567,7 +721,7 @@ def main(argv: list[str] | None = None) -> int:
     # re-score or merge called no model, so it keeps its sources' fingerprint, if they agree.
     if args.merge_from:
         sources = [json.loads(p.read_text(encoding="utf-8")) for p in args.merge_from]
-        recorded = carried([s.get("fingerprint") for s in sources])
+        recorded = merged_fingerprint("contamination", settings, sources, body)
     elif args.rescore:
         recorded = carried([saved.get("fingerprint")])
     else:
@@ -581,6 +735,7 @@ def main(argv: list[str] | None = None) -> int:
         body["fingerprint"] = recorded
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(body, indent=2), encoding="utf-8")
+    journal.discard()
     print(f"\nwrote {out}")
     return 1 if summary["invalid_runs"] else 0
 

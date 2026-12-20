@@ -45,8 +45,14 @@ from llm_reliability.evals.answer_grading import (
     summarize,
 )
 from llm_reliability.evals.contamination import load_exclusions, results_path
-from llm_reliability.evals.golden import GoldenQuestion, distinct_questions, load_questions
+from llm_reliability.evals.golden import (
+    GoldenQuestion,
+    distinct_questions,
+    is_unseen,
+    load_questions,
+)
 from llm_reliability.evals.matching import EXACT_TOLERANCE, ROUGH_TOLERANCE
+from llm_reliability.evals.paid import PARTS, Journal, part_path, refuse_overwrite
 from llm_reliability.rag.pipeline import Answer, BaselineRAG
 from llm_reliability.rag.prompts import SYSTEM_PROMPT
 from llm_reliability.rag.retrieval import DEFAULT_K
@@ -158,14 +164,24 @@ def collect(
     k: int = DEFAULT_K,
     max_cost: float = DEFAULT_MAX_COST,
     echo: Callable[[str], None] = print,
+    journal: Journal | None = None,
 ) -> Collection:
+    """One call per question and run. Answers already in the journal are kept, not bought
+    again, and count towards the cap."""
     if runs < 1:
         raise ValueError(f"runs must be positive, got {runs}")
+    done = [SavedAnswer.from_dict(e) for e in journal.load()] if journal else []
+    have = {(a.question_id, a.run): a for a in done}
     collection = Collection()
     for question in questions:
         for run in range(1, runs + 1):
+            if (question.id, run) in have:
+                collection.answers.append(have[(question.id, run)])
+                continue
             answer = rag.ask(question.question, k=k)
             saved = SavedAnswer.from_answer(question.id, run, answer)
+            if journal:
+                journal.add(asdict(saved))
             collection.answers.append(saved)
 
             if not saved.model_called:
@@ -200,6 +216,21 @@ def answers_path(data_path: Path, model: str, pilot: bool = False) -> Path:
 
 def overrides_path(data_path: Path, model: str) -> Path:
     return data_path / "evals" / f"answers-baseline-overrides-{model}.json"
+
+
+def take_part(
+    questions: list[GoldenQuestion], part: str | None, contamination_file: Path
+) -> list[GoldenQuestion]:
+    """The questions of one part. Each must have been through the knowledge check: an
+    unchecked question is not known to be usable, and answering it costs money."""
+    if part is None:
+        return questions
+    chosen = [q for q in questions if is_unseen(q.id)]
+    checked = {v["id"] for v in json.loads(contamination_file.read_text("utf-8"))["verdicts"]}
+    unchecked = [q.id for q in chosen if q.id not in checked]
+    if unchecked:
+        raise SystemExit(f"not through the knowledge check yet: {unchecked}")
+    return chosen
 
 
 def load_overrides(path: Path) -> list[dict[str, Any]]:
@@ -264,6 +295,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k", type=int, default=DEFAULT_K, help="excerpts per answer")
     parser.add_argument("--max-cost", type=float, default=DEFAULT_MAX_COST, help="USD cap")
     parser.add_argument("--only", default=None, help="comma-separated ids; writes a pilot file")
+    parser.add_argument(
+        "--part",
+        choices=PARTS,
+        default=None,
+        help="measure one part of the set into its own file; with --only, a pilot whose "
+        "answers are kept for the full run",
+    )
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--regrade", action="store_true", help="re-grade a saved run, no calls")
     parser.add_argument("--quiet", action="store_true", help="skip the hand-read listing")
@@ -281,10 +319,20 @@ def main(argv: list[str] | None = None) -> int:
     questions = select_questions(
         load_questions(settings.data_path / "golden" / "questions.jsonl"), excluded, only
     )
+    questions = take_part(questions, args.part, contamination_file)
     pilot = only is not None
-    out = args.out or answers_path(settings.data_path, model, pilot=pilot)
+    out = args.out or (
+        part_path(answers_path(settings.data_path, model), args.part)
+        if args.part
+        else answers_path(settings.data_path, model, pilot=pilot)
+    )
     override_file = overrides_path(settings.data_path, model)
-    overrides = [] if pilot else load_overrides(override_file)
+    asked = {q.id for q in questions}
+    overrides = [
+        entry
+        for entry in ([] if pilot else load_overrides(override_file))
+        if not args.part or entry["question_id"] in asked
+    ]
 
     if args.regrade:
         saved = json.loads(out.read_text(encoding="utf-8"))
@@ -309,6 +357,10 @@ def main(argv: list[str] | None = None) -> int:
         if not args.quiet:
             print(format_review(grades, answers))
         return 1 if saved["summary"]["invalid"] or saved.get("aborted") else 0
+
+    journal = Journal(out) if args.part or not pilot else None
+    if journal:
+        refuse_overwrite(out)
 
     from llm_reliability.llm.anthropic_client import AnthropicClient
     from llm_reliability.rag.embeddings import LocalEmbedder
@@ -336,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
         f"asking {len(questions)} questions x {args.runs} runs of {model}, k={args.k}, "
         f"max_tokens {args.max_tokens}, cap ${args.max_cost:.2f}\n"
     )
-    collection = collect(rag, questions, args.runs, args.k, args.max_cost)
+    collection = collect(rag, questions, args.runs, args.k, args.max_cost, journal=journal)
     grades = apply_overrides(grade_all(questions, collection.answers), overrides)
     summary = summarize(grades)
 
@@ -365,6 +417,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     if not args.quiet:
         print(format_review(grades, collection.answers))
+
+    if args.part and (pilot or collection.aborted):
+        print(f"\nanswers kept in {journal.path.name}; run again without --only to continue")
+        return 1 if summary["invalid"] or collection.aborted else 0
 
     from llm_reliability.evals.staleness import record_fingerprint
 
@@ -396,6 +452,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(body, indent=2), encoding="utf-8")
+    if journal:
+        journal.discard()
     print(f"\nwrote {out}")
     return 1 if summary["invalid"] or collection.aborted else 0
 

@@ -42,6 +42,7 @@ from llm_reliability.evals.answer_grading import (
     apply_overrides,
     summarize,
 )
+from llm_reliability.evals.paid import PARTS, Journal, part_path, refuse_overwrite
 from llm_reliability.evals.run_answer_eval import (
     SavedAnswer,
     format_review,
@@ -160,10 +161,17 @@ def run_loop(
     cases: list[tuple[str, SavedAnswer, Answer, Verdict | None]],
     max_cost: float = DEFAULT_MAX_COST,
     echo: Callable[[str], None] = print,
+    journal: Journal | None = None,
 ) -> LoopCollection:
-    """Each case is (question, saved first answer, rebuilt first answer, saved verdict)."""
+    """Each case is (question, saved first answer, rebuilt first answer, saved verdict).
+    Records already in the journal are kept, not bought again, and count towards the cap."""
+    done = [LoopRecord.from_dict(e) for e in journal.load()] if journal else []
+    have = {(r.question_id, r.run): r for r in done}
     collection = LoopCollection()
     for question, saved, first, verdict in cases:
+        if (saved.question_id, saved.run) in have:
+            collection.records.append(have[(saved.question_id, saved.run)])
+            continue
         if needs_paid_critic(saved, verdict):
             raise ValueError(
                 f"{saved.question_id} run {saved.run}: no saved verdict and not a decline - "
@@ -186,6 +194,8 @@ def run_loop(
             added_cost_usd=final.cost_usd if retried else 0.0,
             added_latency_s=round(final.retrieval_s + final.generation_s, 4) if retried else 0.0,
         )
+        if journal:
+            journal.add(asdict(record))
         collection.records.append(record)
         echo(
             f"  {record.question_id} run {record.run}  {record.path:<20} "
@@ -312,6 +322,7 @@ def main(argv: list[str] | None = None) -> int:
         load_overrides,
         overrides_path,
         select_questions,
+        take_part,
     )
     from llm_reliability.evaluator import Evaluator
     from llm_reliability.rag.store import ChunkStore
@@ -320,6 +331,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-cost", type=float, default=DEFAULT_MAX_COST, help="USD cap")
     parser.add_argument("--only", default=None, help="comma-separated ids; writes a pilot file")
     parser.add_argument("--regrade", action="store_true", help="re-grade a saved loop run")
+    parser.add_argument(
+        "--part",
+        choices=PARTS,
+        default=None,
+        help="run one part of the set into its own file; with --only, a pilot whose records "
+        "are kept for the full run",
+    )
     parser.add_argument("--quiet", action="store_true", help="skip the hand-read listing")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
@@ -332,11 +350,20 @@ def main(argv: list[str] | None = None) -> int:
     questions = select_questions(
         load_questions(settings.data_path / "golden" / "questions.jsonl"), excluded, only
     )
+    questions = take_part(questions, args.part, results_path(settings.data_path, model))
     selected = {q.id for q in questions}
     pilot = only is not None
-    out = loop_path(settings.data_path, model, pilot)
+    out = (
+        part_path(loop_path(settings.data_path, model), args.part)
+        if args.part
+        else loop_path(settings.data_path, model, pilot)
+    )
+    journal = Journal(out) if not args.regrade and (args.part or not pilot) else None
+    if journal:
+        refuse_overwrite(out)
 
-    baseline = json.loads(answers_path(settings.data_path, model).read_text("utf-8"))
+    baseline_file = part_path(answers_path(settings.data_path, model), args.part)
+    baseline = json.loads(baseline_file.read_text("utf-8"))
     baseline_answers = [
         SavedAnswer.from_dict(a) for a in baseline["answers"] if a["question_id"] in selected
     ]
@@ -345,7 +372,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     loop_override_file = loop_overrides_path(settings.data_path, model)
     loop_overrides = [] if pilot else load_overrides(loop_override_file)
-    check = json.loads((evals / f"critic-check-{settings.critic_model}.json").read_text("utf-8"))
+    if args.part:
+        loop_overrides = for_questions(loop_overrides, selected)
+    critic_file = part_path(evals / f"critic-check-{settings.critic_model}.json", args.part)
+    check = json.loads(critic_file.read_text("utf-8"))
 
     # "Before" is re-graded here by the same code as "after", never read from the
     # baseline file's saved grades, so the two sides cannot drift apart.
@@ -392,7 +422,7 @@ def main(argv: list[str] | None = None) -> int:
             cases.append((question, saved, first, verdicts.get((saved.question_id, saved.run))))
 
         print(f"{len(cases)} calls through the loop, cap ${args.max_cost:.2f}\n")
-        collection = run_loop(loop, cases, args.max_cost)
+        collection = run_loop(loop, cases, args.max_cost, journal=journal)
 
     grades = grade_loop(questions, collection.records, baseline_overrides, loop_overrides)
     summary = summarize(grades)
@@ -424,6 +454,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.quiet:
         print(format_review(grades, [r.final for r in collection.records]))
 
+    if journal and args.part and (pilot or collection.aborted):
+        print(f"\nrecords kept in {journal.path.name}; run again without --only to continue")
+        return 1 if summary["invalid"] or collection.aborted else 0
+
     from llm_reliability.evals.staleness import carried, record_fingerprint
 
     body: dict[str, Any] = {
@@ -431,7 +465,8 @@ def main(argv: list[str] | None = None) -> int:
         "critic_model": settings.critic_model,
         # A re-grade is not a run: the date stays the run's.
         "date": saved["date"] if args.regrade else str(date.today()),
-        "baseline": answers_path(settings.data_path, model).name,
+        "baseline": baseline_file.name,
+        **({"part": args.part} if args.part else {}),
         "overrides_files": [overrides_path(settings.data_path, model).name]
         + ([loop_override_file.name] if loop_overrides else []),
         "aborted": collection.aborted,
@@ -443,6 +478,8 @@ def main(argv: list[str] | None = None) -> int:
         "grades": [asdict(g) for g in grades],
         "records": [asdict(r) for r in collection.records],
     }
+    if args.regrade and "merged_from" in saved:
+        body["merged_from"] = saved["merged_from"]
     # What the models saw, for the CI gate's staleness check (evals/staleness.py). A
     # re-grade called no model, so it keeps the fingerprint of the run it re-grades.
     recorded = (
@@ -453,6 +490,8 @@ def main(argv: list[str] | None = None) -> int:
     if recorded is not None:
         body["fingerprint"] = recorded
     out.write_text(json.dumps(body, indent=2), encoding="utf-8")
+    if journal:
+        journal.discard()
     print(f"\nwrote {out}")
     return 1 if summary["invalid"] or collection.aborted else 0
 

@@ -4,10 +4,18 @@ from __future__ import annotations
 
 import logging
 import time
+from typing import Any
 
 import anthropic
 
-from .base import LLMResponse, Message, Usage, estimate_cost
+from .base import (
+    BATCH_DISCOUNT,
+    BatchRequest,
+    LLMResponse,
+    Message,
+    Usage,
+    estimate_cost,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -67,7 +75,48 @@ class AnthropicClient:
         else:
             raw = self._client.messages.create(**kwargs)  # type: ignore[arg-type]
         latency = time.perf_counter() - started
+        return self._response(raw, latency)
 
+    # --- half-price batches -----------------------------------------------------------
+
+    def submit_batch(self, requests: list[BatchRequest]) -> str:
+        """Send requests to the Message Batches API and return the batch id. Server-side
+        fallbacks do not exist there, so a refused request comes back as a refusal."""
+        batch = self._client.messages.batches.create(
+            requests=[  # type: ignore[arg-type]
+                {
+                    "custom_id": r.custom_id,
+                    "params": {
+                        "model": r.model,
+                        "max_tokens": r.max_tokens,
+                        "messages": [m.as_dict() for m in r.messages],
+                        **({"system": r.system} if r.system is not None else {}),
+                    },
+                }
+                for r in requests
+            ]
+        )
+        return batch.id
+
+    def batch_results(self, batch_id: str, poll_s: float = 30.0) -> dict[str, LLMResponse]:
+        """Wait for a batch to end, then return every answer by its custom id. A request
+        that errored, expired or was cancelled is not billed; it comes back empty with that
+        as its stop reason, so no caller can mistake it for an answer."""
+        while self._client.messages.batches.retrieve(batch_id).processing_status != "ended":
+            time.sleep(poll_s)
+        answers: dict[str, LLMResponse] = {}
+        for entry in self._client.messages.batches.results(batch_id):
+            if entry.result.type == "succeeded":
+                answers[entry.custom_id] = self._response(entry.result.message, 0.0, BATCH_DISCOUNT)
+            else:
+                logger.warning("Batch request %s %s.", entry.custom_id, entry.result.type)
+                answers[entry.custom_id] = LLMResponse(
+                    text="", model="", stop_reason=f"batch_{entry.result.type}"
+                )
+        return answers
+
+    @staticmethod
+    def _response(raw: Any, latency: float, price: float = 1.0) -> LLMResponse:
         text = "".join(
             block.text for block in raw.content if getattr(block, "type", None) == "text"
         )
@@ -81,13 +130,13 @@ class AnthropicClient:
         )
 
         if raw.stop_reason == "refusal":
-            logger.warning("Request declined by safety classifiers (model=%s).", model)
+            logger.warning("Request declined by safety classifiers (model=%s).", raw.model)
 
         return LLMResponse(
             text=text,
             model=raw.model,
             usage=usage,
-            cost_usd=estimate_cost(raw.model, usage),
+            cost_usd=estimate_cost(raw.model, usage) * price,
             stop_reason=raw.stop_reason,
             latency_s=latency,
         )
