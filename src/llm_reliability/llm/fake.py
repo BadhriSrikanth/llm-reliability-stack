@@ -16,9 +16,16 @@ Every call is recorded on `.calls`, so tests can assert on what was actually ask
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from .base import LLMResponse, Message, Usage, estimate_cost
+from .base import (
+    BATCH_DISCOUNT,
+    BatchRequest,
+    LLMResponse,
+    Message,
+    Usage,
+    estimate_cost,
+)
 
 FAKE_MODEL = "fake-model-v1"
 
@@ -42,6 +49,7 @@ class FakeLLMClient:
     def __init__(self, responses: list[str] | None = None) -> None:
         self._scripted: list[str] = list(responses or [])
         self.calls: list[RecordedCall] = []
+        self.batches: dict[str, list[BatchRequest]] = {}
 
     @property
     def call_count(self) -> int:
@@ -82,6 +90,20 @@ class FakeLLMClient:
             stop_reason="end_turn",
             latency_s=0.0,
         )
+
+    def submit_batch(self, requests: list[BatchRequest]) -> str:
+        batch_id = f"fake-batch-{len(self.batches) + 1}"
+        self.batches[batch_id] = list(requests)
+        return batch_id
+
+    def batch_results(self, batch_id: str) -> dict[str, LLMResponse]:
+        answers = {}
+        for r in self.batches[batch_id]:
+            full = self.complete(
+                r.messages, model=r.model, system=r.system, max_tokens=r.max_tokens
+            )
+            answers[r.custom_id] = replace(full, cost_usd=full.cost_usd * BATCH_DISCOUNT)
+        return answers
 
     @staticmethod
     def _canned(messages: list[Message], system: str | None) -> str:

@@ -33,6 +33,9 @@ PRICING: dict[str, tuple[float, float]] = {
     "fake-model-v1": (0.00, 0.00),
 }
 
+# The Message Batches API bills input and output at half the normal rate.
+BATCH_DISCOUNT = 0.5
+
 CACHE_READ_MULTIPLIER = 0.1
 CACHE_WRITE_MULTIPLIER = 1.25
 
@@ -116,6 +119,28 @@ def estimate_cost(model: str, usage: Usage) -> float:
         + usage.cache_read_input_tokens * per_token_in * CACHE_READ_MULTIPLIER
         + usage.cache_creation_input_tokens * per_token_in * CACHE_WRITE_MULTIPLIER
     )
+
+
+@dataclass(frozen=True)
+class BatchRequest:
+    """One request in a batch. `custom_id` is how its answer is found again: results come
+    back in any order. Letters, digits, hyphens and underscores only, 64 at most."""
+
+    custom_id: str
+    messages: list[Message]
+    model: str
+    system: str | None = None
+    max_tokens: int = 4096
+
+
+@runtime_checkable
+class BatchLLMClient(Protocol):
+    """Half-price calls for work that can wait. Submitting and collecting are separate so
+    that the id can be saved in between: a batch already paid for must never be lost."""
+
+    def submit_batch(self, requests: list[BatchRequest]) -> str: ...
+
+    def batch_results(self, batch_id: str) -> dict[str, LLMResponse]: ...
 
 
 @runtime_checkable

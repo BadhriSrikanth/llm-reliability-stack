@@ -226,3 +226,6 @@ data/chroma/
 
 # The judge-validation labelling page: generated, reproducible, never committed.
 data/evals/judge-sheet.html
+
+# Paid answers saved as they arrive; folded into the results file when a run finishes.
+data/evals/*.journal.jsonl

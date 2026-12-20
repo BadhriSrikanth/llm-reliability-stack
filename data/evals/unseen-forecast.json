@@ -1,0 +1,1117 @@
+{
+  "about": "A forecast from search alone, made before the unseen questions were asked of any model. `check` is the same forecast on the questions already answered.",
+  "date": "2026-12-19",
+  "unseen": {
+    "questions": 45,
+    "right_first_time": 16,
+    "fixed_by_the_loop": 11,
+    "not_answered": 18,
+    "by_category": {
+      "cross_company": {
+        "questions": 11,
+        "right_first_time": 3,
+        "fixed_by_the_loop": 4,
+        "not_answered": 4
+      },
+      "cross_year": {
+        "questions": 16,
+        "right_first_time": 3,
+        "fixed_by_the_loop": 4,
+        "not_answered": 9
+      },
+      "lookup": {
+        "questions": 18,
+        "right_first_time": 10,
+        "fixed_by_the_loop": 3,
+        "not_answered": 5
+      }
+    }
+  },
+  "known": {
+    "questions": 29,
+    "right_first_time": 19,
+    "fixed_by_the_loop": 7,
+    "not_answered": 3,
+    "by_category": {
+      "cross_company": {
+        "questions": 10,
+        "right_first_time": 4,
+        "fixed_by_the_loop": 4,
+        "not_answered": 2
+      },
+      "cross_year": {
+        "questions": 9,
+        "right_first_time": 6,
+        "fixed_by_the_loop": 2,
+        "not_answered": 1
+      },
+      "lookup": {
+        "questions": 10,
+        "right_first_time": 9,
+        "fixed_by_the_loop": 1,
+        "not_answered": 0
+      }
+    }
+  },
+  "check": {
+    "calls": 87,
+    "as_forecast": 87,
+    "not_as_forecast": []
+  },
+  "questions": [
+    {
+      "question_id": "q001",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q002",
+      "category": "lookup",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q013",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q014",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q015",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q019",
+      "category": "cross_year",
+      "expect": "fixed by the loop",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q020",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q021",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q022",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q024",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        false,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q025",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q027",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q028",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q030",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q031",
+      "category": "cross_company",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q041",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q042",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q043",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q044",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q045",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q047",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q048",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q049",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q050",
+      "category": "cross_year",
+      "expect": "fixed by the loop",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q051",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q052",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q053",
+      "category": "cross_company",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        false,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q054",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q055",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q056",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q057",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q058",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q059",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q060",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q061",
+      "category": "lookup",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q062",
+      "category": "lookup",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q063",
+      "category": "lookup",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q064",
+      "category": "lookup",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q065",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q066",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q067",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q068",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q069",
+      "category": "lookup",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q070",
+      "category": "lookup",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q071",
+      "category": "lookup",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q072",
+      "category": "lookup",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true
+      ],
+      "after_retry": [
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q073",
+      "category": "lookup",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false
+      ],
+      "after_retry": [
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q074",
+      "category": "cross_year",
+      "expect": "fixed by the loop",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q075",
+      "category": "cross_year",
+      "expect": "fixed by the loop",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q076",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q077",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q078",
+      "category": "cross_year",
+      "expect": "fixed by the loop",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q079",
+      "category": "cross_year",
+      "expect": "fixed by the loop",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q080",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q081",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        true,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q082",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q083",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        true,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q084",
+      "category": "cross_year",
+      "expect": "right first time",
+      "strategy": "decompose",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q085",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        true,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q086",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        false,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q087",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        false,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q088",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        false,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q089",
+      "category": "cross_year",
+      "expect": "not answered",
+      "strategy": "decompose",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        false,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q090",
+      "category": "cross_company",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        false,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q091",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q092",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q093",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q094",
+      "category": "cross_company",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        true,
+        false
+      ],
+      "after_retry": [
+        true,
+        false
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q095",
+      "category": "cross_company",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false,
+        true
+      ],
+      "after_retry": [
+        false,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q096",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q097",
+      "category": "cross_company",
+      "expect": "not answered",
+      "strategy": "deeper",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        false,
+        false
+      ],
+      "labelled_evidence": "none"
+    },
+    {
+      "question_id": "q098",
+      "category": "cross_company",
+      "expect": "right first time",
+      "strategy": "deeper",
+      "first": [
+        true,
+        true
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "all"
+    },
+    {
+      "question_id": "q099",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        true,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "partial"
+    },
+    {
+      "question_id": "q100",
+      "category": "cross_company",
+      "expect": "fixed by the loop",
+      "strategy": "deeper",
+      "first": [
+        false,
+        false
+      ],
+      "after_retry": [
+        true,
+        true
+      ],
+      "labelled_evidence": "none"
+    }
+  ]
+}

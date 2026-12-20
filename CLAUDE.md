@@ -99,7 +99,7 @@ done, not after.
 | 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%**, false abstention **26.4% → 9.2%**, unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
 | 4 | Guardrails gateway | done — fronts the loop *and* a bare model call; attack set 47/52 at the input with 0 false blocks on 44 legitimate questions; groundedness catches 55/58 defects, set to flag (6/78 false alarms); end to end the loop resisted 3/3 attacks the input missed |
 | 5 | CI gate + dashboard | done — PRs #21–#26: 71 numbers compared exactly on every PR, retrieval included; six paid results fingerprinted for staleness; `docs/dashboard.html` built from the result files. Two demonstration PRs the gate stopped with every test green (#27 a regression, #28 stale results), never merged. About 8 minutes a run, no API calls |
-| 6 | Judge validation, dataset to 100+, README | **in progress** — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Judge validation: a second opinion from Google Gemini (Auto mode) on a pinned 60-answer sample: 51/60 agree with Haiku, 33/33 passes confirmed, 1/7 flags upheld, 20/20 planted defects caught to Haiku's 17, 10/10 with the November hand-read. Replay page of all 117 recorded answers (#37). Next: decide D |
+| 6 | Judge validation, dataset to 100+, README | **in progress** — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Judge validation: a second opinion from Google Gemini (Auto mode) on a pinned 60-answer sample: 51/60 agree with Haiku, 33/33 passes confirmed, 1/7 flags upheld, 20/20 planted defects caught to Haiku's 17, 10/10 with the November hand-read. Replay page of all 117 recorded answers (#37). Dataset: 45 unseen questions written and locked, search measured, paid tools rehearsed. Next: the paid runs |
 
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
 delta, and that only exists if the baseline was measured before the critic existed.
@@ -110,6 +110,14 @@ answer is saved with its excerpts' text, so later metrics score those exact answ
 **The API budget is fixed and small.** Every paid run gets an explicit `--max-cost` just
 above its estimate, never a default. Pilot before batch, fake client before either, and
 ask before spending.
+
+**New questions are measured as a part, then merged.** `--part unseen` on the knowledge
+check, baseline, critic check and loop writes to files of its own, so the main results are
+never written over; `merge_parts` folds them in and refuses runs that aren't comparable.
+Every paid answer goes into a journal as it arrives (`evals/paid.py`): after a crash, or a
+pilot, the same command continues and buys only what is missing. `evals/rehearsal.py` runs
+the whole chain on a copy with a fake model. `--batch` (half price, no useful latency) exists
+for the knowledge check only, because the baseline's latency is published.
 
 ## Open questions
 
@@ -122,7 +130,12 @@ ask before spending.
   are by design (paragraphs split on sentences); table rows are meant never to split. **Do not
   fix in passing:** re-chunking changes retrieval and invalidates every measured number. It
   needs its own phase: fix, re-ingest, re-run retrieval (free) and the baseline (paid).
-- **The golden set is thin.** 55 questions, 45 answerable, 15 contaminated, 1 duplicate
+- **45 unseen questions are locked but not yet paid for** (q056 to q100, decision #48). The
+  loop's retry rules were designed on the first 29's failures, so these are its first test on
+  something new. Until they are scored, don't touch search, prompts or the loop, and never
+  change or drop one because of a result. `evals/forecast.py` predicts their outcome from
+  search alone; the same method matched 87 of 87 known results.
+- **The golden set is thin.** Before those, 55 questions, 45 answerable, 15 contaminated, 1 duplicate
   (q046 repeats q024; marked `duplicate_of`, never scored), **29 usable: 10 lookup, 9
   cross-year, 10 cross-company**. One question still moves a category by 0.10–0.11. A guard
   test now fails on any repeated question text. Widening past 100 is

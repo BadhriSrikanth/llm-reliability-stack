@@ -18,6 +18,13 @@ from pathlib import Path
 from typing import Any
 
 CATEGORIES = ("lookup", "cross_year", "cross_company", "unanswerable")
+FIRST_UNSEEN = 56
+
+
+def is_unseen(question_id: str) -> bool:
+    """Written after the critic loop was built (decision #48). Its retry rules were designed
+    on the earlier questions' failures, so only these test it on something new."""
+    return int(question_id[1:]) >= FIRST_UNSEEN
 
 
 @dataclass(frozen=True)

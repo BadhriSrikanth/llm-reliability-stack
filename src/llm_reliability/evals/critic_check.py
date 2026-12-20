@@ -29,6 +29,7 @@ from datetime import date
 from typing import Any
 
 from llm_reliability.evals.answer_grading import Excerpt, text_coverage
+from llm_reliability.evals.paid import PARTS, Journal, part_path, refuse_overwrite
 from llm_reliability.evaluator import Evaluator, Policy, Verdict
 
 DEFAULT_MAX_COST = 0.50
@@ -75,6 +76,7 @@ def summarize(checks: list[Check]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     from llm_reliability.config import load_settings
     from llm_reliability.evals.golden import distinct_questions, load_questions
+    from llm_reliability.evals.run_loop_eval import verdict_from_dict
     from llm_reliability.llm.anthropic_client import AnthropicClient
     from llm_reliability.rag.documents import make_chunk_id
     from llm_reliability.rag.store import ChunkStore
@@ -82,14 +84,27 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score the critic against known answers.")
     parser.add_argument("--max-cost", type=float, default=DEFAULT_MAX_COST, help="USD cap")
     parser.add_argument("--limit", type=int, default=None, help="check only the first N (pilot)")
+    parser.add_argument(
+        "--part", choices=PARTS, default=None, help="check one part's answers, into its own file"
+    )
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
 
     settings = load_settings()
     evals = settings.data_path / "evals"
-    baseline = json.loads(
-        (evals / f"answers-baseline-{settings.generation_model}.json").read_text("utf-8")
+    baseline_file = part_path(
+        evals / f"answers-baseline-{settings.generation_model}.json", args.part
     )
+    baseline = json.loads(baseline_file.read_text("utf-8"))
+    pilot = "-pilot" if args.limit and not args.part else ""
+    out = part_path(evals / f"critic-check-{settings.critic_model}{pilot}.json", args.part)
+    journal = None if pilot else Journal(out)
+    if journal:
+        refuse_overwrite(out)
+    have = {
+        (e["question_id"], e["run"]): verdict_from_dict(e["verdict"])
+        for e in (journal.load() if journal else [])
+    }
     questions = {
         q.id: q
         for q in distinct_questions(
@@ -125,12 +140,22 @@ def main(argv: list[str] | None = None) -> int:
         if len(stored) != len(ids):
             raise SystemExit(f"{g['question_id']} run {g['run']}: excerpts missing from the store")
 
-        verdict = evaluator.evaluate(
-            answer["text"],
-            [stored[i].text for i in ids],
-            Policy.SUFFICIENCY,
-            question=question.question,
-        )
+        verdict = have.get((g["question_id"], g["run"]))
+        if verdict is None:
+            verdict = evaluator.evaluate(
+                answer["text"],
+                [stored[i].text for i in ids],
+                Policy.SUFFICIENCY,
+                question=question.question,
+            )
+            if journal:
+                journal.add(
+                    {
+                        "question_id": g["question_id"],
+                        "run": g["run"],
+                        "verdict": asdict(verdict),
+                    }
+                )
         check = Check(
             question_id=g["question_id"],
             run=g["run"],
@@ -150,18 +175,22 @@ def main(argv: list[str] | None = None) -> int:
         if spent > args.max_cost:
             print(f"\n!!! stopping: ${spent:.2f} passed the ${args.max_cost:.2f} cap")
             break
+    unfinished = len(checks) < len(cases)
 
     summary = summarize(checks)
     print("\n" + "=" * 70)
     print(json.dumps(summary, indent=2))
 
+    if args.part and (args.limit or unfinished):
+        print(f"\nverdicts kept in {journal.path.name}; run again without --limit to continue")
+        return 1 if summary["labels"]["invalid"] or unfinished else 0
+
     from llm_reliability.evals.staleness import record_fingerprint
 
-    out = evals / f"critic-check-{settings.critic_model}{'-pilot' if args.limit else ''}.json"
     body: dict[str, Any] = {
         "date": str(date.today()),
         "critic_model": settings.critic_model,
-        "baseline": f"answers-baseline-{settings.generation_model}.json",
+        "baseline": baseline_file.name,
         "summary": summary,
         "checks": json.loads(
             json.dumps([asdict(c) | {"label": c.label} for c in checks], default=str)
@@ -170,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
     # What the critic saw, for the CI gate's staleness check (evals/staleness.py).
     body["fingerprint"] = record_fingerprint("critic-check", settings, body)
     out.write_text(json.dumps(body, indent=2, default=str), encoding="utf-8")
+    if journal:
+        journal.discard()
     print(f"\nwrote {out}")
     return 1 if summary["labels"]["invalid"] else 0
 

@@ -38,6 +38,7 @@ from types import SimpleNamespace
 from typing import Any
 
 from llm_reliability.config import REPO_ROOT, Settings
+from llm_reliability.evals.paid import part_path
 
 # --- fixed samples, formatted through the real code ---------------------------------
 
@@ -156,10 +157,12 @@ def retrying(questions: dict[str, str]) -> dict[str, Any]:
     }
 
 
-def _baseline_answers(settings: Settings, keys: set[tuple[str, int]] | None = None) -> str:
-    """The saved first answers a later run built on: text and excerpts, per call."""
-    model = settings.generation_model
-    saved = _load(settings.data_path / "evals" / f"answers-baseline-{model}.json")
+def _baseline_answers(
+    settings: Settings, built_on: dict[str, Any], keys: set[tuple[str, int]] | None = None
+) -> str:
+    """The saved first answers a later run built on: text and excerpts, per call. The run
+    names the file, since a part of the set has first answers of its own."""
+    saved = _load(settings.data_path / "evals" / built_on["baseline"])
     return digest(
         sorted(
             (a["question_id"], a["run"], a["text"], [e["source_text"] for e in a["excerpts"]])
@@ -216,7 +219,7 @@ def _critic_parts(settings: Settings, saved: dict[str, Any]) -> dict[str, Any]:
     return {
         **judging("sufficiency", settings.critic_model),
         "questions": digest(sorted({words[q] for q, _ in keys})),
-        "judged_answers": _baseline_answers(settings, keys),
+        "judged_answers": _baseline_answers(settings, saved, keys),
     }
 
 
@@ -225,7 +228,10 @@ def _loop_parts(settings: Settings, saved: dict[str, Any]) -> dict[str, Any]:
 
     words = _questions(settings)
     ids = sorted({r["question_id"] for r in saved["records"]})
-    critic_file = settings.data_path / "evals" / f"critic-check-{settings.critic_model}.json"
+    critic_file = part_path(
+        settings.data_path / "evals" / f"critic-check-{settings.critic_model}.json",
+        saved.get("part"),
+    )
     # A different critic model means the verdicts the loop re-used came from another
     # critic: that part has changed, whether or not the new critic has been checked.
     verdicts = (
@@ -241,7 +247,7 @@ def _loop_parts(settings: Settings, saved: dict[str, Any]) -> dict[str, Any]:
         **judging("sufficiency", settings.critic_model),
         **retrying({q: words[q] for q in ids}),
         "questions": digest([words[q] for q in ids]),
-        "first_answers": _baseline_answers(settings),
+        "first_answers": _baseline_answers(settings, saved),
         "reused_verdicts": verdicts,
     }
 
@@ -372,12 +378,40 @@ def carried(fingerprints: list[dict[str, Any] | None]) -> dict[str, Any] | None:
     return None
 
 
+def out_of_date(name: str, settings: Settings, saved: dict[str, Any]) -> list[str] | None:
+    """The parts of a loaded result that differ from today's code; None with no fingerprint."""
+    recorded = (saved.get("fingerprint") or {}).get("parts")
+    if recorded is None:
+        return None
+    now = paid_result(name).parts(settings, saved)
+    return sorted(k for k in set(recorded) | set(now) if recorded.get(k) != now.get(k))
+
+
+def merged_fingerprint(
+    name: str,
+    settings: Settings,
+    sources: list[dict[str, Any]],
+    body: dict[str, Any],
+    checked: bool = False,
+) -> dict[str, Any] | None:
+    """For results merged from several runs. Each covers its own questions, so none of their
+    fingerprints fits the whole, and a new one is needed. It is only honest while every
+    source still matches the code: then today's code is what produced them all. Otherwise
+    there is none, and the gate says so.
+
+    `checked` is for a caller that has already found every source current, and can't ask
+    again: merging the first answers changes the file the later sources were built on."""
+    if not checked and any(out_of_date(name, settings, s) != [] for s in sources):
+        return None
+    return fingerprint(
+        name,
+        settings,
+        body,
+        established="Merged from several runs, each matching the code when merged.",
+    )
+
+
 def changed_parts(result: PaidResult, settings: Settings) -> list[str] | None:
     """The parts that differ from the file's fingerprint, [] if current, None if the
     file has no fingerprint at all."""
-    saved = _load(result.path(settings))
-    recorded = saved.get("fingerprint", {}).get("parts")
-    if recorded is None:
-        return None
-    now = result.parts(settings, saved)
-    return sorted(k for k in set(recorded) | set(now) if recorded.get(k) != now.get(k))
+    return out_of_date(result.name, settings, _load(result.path(settings)))
