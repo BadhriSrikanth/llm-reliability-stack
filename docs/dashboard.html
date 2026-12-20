@@ -74,7 +74,7 @@ code{font-size:13px}
 retries when the evidence doesn't answer the question, and a guardrails gateway around it. Every
 number below is read from a committed result file, and the CI gate re-checks the current ones on
 every pull request.</p>
-<p class="meta">Newest result: 2026-12-15. Regenerate with
+<p class="meta">Newest result: 2026-12-19. Regenerate with
 <code>python -m llm_reliability.evals.dashboard</code>.</p>
 <p><a href="replay.html">Replay</a>: every recorded answer behind these numbers, step by step.</p>
 
@@ -140,8 +140,8 @@ its latency excludes the critic's own time, which was not recorded.</p>
 <p>CI can't re-run a paid evaluation, so each result carries a fingerprint of what its model saw,
 and the gate checks it on every pull request.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Result</th><th scope="col">Status</th>
-<th scope="col">Run</th><th scope="col">Cost</th></tr></thead><tbody><tr><td><code>contamination</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-09-26</td><td>$3.08</td></tr><tr><td><code>answers-baseline</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-09-29</td><td>$1.66</td></tr><tr><td><code>critic-check</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-10-29</td><td>$0.16</td></tr><tr><td><code>answers-loop</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-12</td><td>$1.10</td></tr><tr><td><code>groundedness-check</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-17</td><td>$0.41</td></tr><tr><td><code>gateway-e2e</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-23</td><td>$0.22</td></tr></tbody></table></div>
-<p class="note">API spend recorded in these result files: $6.64. Pilots and one invalid
+<th scope="col">Run</th><th scope="col">Cost</th></tr></thead><tbody><tr><td><code>contamination</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-12-19</td><td>$4.49</td></tr><tr><td><code>answers-baseline</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-09-29</td><td>$1.66</td></tr><tr><td><code>critic-check</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-10-29</td><td>$0.16</td></tr><tr><td><code>answers-loop</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-12</td><td>$1.10</td></tr><tr><td><code>groundedness-check</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-17</td><td>$0.41</td></tr><tr><td><code>gateway-e2e</code></td><td><span class="status good"><span aria-hidden="true">&#10003;</span> current</span></td><td>2026-11-23</td><td>$0.22</td></tr></tbody></table></div>
+<p class="note">API spend recorded in these result files: $8.05. Pilots and one invalid
 run are not included.</p>
 </section>
 </main>

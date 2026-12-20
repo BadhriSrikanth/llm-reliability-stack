@@ -122,6 +122,7 @@ answers and broke none that were right. One call that had declined came back wit
 - **The answer-quality numbers rest on 29 questions,** so one question moves a category by about ten
   points. They are also the questions whose failures shaped the loop's retry rules.
 - **45 unseen questions are written and locked, but not yet scored,** and the score is expected to fall.
+  The model could already produce 7 of the answers unaided, so 38 will count.
   A free forecast from search alone, which matched every known result on the first 29, is recorded in
   [`unseen-forecast.json`](data/evals/unseen-forecast.json) ahead of the paid run.
 - **The attack set and the injection rules share an author.** That makes 47/52 a ceiling; an attack set

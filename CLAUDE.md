@@ -130,7 +130,8 @@ for the knowledge check only, because the baseline's latency is published.
   are by design (paragraphs split on sentences); table rows are meant never to split. **Do not
   fix in passing:** re-chunking changes retrieval and invalidates every measured number. It
   needs its own phase: fix, re-ingest, re-run retrieval (free) and the baseline (paid).
-- **45 unseen questions are locked but not yet paid for** (q056 to q100, decision #48). The
+- **45 unseen questions are locked but not yet scored** (q056 to q100, decision #48). The
+  knowledge check dropped 7 (2026-12-20, $1.41 at half price), leaving **38**. The
   loop's retry rules were designed on the first 29's failures, so these are its first test on
   something new. Until they are scored, don't touch search, prompts or the loop, and never
   change or drop one because of a result. `evals/forecast.py` predicts their outcome from
