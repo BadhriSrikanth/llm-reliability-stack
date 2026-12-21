@@ -5,7 +5,8 @@
   "baseline": "answers-baseline-claude-opus-5-unseen.json",
   "part": "unseen",
   "overrides_files": [
-    "answers-baseline-overrides-claude-opus-5.json"
+    "answers-baseline-overrides-claude-opus-5.json",
+    "answers-loop-overrides-claude-opus-5.json"
   ],
   "aborted": null,
   "paths": {
@@ -21,32 +22,32 @@
   "summary": {
     "calls": 114,
     "invalid": 0,
-    "needs_review": 9,
-    "overridden": 0,
-    "confirmed": 0,
+    "needs_review": 0,
+    "overridden": 1,
+    "confirmed": 9,
     "answerable": {
       "calls": 114,
       "valid": 114,
       "invalid": 0,
       "counts": {
-        "correct": 68,
+        "correct": 69,
         "near": 0,
-        "wrong": 16,
+        "wrong": 15,
         "abstained": 30
       },
       "rates": {
-        "correct": 0.5965,
+        "correct": 0.6053,
         "near": 0.0,
-        "wrong": 0.1404,
+        "wrong": 0.1316,
         "abstained": 0.2632
       },
       "wrong_by_evidence": {
-        "all": 1,
+        "all": 0,
         "partial": 7,
         "none": 8
       },
-      "unsupported": 1,
-      "unsupported_rate": 0.0088
+      "unsupported": 0,
+      "unsupported_rate": 0.0
     },
     "by_category": {
       "cross_company": {
@@ -54,24 +55,24 @@
         "valid": 30,
         "invalid": 0,
         "counts": {
-          "correct": 17,
+          "correct": 18,
           "near": 0,
-          "wrong": 7,
+          "wrong": 6,
           "abstained": 6
         },
         "rates": {
-          "correct": 0.5667,
+          "correct": 0.6,
           "near": 0.0,
-          "wrong": 0.2333,
+          "wrong": 0.2,
           "abstained": 0.2
         },
         "wrong_by_evidence": {
-          "all": 1,
+          "all": 0,
           "partial": 6,
           "none": 0
         },
-        "unsupported": 1,
-        "unsupported_rate": 0.0333
+        "unsupported": 0,
+        "unsupported_rate": 0.0
       },
       "cross_year": {
         "calls": 42,
@@ -132,39 +133,38 @@
     },
     "unstable_questions": [
       "q085",
-      "q088",
-      "q096"
+      "q088"
     ]
   },
   "before": {
     "calls": 114,
     "invalid": 0,
-    "needs_review": 24,
-    "overridden": 0,
-    "confirmed": 0,
+    "needs_review": 0,
+    "overridden": 3,
+    "confirmed": 23,
     "answerable": {
       "calls": 114,
       "valid": 114,
       "invalid": 0,
       "counts": {
-        "correct": 36,
-        "near": 4,
-        "wrong": 12,
+        "correct": 39,
+        "near": 3,
+        "wrong": 10,
         "abstained": 62
       },
       "rates": {
-        "correct": 0.3158,
-        "near": 0.0351,
-        "wrong": 0.1053,
+        "correct": 0.3421,
+        "near": 0.0263,
+        "wrong": 0.0877,
         "abstained": 0.5439
       },
       "wrong_by_evidence": {
-        "all": 2,
+        "all": 0,
         "partial": 2,
         "none": 8
       },
-      "unsupported": 2,
-      "unsupported_rate": 0.0175
+      "unsupported": 0,
+      "unsupported_rate": 0.0
     },
     "by_category": {
       "cross_company": {
@@ -172,24 +172,24 @@
         "valid": 30,
         "invalid": 0,
         "counts": {
-          "correct": 6,
-          "near": 1,
-          "wrong": 2,
+          "correct": 9,
+          "near": 0,
+          "wrong": 0,
           "abstained": 21
         },
         "rates": {
-          "correct": 0.2,
-          "near": 0.0333,
-          "wrong": 0.0667,
+          "correct": 0.3,
+          "near": 0.0,
+          "wrong": 0.0,
           "abstained": 0.7
         },
         "wrong_by_evidence": {
-          "all": 2,
+          "all": 0,
           "partial": 0,
           "none": 0
         },
-        "unsupported": 2,
-        "unsupported_rate": 0.0667
+        "unsupported": 0,
+        "unsupported_rate": 0.0
       },
       "cross_year": {
         "calls": 42,
@@ -250,20 +250,17 @@
     },
     "unstable_questions": [
       "q085",
-      "q088",
-      "q096",
-      "q098"
+      "q088"
     ]
   },
   "paired": {
     "flips": {
       "abstained -> correct": 27,
       "abstained -> wrong": 6,
-      "near -> correct": 4,
-      "wrong -> abstained": 1,
-      "wrong -> correct": 1
+      "near -> correct": 3,
+      "wrong -> abstained": 1
     },
-    "unchanged": 75,
+    "unchanged": 77,
     "improved": [
       "q064#1",
       "q064#2",
@@ -289,8 +286,6 @@
       "q092#1",
       "q092#2",
       "q092#3",
-      "q098#2",
-      "q098#3",
       "q099#1",
       "q099#2",
       "q099#3",
@@ -1568,8 +1563,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2024 figure (92,415, exact); the 2026 balance sheet excerpt is cut off just before the line that was asked for."
     },
     {
       "question_id": "q080",
@@ -1583,8 +1578,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2024 figure (92,415, exact); the 2026 balance sheet excerpt is cut off just before the line that was asked for."
     },
     {
       "question_id": "q080",
@@ -1598,8 +1593,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2024 figure (92,415, exact); the 2026 balance sheet excerpt is cut off just before the line that was asked for."
     },
     {
       "question_id": "q081",
@@ -1775,8 +1770,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2024 figure (609, exact) and says the cash-flow movements cannot stand in for the 2026 balance."
     },
     {
       "question_id": "q085",
@@ -1790,8 +1785,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2024 figure (609, exact) and says the cash-flow movements cannot stand in for the 2026 balance."
     },
     {
       "question_id": "q085",
@@ -1984,8 +1979,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. Gives the 2026 and 2025 net liabilities and says the February 2024 balance is missing."
     },
     {
       "question_id": "q088",
@@ -2066,8 +2061,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's equity (16,165, exact); the Walmart excerpts stop at earlier years."
     },
     {
       "question_id": "q090",
@@ -2081,8 +2076,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's equity (16,165, exact); the Walmart excerpts stop at earlier years."
     },
     {
       "question_id": "q090",
@@ -2096,8 +2091,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's equity (16,165, exact); the Walmart excerpts stop at earlier years."
     },
     {
       "question_id": "q092",
@@ -2495,7 +2490,7 @@
       "question_id": "q096",
       "run": 3,
       "category": "cross_company",
-      "outcome": "wrong",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -2516,8 +2511,8 @@
       "expected_winner": "Walmart",
       "claimed_winner": "Kroger",
       "review": [],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "wrong",
+      "override_reason": "Grader misread. The answer opens '**Walmart.**' and gives both figures exactly, from cited excerpts. The winner check reads a company name before a comma or a dash but not a full stop, and took the other company, named next, instead (the same gap as q028)."
     },
     {
       "question_id": "q097",

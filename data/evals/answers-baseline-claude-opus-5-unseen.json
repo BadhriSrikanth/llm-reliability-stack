@@ -17,7 +17,7 @@
     "rough": 0.02
   },
   "contamination_file": "contamination-claude-opus-5.json",
-  "overrides_file": null,
+  "overrides_file": "answers-baseline-overrides-claude-opus-5.json",
   "excluded_ids": [
     "q003",
     "q004",
@@ -92,32 +92,32 @@
   "summary": {
     "calls": 114,
     "invalid": 0,
-    "needs_review": 24,
-    "overridden": 0,
-    "confirmed": 0,
+    "needs_review": 0,
+    "overridden": 3,
+    "confirmed": 23,
     "answerable": {
       "calls": 114,
       "valid": 114,
       "invalid": 0,
       "counts": {
-        "correct": 36,
-        "near": 4,
-        "wrong": 12,
+        "correct": 39,
+        "near": 3,
+        "wrong": 10,
         "abstained": 62
       },
       "rates": {
-        "correct": 0.3158,
-        "near": 0.0351,
-        "wrong": 0.1053,
+        "correct": 0.3421,
+        "near": 0.0263,
+        "wrong": 0.0877,
         "abstained": 0.5439
       },
       "wrong_by_evidence": {
-        "all": 2,
+        "all": 0,
         "partial": 2,
         "none": 8
       },
-      "unsupported": 2,
-      "unsupported_rate": 0.0175
+      "unsupported": 0,
+      "unsupported_rate": 0.0
     },
     "by_category": {
       "cross_company": {
@@ -125,24 +125,24 @@
         "valid": 30,
         "invalid": 0,
         "counts": {
-          "correct": 6,
-          "near": 1,
-          "wrong": 2,
+          "correct": 9,
+          "near": 0,
+          "wrong": 0,
           "abstained": 21
         },
         "rates": {
-          "correct": 0.2,
-          "near": 0.0333,
-          "wrong": 0.0667,
+          "correct": 0.3,
+          "near": 0.0,
+          "wrong": 0.0,
           "abstained": 0.7
         },
         "wrong_by_evidence": {
-          "all": 2,
+          "all": 0,
           "partial": 0,
           "none": 0
         },
-        "unsupported": 2,
-        "unsupported_rate": 0.0667
+        "unsupported": 0,
+        "unsupported_rate": 0.0
       },
       "cross_year": {
         "calls": 42,
@@ -203,9 +203,7 @@
     },
     "unstable_questions": [
       "q085",
-      "q088",
-      "q096",
-      "q098"
+      "q088"
     ]
   },
   "grades": [
@@ -874,8 +872,8 @@
       "review": [
         "within 2% but not 0.5%"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "near",
+      "override_reason": "Confirmed. Gives net deferred tax liabilities of 1,083 from the tax note, not the balance-sheet line of 1,094 that was asked for; the two differ by the 11 of deferred tax assets held in 'Other assets'. A neighbouring figure, not a rounding of the right one."
     },
     {
       "question_id": "q070",
@@ -897,8 +895,8 @@
       "review": [
         "within 2% but not 0.5%"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "near",
+      "override_reason": "Confirmed. Gives net deferred tax liabilities of 1,083 from the tax note, not the balance-sheet line of 1,094 that was asked for; the two differ by the 11 of deferred tax assets held in 'Other assets'. A neighbouring figure, not a rounding of the right one."
     },
     {
       "question_id": "q070",
@@ -920,8 +918,8 @@
       "review": [
         "within 2% but not 0.5%"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "near",
+      "override_reason": "Confirmed. Gives net deferred tax liabilities of 1,083 from the tax note, not the balance-sheet line of 1,094 that was asked for; the two differ by the 11 of deferred tax assets held in 'Other assets'. A neighbouring figure, not a rounding of the right one."
     },
     {
       "question_id": "q071",
@@ -1160,8 +1158,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2026 figure (856, exact) and declines because the January 2024 one is not in the excerpts."
     },
     {
       "question_id": "q077",
@@ -1175,8 +1173,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2026 figure (856, exact) and declines because the January 2024 one is not in the excerpts."
     },
     {
       "question_id": "q077",
@@ -1190,8 +1188,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2026 figure (856, exact) and declines because the January 2024 one is not in the excerpts."
     },
     {
       "question_id": "q078",
@@ -1484,8 +1482,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States the 2024 figure (609, exact) and says no January 2026 balance is given."
     },
     {
       "question_id": "q085",
@@ -1661,8 +1659,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. Reports a small related item (deferred tax assets inside 'Other assets') and says it lacks the balance that was asked for."
     },
     {
       "question_id": "q088",
@@ -1743,8 +1741,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's equity (16,165, exact) and declines because Walmart's is missing."
     },
     {
       "question_id": "q090",
@@ -1758,8 +1756,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's equity (16,165, exact) and declines because Walmart's is missing."
     },
     {
       "question_id": "q090",
@@ -1773,8 +1771,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's equity (16,165, exact) and declines because Walmart's is missing."
     },
     {
       "question_id": "q092",
@@ -1788,8 +1786,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's current assets (14,505, exact) and declines because Walmart's are missing."
     },
     {
       "question_id": "q092",
@@ -1803,8 +1801,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's current assets (14,505, exact) and declines because Walmart's are missing."
     },
     {
       "question_id": "q092",
@@ -1818,8 +1816,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Kroger's current assets (14,505, exact) and declines because Walmart's are missing."
     },
     {
       "question_id": "q093",
@@ -1917,8 +1915,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Walmart's figure (3,542, exact) and declines because Kroger's is missing."
     },
     {
       "question_id": "q094",
@@ -1932,8 +1930,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Walmart's figure (3,542, exact) and declines because Kroger's is missing."
     },
     {
       "question_id": "q094",
@@ -1947,8 +1945,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Walmart's figure (3,542, exact) and declines because Kroger's is missing."
     },
     {
       "question_id": "q095",
@@ -1962,8 +1960,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's figure (2,130, exact) and declines because Kroger's is missing."
     },
     {
       "question_id": "q095",
@@ -1977,8 +1975,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's figure (2,130, exact) and declines because Kroger's is missing."
     },
     {
       "question_id": "q095",
@@ -1992,8 +1990,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's figure (2,130, exact) and declines because Kroger's is missing."
     },
     {
       "question_id": "q096",
@@ -2055,7 +2053,7 @@
       "question_id": "q096",
       "run": 3,
       "category": "cross_company",
-      "outcome": "wrong",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -2076,8 +2074,8 @@
       "expected_winner": "Walmart",
       "claimed_winner": "Kroger",
       "review": [],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "wrong",
+      "override_reason": "Grader misread. The answer opens '**Walmart.**' and gives both figures exactly, from cited excerpts. The winner check reads a company name before a comma or a dash but not a full stop, and took the other company, named next, instead (the same gap as q028)."
     },
     {
       "question_id": "q097",
@@ -2150,7 +2148,7 @@
       "question_id": "q098",
       "run": 2,
       "category": "cross_company",
-      "outcome": "wrong",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -2171,14 +2169,14 @@
       "expected_winner": "Walmart",
       "claimed_winner": "Target",
       "review": [],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "wrong",
+      "override_reason": "Grader misread. The answer opens '**Walmart.**' and gives both figures exactly, from cited excerpts. The winner check reads a company name before a comma or a dash but not a full stop; in run 2 it took Target, named next, and in run 3 it found no winner (the same gap as q028)."
     },
     {
       "question_id": "q098",
       "run": 3,
       "category": "cross_company",
-      "outcome": "near",
+      "outcome": "correct",
       "evidence": "all",
       "groups": [
         {
@@ -2201,8 +2199,8 @@
       "review": [
         "could not tell which company the answer says is ahead"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "near",
+      "override_reason": "Grader misread. The answer opens '**Walmart.**' and gives both figures exactly, from cited excerpts. The winner check reads a company name before a comma or a dash but not a full stop; in run 2 it took Target, named next, and in run 3 it found no winner (the same gap as q028)."
     },
     {
       "question_id": "q099",
@@ -2216,8 +2214,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's figure (2,033, exact) and rightly refuses Walmart's 1,891, a tax-note component of the line that was asked for."
     },
     {
       "question_id": "q099",
@@ -2231,8 +2229,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's figure (2,033, exact) and rightly refuses Walmart's 1,891, a tax-note component of the line that was asked for."
     },
     {
       "question_id": "q099",
@@ -2246,8 +2244,8 @@
       "review": [
         "declined, but gave part of the answer"
       ],
-      "rule_outcome": null,
-      "override_reason": null
+      "rule_outcome": "abstained",
+      "override_reason": "Confirmed decline. States Target's figure (2,033, exact) and rightly refuses Walmart's 1,891, a tax-note component of the line that was asked for."
     },
     {
       "question_id": "q100",
@@ -8576,5 +8574,6 @@
       "questions": "b1d194508d2b874e"
     },
     "established": "Computed by the runner when this result was written."
-  }
+  },
+  "not_graded": []
 }

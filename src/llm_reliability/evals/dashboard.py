@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from llm_reliability.config import REPO_ROOT, Settings, load_settings
+from llm_reliability.evals.golden import is_unseen
 
 PAGE = REPO_ROOT / "docs" / "dashboard.html"
 
@@ -49,6 +50,45 @@ CATEGORIES = (
     ("cross_year", "Cross-year"),
     ("cross_company", "Cross-company"),
 )
+
+
+def question_sets(
+    baseline: dict[str, Any], loop: dict[str, Any], forecast: dict[str, Any]
+) -> dict[str, Any]:
+    """The result three ways: the questions the loop was designed on, the ones it had never
+    seen, and both (decision #48). With what the free forecast said about the unseen ones
+    before they were paid for."""
+    graded = {(g["question_id"], g["run"]): g for g in loop["grades"]}
+    first = {(g["question_id"], g["run"]): g for g in baseline["grades"]}
+    calls = [k for k in sorted(graded) if graded[k]["category"] != "unanswerable"]
+
+    def row(keys: list[tuple[str, int]]) -> dict[str, int]:
+        return {
+            "questions": len({q for q, _ in keys}),
+            "before": sum(first[k]["outcome"] == "correct" for k in keys),
+            "after": sum(graded[k]["outcome"] == "correct" for k in keys),
+            "calls": len(keys),
+        }
+
+    unseen = [k for k in calls if is_unseen(k[0])]
+    expect = {f["question_id"]: f["expect"] for f in forecast["questions"]}
+    asked = sorted({q for q, _ in unseen})
+    said = {k: (expect[k[0]] == "right first time", expect[k[0]] != "not answered") for k in unseen}
+    return {
+        "first": row([k for k in calls if not is_unseen(k[0])]),
+        "unseen": row(unseen),
+        "all": row(calls),
+        "forecast": {
+            "before": sum(expect[q] == "right first time" for q in asked),
+            "after": sum(expect[q] != "not answered" for q in asked),
+            "questions": len(asked),
+            "as_forecast": sum(
+                (first[k]["outcome"] == "correct", graded[k]["outcome"] == "correct") == said[k]
+                for k in unseen
+            ),
+            "calls": len(unseen),
+        },
+    }
 
 
 # --- reading ---------------------------------------------------------------------------
@@ -156,6 +196,7 @@ def collect(settings: Settings) -> dict[str, Any]:
             loop["summary"]["unanswerable"]["counts"].get("answered", 0),
             loop["summary"]["unanswerable"]["calls"],
         ),
+        "sets": question_sets(baseline, loop, _load(settings, "unseen-forecast.json")),
         "improved": len(loop["paired"]["improved"]),
         "regressed": len(loop["paired"]["regressed"]),
         # Not a regression by the loop's definition (a decline was not right either), but
@@ -168,6 +209,7 @@ def collect(settings: Settings) -> dict[str, Any]:
         ),
         "runs": baseline["runs"],
         "wrong": (b_all["counts"].get("wrong", 0), a_all["counts"].get("wrong", 0), a_all["valid"]),
+        "near": (b_all["counts"].get("near", 0), a_all["counts"].get("near", 0), a_all["valid"]),
         "unsupported": (b_all["unsupported"], a_all["unsupported"], a_all["valid"]),
         "cost": (first_cost / len(keys), loop_cost / len(keys), len(keys)),
         "latency": (
@@ -331,6 +373,14 @@ def changes(data: dict[str, Any]) -> str:
     )
 
 
+def supported(data: dict[str, Any]) -> str:
+    """Whether any answer was wrong with every figure it needed in its excerpts."""
+    before, after, _ = data["unsupported"]
+    if not before and not after:
+        return "No answer was ever wrong with the evidence in front of it."
+    return f"Wrong with the evidence in front of it: {before} before the loop, {after} after."
+
+
 def status(value: str) -> str:
     if value == "current":
         return '<span class="status good"><span aria-hidden="true">&#10003;</span> current</span>'
@@ -465,6 +515,22 @@ def render(data: dict[str, Any]) -> str:
         "Table view",
     )
 
+    sets = data["sets"]
+    seen_as = sets["forecast"]
+
+    def set_row(label: str, s: dict[str, int]) -> str:
+        return (
+            f"<tr><td>{label}</td><td>{s['questions']}</td>"
+            f"<td>{pct(s['before'], s['calls'])} ({s['before']}/{s['calls']})</td>"
+            f"<td>{pct(s['after'], s['calls'])} ({s['after']}/{s['calls']})</td></tr>"
+        )
+
+    set_rows = (
+        set_row("The questions it was designed on", sets["first"])
+        + set_row("Questions it had never seen", sets["unseen"])
+        + set_row("<strong>All</strong>", sets["all"])
+    )
+
     retrieval_rows = [
         (
             label,
@@ -569,12 +635,25 @@ every pull request.</p>
 <section>
 <h2>Answer quality: what the critic loop added</h2>
 <p>Correct answers by question type, paired call by call against the baseline's own first answers.
-{changes(data)} No answer was ever wrong with the evidence in front of it.
+{changes(data)} {supported(data)}
 <a href="replay.html">See each one in the replay</a>.</p>
 <div class="legend"><span><span class="key" style="background:var(--before)"></span>Baseline</span>
 <span><span class="key" style="background:var(--after)"></span>With the critic loop</span></div>
 {dumbbell(quality)}
 {quality_table}
+</section>
+
+<section>
+<h2>Does it hold on questions it had never seen?</h2>
+<p>The loop's retry rules were designed on the failures of the first {sets["first"]["questions"]}
+questions. The other {sets["unseen"]["questions"]} were written and locked afterwards, before
+anything was measured on them.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Correct answers</th>
+<th scope="col">Questions</th><th scope="col">Baseline</th>
+<th scope="col">With the critic loop</th></tr></thead><tbody>{set_rows}</tbody></table></div>
+<p class="note">Forecast from search alone, committed before the unseen questions were paid for:
+{pct(seen_as["before"], seen_as["questions"])}, then {pct(seen_as["after"], seen_as["questions"])}
+with the loop. It was right about {seen_as["as_forecast"]} of {seen_as["calls"]} answers.</p>
 </section>
 
 <section>
@@ -683,6 +762,7 @@ def readme_block(data: dict[str, Any]) -> str:
     *_, (_, bn, bd, an, ad) = data["quality"]
     fa_b, fa_a, fa_d = data["false_abstention"]
     w_b, w_a, w_d = data["wrong"]
+    n_b, n_a, n_d = data["near"]
     u_b, u_a, u_d = data["unsupported"]
     answered, unanswerable = data["unanswerable"]
     base_cost, loop_cost, graded = data["cost"]
@@ -706,6 +786,8 @@ def readme_block(data: dict[str, Any]) -> str:
     flag_n, flag_d = judge["flags_upheld"]
     plant_n, plant_d = judge["planted_caught"]
     stale = [p for p in data["paid"] if p[1] != "current"]
+    sets = data["sets"]
+    seen_as = sets["forecast"]
     lines = [
         "<!-- Written by `python -m llm_reliability.evals.dashboard` from the committed result",
         "files. The CI gate fails if this block drifts from them; don't edit it by hand. -->",
@@ -717,6 +799,7 @@ def readme_block(data: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| Correct | {pct(bn, bd)} ({bn}/{bd}) | **{pct(an, ad)}** ({an}/{ad}) |",
         f"| Declined though answerable | {pct(fa_b, fa_d)} | {pct(fa_a, fa_d)} |",
+        f"| Close, not exact | {pct(n_b, n_d)} | {pct(n_a, n_d)} |",
         f"| Wrong | {pct(w_b, w_d)} | {pct(w_a, w_d)} |",
         f"| Wrong with the evidence in front of it | {u_b} of {u_d} | {u_a} of {u_d} |",
         f"| Unanswerable questions answered | {answered} of {unanswerable} | "
@@ -725,6 +808,27 @@ def readme_block(data: dict[str, Any]) -> str:
         f"| Latency p50 / p95 | {b50:.1f} s / {b95:.1f} s | {l50:.1f} s / {l95:.1f} s |",
         "",
         changes(data),
+        "",
+        "**On questions the loop had never seen.** Its retry rules were designed on the first "
+        f"{sets['first']['questions']} questions' failures; the other "
+        f"{sets['unseen']['questions']} were locked afterwards, before anything was measured "
+        "on them:",
+        "",
+        "| Correct | Baseline | With the critic loop |",
+        "|---|---|---|",
+        *(
+            f"| {label} | {pct(s['before'], s['calls'])} | {pct(s['after'], s['calls'])} |"
+            for label, s in (
+                (f"First {sets['first']['questions']} questions", sets["first"]),
+                (f"{sets['unseen']['questions']} unseen questions", sets["unseen"]),
+                (f"All {sets['all']['questions']}", sets["all"]),
+            )
+        ),
+        "",
+        f"A free forecast from search alone, committed before paying, said "
+        f"{pct(seen_as['before'], seen_as['questions'])} → "
+        f"{pct(seen_as['after'], seen_as['questions'])} for the unseen ones, and was right about "
+        f"{seen_as['as_forecast']} of {seen_as['calls']} answers.",
         "",
         "| | |",
         "|---|---|",
