@@ -410,9 +410,9 @@ def test_every_usable_question_grades_its_own_expected_answer_as_correct():
     # grading, every comparison names its winner, and every figure parses.
     usable = _usable()
     # 30 usable after the rebuild, less q046, a word-for-word duplicate of q024; plus the
-    # 45 unseen ones (q056 on), until the knowledge check says which of those to drop.
+    # 38 of the 45 unseen ones (q056 on) whose answers the model could not give unaided.
     assert len([q for q in usable if int(q.id[1:]) < 56]) == 29
-    assert len(usable) == 74
+    assert len(usable) == 29 + 38
     for question in usable:
         text = question.expected_answer
         if question.category == "cross_company":

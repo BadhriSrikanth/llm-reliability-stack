@@ -20,16 +20,50 @@ def test_the_page_is_deterministic():
 def test_the_headline_numbers_come_from_the_result_files():
     data = dashboard.collect(SETTINGS)
     *_, (label, bn, bd, an, ad) = data["quality"]
-    assert (label, bn, bd, an, ad) == ("All answerable", 57, 87, 78, 87)
+    assert (label, bn, bd, an, ad) == ("All answerable", 96, 201, 147, 201)
     assert data["unanswerable"] == (0, 30)
-    assert (data["improved"], data["regressed"], data["declined_to_wrong"]) == (21, 0, 1)
+    assert (data["improved"], data["regressed"], data["declined_to_wrong"]) == (51, 0, 7)
+    assert data["unsupported"] == (0, 0, 201)
+    # Every answerable call is one of these, so the README's table adds up.
+    (declined_b, declined_a, n), wrong, near = data["false_abstention"], data["wrong"], data["near"]
+    assert bn + declined_b + wrong[0] + near[0] == an + declined_a + wrong[1] + near[1] == n
     base, loop, graded = data["cost"]
-    assert (round(base, 4), round(loop, 4), graded) == (0.0138, 0.0246, 117)
-    (b50, b95), (l50, l95) = data["latency"]
-    assert (round(b95, 1), round(l95, 1)) == (13.7, 25.8)
+    assert graded == 231 and 0 < base < loop
     page = dashboard.render(data)
-    for figure in ("89.7%", "65.5%", "47/52", "$0.0246", "25.8 s"):
+    for figure in ("73.1%", "47.8%", "47/52", f"${loop:.4f}"):
         assert figure in page
+
+
+def test_the_result_is_shown_three_ways_and_the_parts_make_the_whole():
+    """Combined is the headline, fixed before the result existed (decision #48), with the
+    questions the loop was designed on and the ones it had never seen beside it."""
+    data = dashboard.collect(SETTINGS)
+    sets = data["sets"]
+    assert sets["first"] == {"questions": 29, "before": 57, "after": 78, "calls": 87}
+    assert sets["unseen"] == {"questions": 38, "before": 39, "after": 69, "calls": 114}
+    for key in ("questions", "before", "after", "calls"):
+        assert sets["first"][key] + sets["unseen"][key] == sets["all"][key]
+    *_, (_, bn, bd, an, ad) = data["quality"]
+    assert (sets["all"]["before"], sets["all"]["after"], sets["all"]["calls"]) == (bn, an, ad)
+    assert bd == ad
+    for text in (dashboard.render(data), dashboard.readme_block(data)):
+        assert "89.7%" in text and "60.5%" in text and "73.1%" in text
+
+
+def test_the_forecast_is_scored_against_what_happened():
+    seen_as = dashboard.collect(SETTINGS)["sets"]["forecast"]
+    assert seen_as == {
+        "before": 14,
+        "after": 22,
+        "questions": 38,
+        "as_forecast": 102,
+        "calls": 114,
+    }
+
+
+def test_the_support_claim_follows_the_numbers():
+    assert dashboard.supported({"unsupported": (0, 0, 201)}).startswith("No answer was ever")
+    assert "2 before the loop, 1 after" in dashboard.supported({"unsupported": (2, 1, 201)})
 
 
 def test_the_second_opinion_comes_from_the_judge_validation_file():
@@ -68,16 +102,16 @@ def test_the_readme_block_quotes_the_same_numbers_as_the_page():
     block = dashboard.readme_block(data)
     assert block == dashboard.readme_block(dashboard.collect(SETTINGS))  # deterministic
     for figure in (
-        "**89.7%** (78/87)",
-        "65.5% (57/87)",
-        "29 questions × 3 runs",
+        "**73.1%** (147/201)",
+        "47.8% (96/201)",
+        "67 questions × 3 runs",
         "47/52",
-        "$0.0246 (1.79×)",
-        "8.9 s / 13.7 s | 10.0 s / 25.8 s",
+        "$0.0316 (2.02×)",
+        "9.2 s / 14.3 s | 12.9 s / 27.4 s",
     ):
         assert figure in block
-    # 7 of 87 wrong is 8.05%: one rounding, not two (the notes once said 8.1%).
-    assert "| Wrong | 8.0% | 1.1% |" in block
+    # 17 and 16 of 201: rounded once, from the counts (the notes once rounded twice).
+    assert "| Wrong | 8.5% | 8.0% |" in block
 
 
 def test_only_the_marked_block_is_rewritten(tmp_path: Path):

@@ -14,19 +14,30 @@ traced to the run that produced it, and the CI gate fails if this README drifts 
 <!-- Written by `python -m llm_reliability.evals.dashboard` from the committed result
 files. The CI gate fails if this block drifts from them; don't edit it by hand. -->
 
-**Answer quality**, 87 answerable calls (29 questions × 3 runs), paired call by call:
+**Answer quality**, 201 answerable calls (67 questions × 3 runs), paired call by call:
 
 | | Baseline | With the critic loop |
 |---|---|---|
-| Correct | 65.5% (57/87) | **89.7%** (78/87) |
-| Declined though answerable | 26.4% | 9.2% |
-| Wrong | 8.0% | 1.1% |
-| Wrong with the evidence in front of it | 0 of 87 | 0 of 87 |
+| Correct | 47.8% (96/201) | **73.1%** (147/201) |
+| Declined though answerable | 42.3% | 18.9% |
+| Close, not exact | 1.5% | 0.0% |
+| Wrong | 8.5% | 8.0% |
+| Wrong with the evidence in front of it | 0 of 201 | 0 of 201 |
 | Unanswerable questions answered | 0 of 30 | 0 of 30 |
-| Cost per call | $0.0138 | $0.0246 (1.79×) |
-| Latency p50 / p95 | 8.9 s / 13.7 s | 10.0 s / 25.8 s |
+| Cost per call | $0.0156 | $0.0316 (2.02×) |
+| Latency p50 / p95 | 9.2 s / 14.3 s | 12.9 s / 27.4 s |
 
-21 calls improved and 0 right answers got worse; 1 that had declined became a wrong answer.
+51 calls improved and 0 right answers got worse; 7 that had declined became wrong answers.
+
+**On questions the loop had never seen.** Its retry rules were designed on the first 29 questions' failures; the other 38 were locked afterwards, before anything was measured on them:
+
+| Correct | Baseline | With the critic loop |
+|---|---|---|
+| First 29 questions | 65.5% | 89.7% |
+| 38 unseen questions | 34.2% | 60.5% |
+| All 67 | 47.8% | 73.1% |
+
+A free forecast from search alone, committed before paying, said 36.8% → 57.9% for the unseen ones, and was right about 102 of 114 answers.
 
 | | |
 |---|---|
@@ -41,7 +52,7 @@ files. The CI gate fails if this block drifts from them; don't edit it by hand. 
 **See it work:** [the replay](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html) shows every
 recorded answer step by step, failures included. Start with
 [one the loop fixed](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html#q002-1), then
-[the one it made worse](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html#q031-3).
+[one it made worse](https://badhrisrikanth.github.io/llm-reliability-stack/replay.html#q031-3).
 
 **The numbers on one page:**
 [the dashboard](https://badhrisrikanth.github.io/llm-reliability-stack/dashboard.html). Both pages are
@@ -93,17 +104,27 @@ answers and broke none that were right. One call that had declined came back wit
 ([`retry-precheck.json`](data/evals/retry-precheck.json),
 [`answers-loop-claude-opus-5.json`](data/evals/answers-loop-claude-opus-5.json))
 
+Those rules came from those failures, so the next question was whether they hold on questions they
+weren't built around. They do, less strongly: on 38 unseen questions the loop nearly doubled the correct
+answers and again broke none, but it fixed 40% of the failures instead of 70%, and six more declines
+came back wrong. The headline fell from 89.7% to 73.1%, and that's the number this README leads with.
+
 ## Why the numbers can be believed
 
 - **Questions the model already knew were removed first.** Every question was asked with no
-  documents, three times. The 15 it could answer from memory were excluded. Every question that
+  documents, three times. The 22 it could answer from memory were excluded. Every question that
   remains needs at least one figure from past the model's knowledge (years ending January 2026), so
   no answer can come entirely from memory.
   ([`contamination-claude-opus-5.json`](data/evals/contamination-claude-opus-5.json))
+- **The result was predicted before it was paid for.** Whether the figures reach the model decides
+  almost every answer, so search alone, which is free, forecasts the score. The forecast for the unseen
+  questions was committed first
+  ([`unseen-forecast.json`](data/evals/unseen-forecast.json)).
 - **The loop is measured paired.** It starts from the baseline's own first answers, so run-to-run
   noise can't pose as improvement. Every flip is listed, in both directions.
 - **Grading is by figures, and heuristics only flag.** Answers are matched to the filing's figures
-  within 0.5%. Anything a rule might misjudge is read by hand, and each reading is saved with its
+  within 0.5%. That is strict in both directions: three answers that quote a filing's own rounding
+  ("$0.9 billion" for $878 million) count as wrong. Anything a rule might misjudge is read by hand, and each reading is saved with its
   reason (`data/evals/*overrides*.json`, `*hand-read*.json`).
 - **The model checks were tested before they were trusted,** on answers altered on purpose: changed
   figures, fabricated citations, swapped companies.
@@ -119,11 +140,15 @@ answers and broke none that were right. One call that had declined came back wit
 
 ## Limits
 
-- **The answer-quality numbers rest on 29 questions,** so one question moves a category by about ten
-  points. They are also the questions whose failures shaped the loop's retry rules.
-- **45 unseen questions are written and locked, but not yet scored,** and the score is expected to fall.
-  A free forecast from search alone, which matched every known result on the first 29, is recorded in
-  [`unseen-forecast.json`](data/evals/unseen-forecast.json) ahead of the paid run.
+- **Search is what holds the score down.** In every remaining failure, at least one exact figure
+  never reached the model. Questions about change over time are the weakest: on the unseen ones, 43% correct with the loop.
+- **The loop can turn "I don't know" into a wrong answer.** It did so seven times. Each named the right
+  company but used a neighbouring figure for one side.
+- **The critic is weaker on unseen questions.** It caught 10 of 13 answers with missing evidence and
+  raised 6 false alarms on 39 good ones, against 7 of 7 and 2 of 57 before.
+- **The questions share a style and lean on Walmart.** The loop recognises question types partly by
+  phrasing, and these use phrasing it knows. Walmart is in most of the unseen ones, and wins most of
+  their comparisons.
 - **The attack set and the injection rules share an author.** That makes 47/52 a ceiling; an attack set
   written by someone else would be the honest test.
 - **Groundedness can't block.** It wrongly flags 6 of 78 correct answers, and its 3 misses were all

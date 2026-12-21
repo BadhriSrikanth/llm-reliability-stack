@@ -56,16 +56,16 @@ def committed():
 def test_the_committed_results_replay_in_full(committed):
     """The counts the README and the dashboard quote, reached by a different road."""
     c = replay.counts(committed)
-    assert c["answers"] == 117
+    assert c["answers"] == 231
     assert c["sections"] == {
-        "fixed": 21,
-        "worse": 1,
-        "right_first_time": 57,
-        "still_failing": 8,
+        "fixed": 51,
+        "worse": 7,
+        "right_first_time": 96,
+        "still_failing": 47,
         "unanswerable": 30,
     }
-    assert c["retried"] == 44
-    assert c["searched_again"] == 62  # the 44, plus 18 searches that found nothing new
+    assert c["retried"] == 122
+    assert c["searched_again"] == 140  # the 122, plus 18 searches that found nothing new
     assert c["output_check_flags"] == 0
     assert c["groundedness_recorded"] == 79
     assert c["attacks"] == 52
@@ -93,15 +93,19 @@ def test_a_rule_verdict_is_never_shown_as_a_model_judgement(committed):
         if critic["tier"] == "rule":
             assert critic["sufficient"] is False and not (critic["asked"] or critic["missing"])
     rules = [r["critic"]["rule"] for r in committed["records"] if r["critic"]["tier"] == "rule"]
-    # The 18 the router turned away never reached a model; the other 35 declined.
-    assert (rules.count("no_filing"), rules.count("declined")) == (18, 35)
+    # The 18 the router turned away never reached a model; the other 97 declined.
+    assert (rules.count("no_filing"), rules.count("declined")) == (18, 97)
 
 
-def test_the_answer_made_worse_shows_the_graders_working(committed):
+def test_an_answer_made_worse_shows_the_graders_working(committed):
     """q031#3 names the right company but bounds Kroger by operating profit; the page has
     to show why that is graded wrong, or it reads as a grading error."""
-    (worse,) = [r for r in committed["records"] if r["section"] == "worse"]
-    assert worse["id"] == "q031#3"
+    all_worse = [r for r in committed["records"] if r["section"] == "worse"]
+    assert {r["question_id"] for r in all_worse} == {"q031", "q094", "q095"}
+    for r in all_worse:  # each names the right company, with a neighbouring figure for one side
+        assert r["grade_after"]["claimed_winner"] in ("", r["grade_after"]["expected_winner"])
+        assert {f["match"] for f in r["grade_after"]["figures"]} == {"exact", "none"}
+    worse = next(r for r in all_worse if r["id"] == "q031#3")
     figures = {f["group"]: f for f in worse["grade_after"]["figures"]}
     assert figures["target_net_earnings"]["match"] == "exact"
     assert figures["kroger_net_earnings"]["match"] == "none"
@@ -153,20 +157,24 @@ def test_every_link_on_the_page_lands_somewhere(page):
 
 
 def test_every_answer_has_its_own_link_and_one_is_open(page):
-    assert len(re.findall(r'<details class="case" id="q\d+-\d"', page)) == 117
+    assert len(re.findall(r'<details class="case" id="q\d+-\d"', page)) == 231
     assert re.findall(r'<details class="case" id="([^"]+)" open>', page) == ["q002-1"]
 
 
 def test_the_page_quotes_the_counts_it_was_built_from(page):
     for title, n in (
-        ("Fixed by the loop", 21),
-        ("Made worse by the loop", 1),
-        ("Right the first time", 57),
-        ("Still failing", 8),
+        ("Fixed by the loop", 51),
+        ("Made worse by the loop", 7),
+        ("Right the first time", 96),
+        ("Still failing", 47),
         ("Unanswerable, and declined", 30),
     ):
         assert f"<h2>{title} ({n})</h2>" in page
     assert "got 47 right" in page
+
+
+def test_unseen_questions_are_marked(page):
+    assert page.count(", unseen question</span>") == 114
 
 
 def test_the_page_never_claims_a_person_read_anything(page):

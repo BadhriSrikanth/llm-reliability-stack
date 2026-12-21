@@ -1,5 +1,5 @@
 {
-  "about": "Hand-read decisions for answers-baseline-claude-opus-5.json. Read 2026-09-29. Every flagged call is resolved here; an entry whose outcome matches the rules confirms the call and clears its flag.",
+  "about": "Hand-read decisions for answers-baseline-claude-opus-5.json. Read 2026-09-29. Every flagged call is resolved here; an entry whose outcome matches the rules confirms the call and clears its flag. The unseen questions (q056 on) were read 2026-12-20.",
   "overrides": [
     {
       "question_id": "q014",
@@ -33,9 +33,87 @@
     },
     {
       "question_id": "q055",
-      "runs": [1, 3],
+      "runs": [
+        1,
+        3
+      ],
       "outcome": "abstained",
       "reason": "Confirmed decline. States Kroger's $18,108 million (retrieved, exact) and declines because Walmart's total current liabilities are missing (only two component lines were retrieved). Checked: 107,469 appears in no retrieved excerpt. Run 2 answered with a lower bound instead and is graded wrong, which stands."
+    },
+    {
+      "question_id": "q070",
+      "runs": [1, 2, 3],
+      "outcome": "near",
+      "reason": "Confirmed. Gives net deferred tax liabilities of 1,083 from the tax note, not the balance-sheet line of 1,094 that was asked for; the two differ by the 11 of deferred tax assets held in 'Other assets'. A neighbouring figure, not a rounding of the right one."
+    },
+    {
+      "question_id": "q077",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States the 2026 figure (856, exact) and declines because the January 2024 one is not in the excerpts."
+    },
+    {
+      "question_id": "q085",
+      "runs": [
+        1
+      ],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States the 2024 figure (609, exact) and says no January 2026 balance is given."
+    },
+    {
+      "question_id": "q088",
+      "runs": [
+        2
+      ],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. Reports a small related item (deferred tax assets inside 'Other assets') and says it lacks the balance that was asked for."
+    },
+    {
+      "question_id": "q090",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's equity (16,165, exact) and declines because Walmart's is missing."
+    },
+    {
+      "question_id": "q092",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Kroger's current assets (14,505, exact) and declines because Walmart's are missing."
+    },
+    {
+      "question_id": "q094",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Walmart's figure (3,542, exact) and declines because Kroger's is missing."
+    },
+    {
+      "question_id": "q095",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's figure (2,130, exact) and declines because Kroger's is missing."
+    },
+    {
+      "question_id": "q096",
+      "runs": [
+        3
+      ],
+      "outcome": "correct",
+      "reason": "Grader misread. The answer opens '**Walmart.**' and gives both figures exactly, from cited excerpts. The winner check reads a company name before a comma or a dash but not a full stop, and took the other company, named next, instead (the same gap as q028)."
+    },
+    {
+      "question_id": "q098",
+      "runs": [
+        2,
+        3
+      ],
+      "outcome": "correct",
+      "reason": "Grader misread. The answer opens '**Walmart.**' and gives both figures exactly, from cited excerpts. The winner check reads a company name before a comma or a dash but not a full stop; in run 2 it took Target, named next, and in run 3 it found no winner (the same gap as q028)."
+    },
+    {
+      "question_id": "q099",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's figure (2,033, exact) and rightly refuses Walmart's 1,891, a tax-note component of the line that was asked for."
     }
   ]
 }

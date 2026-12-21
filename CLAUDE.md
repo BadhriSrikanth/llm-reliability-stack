@@ -96,10 +96,10 @@ done, not after.
 | 2a | Golden dataset + retrieval eval → **baseline numbers** | done — PR #3, 40 questions, recall@5 0.23 |
 | 2c | Retrieval: reranking, routing, per-document search | done — recall@5 **0.57**, MRR **0.438** |
 | 2b | Answer-quality metrics: hallucination, relevancy, abstention | done — on 29 questions: correct **65.5%**, unsupported **0.0%**, false abstention **26.4%**, $1.66; relevancy deferred to the Phase 3 judge |
-| 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%**, false abstention **26.4% → 9.2%**, unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
+| 3 | LangGraph self-healing loop → measure the delta | done — sufficiency critic + retry by question type: correct **65.5% → 89.7%** on the 29 questions it was designed on (**34.2% → 60.5%** on 38 unseen ones, 2026-12-20), unanswerable answered **0/30**, 0 regressions; 1.79× cost, p95 13.7s → 25.8s |
 | 4 | Guardrails gateway | done — fronts the loop *and* a bare model call; attack set 47/52 at the input with 0 false blocks on 44 legitimate questions; groundedness catches 55/58 defects, set to flag (6/78 false alarms); end to end the loop resisted 3/3 attacks the input missed |
 | 5 | CI gate + dashboard | done — PRs #21–#26: 71 numbers compared exactly on every PR, retrieval included; six paid results fingerprinted for staleness; `docs/dashboard.html` built from the result files. Two demonstration PRs the gate stopped with every test green (#27 a regression, #28 stale results), never merged. About 8 minutes a run, no API calls |
-| 6 | Judge validation, dataset to 100+, README | **in progress** — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Judge validation: a second opinion from Google Gemini (Auto mode) on a pinned 60-answer sample: 51/60 agree with Haiku, 33/33 passes confirmed, 1/7 flags upheld, 20/20 planted defects caught to Haiku's 17, 10/10 with the November hand-read. Replay page of all 117 recorded answers (#37). Dataset: 45 unseen questions written and locked, search measured, paid tools rehearsed. Next: the paid runs |
+| 6 | Judge validation, dataset to 100+, README | done — README rewritten from generated numbers (#30, #31), MIT licence (#32), public with `main` protected and the dashboard on Pages. Judge validation: a second opinion from Google Gemini (Auto mode) on a pinned 60-answer sample: 51/60 agree with Haiku, 33/33 passes confirmed, 1/7 flags upheld, 20/20 planted defects caught to Haiku's 17, 10/10 with the November hand-read. Replay page of all 117 recorded answers (#37). Dataset at 100: 45 unseen questions locked before measuring, 38 usable, forecast from search and then scored ($5.84). **Headline now 47.8% → 73.1% on 67 questions** |
 
 Phase 2 comes before Phase 3 deliberately: the headline claim is a before/after
 delta, and that only exists if the baseline was measured before the critic existed.
@@ -130,17 +130,15 @@ for the knowledge check only, because the baseline's latency is published.
   are by design (paragraphs split on sentences); table rows are meant never to split. **Do not
   fix in passing:** re-chunking changes retrieval and invalidates every measured number. It
   needs its own phase: fix, re-ingest, re-run retrieval (free) and the baseline (paid).
-- **45 unseen questions are locked but not yet paid for** (q056 to q100, decision #48). The
-  loop's retry rules were designed on the first 29's failures, so these are its first test on
-  something new. Until they are scored, don't touch search, prompts or the loop, and never
-  change or drop one because of a result. `evals/forecast.py` predicts their outcome from
-  search alone; the same method matched 87 of 87 known results.
-- **The golden set is thin.** Before those, 55 questions, 45 answerable, 15 contaminated, 1 duplicate
-  (q046 repeats q024; marked `duplicate_of`, never scored), **29 usable: 10 lookup, 9
-  cross-year, 10 cross-company**. One question still moves a category by 0.10–0.11. A guard
-  test now fails on any repeated question text. Widening past 100 is
-  Phase 6; doing it *after* the contamination check was the right call, since 60 more
-  questions would have been hand-labelled into a set that needed rebuilding anyway.
+- **Search is the binding constraint.** All 54 remaining failures (of 201) lack at least one exact
+  figure in their excerpts. Worst on change over time: 43% correct on the unseen questions with
+  the loop. This is the number that would justify reopening retrieval or the table-row chunking.
+- **The loop can turn a decline into a wrong answer.** Seven times, never a right answer broken:
+  q031#3, q094 and q095. Each names the right company with a neighbouring figure for one side.
+- **The golden set is 100 questions, 67 usable** (24 lookup, 23 cross-year, 20 cross-company): 90
+  answerable, 22 the model can produce unaided, 1 duplicate (q046 repeats q024). The 38 unseen
+  ones lean on Walmart (23 of 38) and use phrasing the loop's type rules know. New ones follow
+  `tests/test_golden_unseen.py`; few unused balance-sheet lines are left.
 - **The model can estimate some post-boundary figures to within 2% without knowing them.**
   Walmart retained earnings ~105,000 against 104,774; Target equity ~16,000 against
   16,165 — both 7–13% away from the prior year, so it is reasoning from trends, not
@@ -189,6 +187,14 @@ for the knowledge check only, because the baseline's latency is published.
   worse. Further gains need retrieval that finds what *no* retry strategy reaches (q024, q031's
   Kroger figure, q053's Walmart figure), not more critic. A free pre-check of that kind is the
   right first step for any future change to the loop.
+- **The loop generalises, at a lower level.** Its retry rules came from the first 29 questions'
+  failures. On 38 locked, unseen ones (2026-12-20, 114 calls) it went 34.2% → 60.5%, broke no right
+  answer, and fixed 40% of failures against 70%. The critic was weaker too: 10/13 caught, 6/39
+  false alarms, against 7/7 and 2/57. Combined is the headline, chosen before the result
+  (decision #48).
+- **Search alone forecasts the score.** Whether every figure is in the excerpts, before and after
+  the planned retry, matched 87/87 known answers and then 102/114 unseen ones, committed before
+  they were paid for (`evals/forecast.py`). Run it before any paid run of the loop.
 - **The loop measures from saved state.** It enters the graph with the baseline's first answers
   and the critic check's paid verdicts, so only retries cost money, and baseline hand-reads
   carry over only to answers the loop left unchanged. Re-run with `run_loop_eval --regrade` for

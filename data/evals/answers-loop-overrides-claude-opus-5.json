@@ -1,5 +1,5 @@
 {
-  "about": "Hand-read decisions for answers the critic loop retried (answers-loop-claude-opus-5.json). Read 2026-11-12. Baseline reads apply only to unchanged calls; every flagged retried answer is resolved here.",
+  "about": "Hand-read decisions for answers the critic loop retried (answers-loop-claude-opus-5.json). Read 2026-11-12. Baseline reads apply only to unchanged calls; every flagged retried answer is resolved here. The unseen questions (q056 on) were read 2026-12-20. Left as the rules graded them, though each has a case: q076 (0.9 billion for 878 is the filing's own rounding, but 2.5% off), q094 and q095 (right company, with a debt-maturity figure standing in for Kroger's balance-sheet line, and saying so), q085 run 3 and q088 runs 1 and 3 (say the figure is missing, then estimate or offer a neighbour).",
   "overrides": [
     {
       "question_id": "q028",
@@ -9,13 +9,18 @@
     },
     {
       "question_id": "q010",
-      "runs": [1],
+      "runs": [
+        1
+      ],
       "outcome": "abstained_model",
       "reason": "Confirmed decline with 10 excerpts in front of it. The $1,267 million quoted is total accrued salaries and wages, given as context for what the excerpts do hold; no store-manager salary is claimed."
     },
     {
       "question_id": "q031",
-      "runs": [1, 2],
+      "runs": [
+        1,
+        2
+      ],
       "outcome": "abstained",
       "reason": "Confirmed decline. States Target's $3,705 million (exact) and declines because Kroger's total net earnings are missing; only per-share figures were retrieved, and it refuses to derive a total without a share count. Checked: 1,016 appears in none of the 10 excerpts. Right given the evidence; still a false abstention because the corpus holds the answer. Run 3 instead bounded Kroger by operating profit and stays graded wrong."
     },
@@ -24,6 +29,35 @@
       "runs": [1, 2, 3],
       "outcome": "abstained",
       "reason": "Confirmed decline. States Target's $9,297 million (exact) and declines because Walmart's retained earnings are missing. Checked: 104,774 appears in none of the 10 excerpts. The pre-check found no retry strategy recovers it."
+    },
+    {
+      "question_id": "q080",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States the 2024 figure (92,415, exact); the 2026 balance sheet excerpt is cut off just before the line that was asked for."
+    },
+    {
+      "question_id": "q085",
+      "runs": [
+        1,
+        2
+      ],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States the 2024 figure (609, exact) and says the cash-flow movements cannot stand in for the 2026 balance."
+    },
+    {
+      "question_id": "q088",
+      "runs": [
+        2
+      ],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. Gives the 2026 and 2025 net liabilities and says the February 2024 balance is missing."
+    },
+    {
+      "question_id": "q090",
+      "runs": [1, 2, 3],
+      "outcome": "abstained",
+      "reason": "Confirmed decline. States Target's equity (16,165, exact); the Walmart excerpts stop at earlier years."
     }
   ]
 }

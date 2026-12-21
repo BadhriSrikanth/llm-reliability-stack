@@ -48,8 +48,8 @@ def test_the_landing_page_reaches_both_pages_and_carries_no_results():
     assert not re.search(r"\d+(\.\d+)?%|\d+/\d+|\$\d", body)
 
 
-def test_the_pages_agree_that_the_loop_made_one_answer_worse():
-    said = "1 that had declined became a wrong answer"
+def test_the_pages_agree_on_how_many_answers_the_loop_made_worse():
+    said = "7 that had declined became wrong answers"
     assert said in _read(DOCS / "dashboard.html")
     assert said in _read(REPO_ROOT / "README.md")
-    assert "Made worse by the loop (1)" in _read(DOCS / "replay.html")
+    assert "Made worse by the loop (7)" in _read(DOCS / "replay.html")

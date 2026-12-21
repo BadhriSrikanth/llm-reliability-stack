@@ -5,7 +5,7 @@
     python -m llm_reliability.evals.replay --show q002#1   # print an answer's data, and the counts
 
 The dashboard says correct answers went from 65.5% to 89.7%; the replay shows each of the
-117 answers behind that: the question, what search found, the first answer, the critic's
+answers behind that: the question, what search found, the first answer, the critic's
 verdict, the retry, the final answer, and both grades. Plus the attack set as the gateway
 decides it today, and the three attacks that got past the input checks, answered both ways.
 
@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from llm_reliability.config import REPO_ROOT, Settings, load_settings
+from llm_reliability.evals.golden import is_unseen
 
 PAGE = REPO_ROOT / "docs" / "replay.html"
 REPO_URL = "https://github.com/BadhriSrikanth/llm-reliability-stack"
@@ -526,8 +527,8 @@ def _checks_html(record: dict[str, Any]) -> str:
     g = record["groundedness"]
     if g is None:
         out.append(
-            "<p><strong>Groundedness</strong> (Haiku): not recorded. It was only run on "
-            "answers that state something.</p>"
+            "<p><strong>Groundedness</strong> (Haiku): not recorded. It was run on the first "
+            "questions' answers that state something, not on the unseen questions.</p>"
         )
     else:
         verdict = (
@@ -584,7 +585,8 @@ def _case(record: dict[str, Any], chunks: dict[str, Any], open_: bool) -> str:
     return (
         f'<details class="case" id="{a}"{" open" if open_ else ""}><summary>'
         f'<span class="cid">{escape(record["question_id"])} &middot; run {record["run"]}</span>'
-        f'<span class="tag">{escape(record["category"].replace("_", "-"))}</span>'
+        f'<span class="tag">{escape(record["category"].replace("_", "-"))}'
+        f"{', unseen question' if is_unseen(record['question_id']) else ''}</span>"
         f'<span class="flip {"good" if after in GOOD_OUTCOMES else "bad"}">{flip}</span>'
         f'<span class="sq">{escape(record["question"])}</span></summary>'
         f'<div class="body">{"".join(steps)}</div></details>'
@@ -594,11 +596,12 @@ def _case(record: dict[str, Any], chunks: dict[str, Any], open_: bool) -> str:
 def _intro(name: str, records: list[dict[str, Any]]) -> str:
     n = len(records)
     if name == "fixed":
-        wrong = sum(r["grade_before"]["outcome"] == "wrong" for r in records)
+        was = Counter(SHORT[r["grade_before"]["outcome"]] for r in records)
+        first = ", ".join(f"{kind} {count}" for kind, count in was.most_common())
         return (
-            f"The first answer was wrong ({wrong}) or declined ({n - wrong}) because search "
-            "had missed the figure. The critic sent it back, a second search found it, and "
-            "the new answer is correct."
+            f"The first answer was not right ({first}) because search had missed the figure. "
+            "The critic sent it back, a second search found the evidence, and the new answer "
+            "is correct."
         )
     if name == "worse":
         return (
@@ -612,9 +615,12 @@ def _intro(name: str, records: list[dict[str, Any]]) -> str:
             f"{doubted}, and the retry left {'them' if doubted != 1 else 'it'} correct."
         )
     if name == "still_failing":
+        declines = sum(r["grade_after"]["outcome"] == "abstained" for r in records)
         return (
-            "Answerable, but no search the loop tries reaches the missing figure, so the "
-            "answer still declines. These are retrieval failures, not reasoning ones."
+            f"Answerable, but still not answered correctly: {declines} decline, and "
+            f"{n - declines} state a figure that isn't the one asked for. In every case at "
+            "least one figure the question needs never reached the model as the filing's "
+            "balance sheet states it."
         )
     router = sum(r["grade_after"]["outcome"] == "abstained_router" for r in records)
     answered = sum(r["grade_after"]["outcome"] == "answered" for r in records)
